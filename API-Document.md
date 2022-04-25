@@ -2,6 +2,9 @@
 
 綠界全方位金流 SDK for node.js。這不是官方 SDK 的 fork 改寫版本，而是根據官方 API 規格全新實作的版本。
 
+<br />
+<br />
+
 ## 特點
 
 - 內建 TypeScript 支援
@@ -12,12 +15,18 @@
 - Serverless (Lambda) friendly
 - Node.js v8.0+
 
+<br />
+<br />
+
 ## 對應官方版本
 
 - [綠界科技全方位金流介接技術文件](https://www.ecpay.com.tw/Service/API_Dwnld)
 - 版本: V5.4.1
 - 文件編號: gw_p100
 - 發布日期: 2022-03-22
+
+<br />
+<br />
 
 ## 安裝
 
@@ -30,15 +39,17 @@ npm install --save node-ecpay-aio
 
 # 2. 使用流程說說明
 
-- Step 1: 建立特店（`merchant`）
-- Step 2: 可以用特店建立
+- **Step 1**: 建立特店（`merchant`）
+- **Step 2**: 可以用特店建立
   - 付款方式: `payment`
   - 查詢: `query`
   - 操作: `action`
-- Step 3:
+- **Step 3**:
   - 付款方式可以執行結帳: `await payment.checkout()`
   - 查詢可以執行讀取: `await query.read()`
   - 操作可以執行: `await action.execute()`
+
+<br />
 
 ```
           Step 1           |               Step 2                  |           Step 3
@@ -62,103 +73,25 @@ npm install --save node-ecpay-aio
                                                       +------------+
 ```
 
-## 使用情境示意
+<br />
+<br />
+
+# 3. Merchant Class
+
+代表**綠界特店**的 Class，其實例帶有工廠方法 `createPayment()`、`createQuery()`以及`createAction()` 可以產生特店的結帳、資料查詢與信用卡作業操作。
 
 ```ts
 import { Merchant } from 'node-ecpay-aio';
-
-// Step 1: 建立特店
-
-const merchant = new Merchant(/* 特店設定參數 */);
-
-// [使用情境一] Step 2: 特店建立 payment => Step 3: 結帳
-
-const payment = merchant.createPayment(/* 付款參數 */);
-const result = await payment.checkout(/* (選填)發票參數 */);
-
-// [使用情境二] Step 2: 特店建立 query => Step 3: 執行查詢
-
-const query = merchant.createQuery(/* 查詢參數 */);
-const result = await query.read();
-
-// [使用情境三] Step 2: 特店建立 action => Step 3: 執行操作
-
-const action = merchant.createAction(/* 操作參數 */);
-const result = await action.execute();
 ```
 
-### 結帳範例
-
-```ts
-import { Merchant, CreditOneTimePayment } from 'node-ecpay-aio';
-
-const merchant = new Merchant('Test', {
-  MerchantID: 'merchant-id',
-  HashKey: 'test-merchant-hashkey',
-  HashIV: 'test-merchant-hashiv',
-  ReturnURL: 'https://api.test.com/our/hook',
-});
-
-const creditCard = merchant.createPayment(CreditOneTimePayment, {});
-
-// Pick one:
-// 不開發票
-// const htmlRedirectPostForm = await payment.checkout();
-// 要開發票
-const htmlRedirectPostForm = await creditCard.checkout({
-  RelateNumber: 'order-123456',
-  TaxType: '1',
-  Donation: '0',
-  Print: '0',
-  InvoiceItemName: '鉛筆|橡皮擦',
-  InvoiceItemCount: '10|2',
-  InvoiceItemWord: '支|顆',
-  InvoiceItemPrice: '12|18',
-  DelayDay: 0,
-});
-```
-
-### 查詢範例
-
-```ts
-import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
-
-const merchant = new Merchant('Test', {
-  MerchantID: 'merchant-id',
-  HashKey: 'test-merchant-hashkey',
-  HashIV: 'test-merchant-hashiv',
-  ReturnURL: 'https://api.test.com/our/hook',
-});
-
-const tradeInfo = merchant.createQuery(TradeInfoQuery, {});
-const result = await tradeInfo.read();
-```
-
-### 操作範例
-
-```ts
-import { Merchant, CreditCardPeriodAction } from 'node-ecpay-aio';
-
-const merchant = new Merchant('Test', {
-  MerchantID: 'merchant-id',
-  HashKey: 'test-merchant-hashkey',
-  HashIV: 'test-merchant-hashiv',
-  ReturnURL: 'https://api.test.com/our/hook',
-});
-
-const creditReAtuh = merchant.createAction(CreditCardPeriodAction, {
-   MerchantTradeNo: 'some-trade-no';
-   Action: 'ReAuth'
-});
-
-const result = await creditReAtuh.execute();
-```
-
-# Merchant Class
+<br />
+<br />
 
 ## new Merchant(mode, config[, ecpayServiceUrls])
 
 代表**綠界特店**的 Class。
+
+<br />
 
 ### Arguments:
 
@@ -184,9 +117,13 @@ const result = await creditReAtuh.execute();
 
 3. `ecpayServiceUrls` (_Object_, optional): API 端點，
 
+<br />
+
 ### Returns:
 
 - (_Object_): merchant 實例
+
+<br />
 
 ### Examples:
 
@@ -201,9 +138,14 @@ const merchant = new Merchant('Test', {
 });
 ```
 
+<br />
+<br />
+
 ## .createPayment(PaymentClass, baseParams, params)
 
 建立付款方式的工廠方法。
+
+<br />
 
 ### Arguments:
 
@@ -243,9 +185,13 @@ const merchant = new Merchant('Test', {
 
 3. `params` (_Object_): 根據不同的 PaymentClass 付款方式，各自需要的獨特參數。分述於下方各種付款方式範例。
 
+<br />
+
 ### Returns:
 
 - (_Object_): payment 實例
+
+<br />
 
 ### Examples (各種付款方式範例):
 
@@ -546,7 +492,10 @@ const merchant = new Merchant('Test', {
    const result = await action.execute(); // {}
    ```
 
-# Payment Class
+<br />
+<br />
+
+# 4. Payment Class
 
 ## .checkout([invoice])
 
@@ -588,3 +537,143 @@ const merchant = new Merchant('Test', {
 
    payment.checkout(invoice);
    ```
+
+<br />
+<br />
+
+# 5. Query Class
+
+## .read()
+
+所有的 Query Classes 都有 `.read()` 的查詢資料讀取方法。
+
+### Arguments:
+
+1. `invoice` (_Object_, optional): 發票參數
+   結帳時開立電子發票
+
+### Returns:
+
+- (_Promise_): promise
+
+### Examples (各種操作範例):
+
+```ts
+query.read();
+```
+
+<br />
+<br />
+
+# 6. Action Class
+
+## .read()
+
+所有的 Query Classes 都有 `.read()` 的查詢資料讀取方法。
+
+### Arguments:
+
+1. `invoice` (_Object_, optional): 發票參數
+   結帳時開立電子發票
+
+### Returns:
+
+- (_Promise_): promise
+
+### Examples (各種操作範例):
+
+```ts
+query.read();
+```
+
+## 使用情境示意
+
+```ts
+import { Merchant } from 'node-ecpay-aio';
+
+// Step 1: 建立特店
+
+const merchant = new Merchant(/* 特店設定參數 */);
+
+// [使用情境一] Step 2: 特店建立 payment => Step 3: 結帳
+
+const payment = merchant.createPayment(/* 付款參數 */);
+const result = await payment.checkout(/* (選填)發票參數 */);
+
+// [使用情境二] Step 2: 特店建立 query => Step 3: 執行查詢
+
+const query = merchant.createQuery(/* 查詢參數 */);
+const result = await query.read();
+
+// [使用情境三] Step 2: 特店建立 action => Step 3: 執行操作
+
+const action = merchant.createAction(/* 操作參數 */);
+const result = await action.execute();
+```
+
+### 結帳範例
+
+```ts
+import { Merchant, CreditOneTimePayment } from 'node-ecpay-aio';
+
+const merchant = new Merchant('Test', {
+  MerchantID: 'merchant-id',
+  HashKey: 'test-merchant-hashkey',
+  HashIV: 'test-merchant-hashiv',
+  ReturnURL: 'https://api.test.com/our/hook',
+});
+
+const creditCard = merchant.createPayment(CreditOneTimePayment, {});
+
+// Pick one:
+// 不開發票
+// const htmlRedirectPostForm = await payment.checkout();
+// 要開發票
+const htmlRedirectPostForm = await creditCard.checkout({
+  RelateNumber: 'order-123456',
+  TaxType: '1',
+  Donation: '0',
+  Print: '0',
+  InvoiceItemName: '鉛筆|橡皮擦',
+  InvoiceItemCount: '10|2',
+  InvoiceItemWord: '支|顆',
+  InvoiceItemPrice: '12|18',
+  DelayDay: 0,
+});
+```
+
+### 查詢範例
+
+```ts
+import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
+
+const merchant = new Merchant('Test', {
+  MerchantID: 'merchant-id',
+  HashKey: 'test-merchant-hashkey',
+  HashIV: 'test-merchant-hashiv',
+  ReturnURL: 'https://api.test.com/our/hook',
+});
+
+const tradeInfo = merchant.createQuery(TradeInfoQuery, {});
+const result = await tradeInfo.read();
+```
+
+### 操作範例
+
+```ts
+import { Merchant, CreditCardPeriodAction } from 'node-ecpay-aio';
+
+const merchant = new Merchant('Test', {
+  MerchantID: 'merchant-id',
+  HashKey: 'test-merchant-hashkey',
+  HashIV: 'test-merchant-hashiv',
+  ReturnURL: 'https://api.test.com/our/hook',
+});
+
+const creditReAtuh = merchant.createAction(CreditCardPeriodAction, {
+   MerchantTradeNo: 'some-trade-no';
+   Action: 'ReAuth'
+});
+
+const result = await creditReAtuh.execute();
+```
