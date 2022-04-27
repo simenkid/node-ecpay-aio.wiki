@@ -1,6 +1,6 @@
 # 1. Overview
 
-綠界全方位金流(ECPay All-In-One, AIO) node.js SDK。這是根據官方 API 規格全新實作並且支援 TypeScript 的版本，並非官方 SDK 的 fork 改寫版本。
+綠界全方位金流(ECPay All-In-One, AIO) node.js SDK。這是根據官方 API 規格書全新實作並且支援 TypeScript 的版本，並非官方 SDK 的 fork 改寫版本。
 
 > 因綠界主要使用者皆在台灣，故本模組文件皆以中文書寫。
 
@@ -66,13 +66,13 @@ import { Merchant } from 'node-ecpay-aio';
 
 <br />
 
-## 基本概念
+## ECPay AIO 概念導覽
 
 特店不外乎就是利用綠界提供的金流服務來收款（讓消費者付款結帳）、查詢訂單資料、設定信用卡作業等，其中消費者付款是核心功能，我把綠界官方文件中提到的付款方式切成：「**立即付款**」與「**延遲付款**」兩大類。
 
 <br />
 
-### 立即付款
+### 立即付款 (CreditCard / WebATM)
 
 1. 使用信用卡結帳
 
@@ -87,25 +87,25 @@ import { Merchant } from 'node-ecpay-aio';
 
 <br />
 
-### 延遲付款
+### 延遲付款 (ATM / CVS / BARCODE)
 
 1. 使用 ATM 結帳
 
    - 消費者的瀏覽器被導向綠界的付款網頁，填寫付款資訊後，取得一個虛擬的銀行帳號。消費者只要將款項匯進該帳號，即完成繳費。
-   - 在消費者啟動付款流程後，整個付款過程以人的角度來看，是「延遲付款」；因為你不知道消費者什麼時候會把款項匯進該帳戶，可能三天、可能五天，只有「逾期」或「完成繳費」的時候才會有一個結果出來。這個結果，綠界會以你提供的 `ReturnURL` 這個 webhook 來通知你。
+   - 在消費者啟動付款流程後，整個付款過程以人的角度來看，是「延遲付款」；因為消費者不知道什麼時候會把款項匯進該帳戶，可能三天、可能五天，只有「逾期」或「完成繳費」的時候才會有一個結果出來。這個結果，綠界會以你提供的 `ReturnURL` 這個 webhook 來通知你。
 
 2. 使用超商代碼(CVS)、超商條碼(BARCODE)結帳
 
    - 消費者的瀏覽器被導向綠界的付款網頁，填寫付款資訊，取得超商繳款代碼(CVS)或條碼(BARCODE)。
-     - 代碼是消費者要先到超商事務機輸入代碼來印出繳款單，再到櫃檯繳費。
-       - CVS 也可於查詢取號結果中取得綠界提供的 `PaymentURL` 繳費代碼網頁給消費者，這裡等同於綠界將 CVS 轉印成三段式 BARCODE 給消費者拿去櫃檯繳費。
-     - 條碼是消費者可以自己印出來，或存在手機、存在你的 App 中的條碼圖，可直接到櫃台刷條碼繳費。
+     - 代碼是消費者可以到超商事務機輸入代碼來印出繳款單，再到櫃檯繳費。
+       - CVS 也可於查詢取號結果中取得綠界提供的 `PaymentURL` 繳費代碼網頁給消費者，網頁上會顯示繳費的 BARCODE 條碼。這個網頁等同於綠界將 CVS 轉印成三段式 BARCODE 給消費者拿去櫃檯繳費。
+     - BARCODE 是消費者可以自己印出來，或存在手機、存在你的 App 中的條碼圖，可直接到櫃台刷條碼繳費。
        - 條碼圖我們要自己產生。若你要綠界產生條碼圖，請用 CVS 取得 `PaymentURL` 網頁即可。
-   - 在消費者啟動付款流程後，整個付款過程以人的角度來看，是「延遲付款」；因為你不知道消費者什麼時候會去繳費，可能三天、可能五天，只有「逾期」或「完成繳費」的時候才會有一個結果出來。這個結果，綠界會以你提供的 `ReturnURL` 這個 webhook 來通知你。
+   - 在消費者啟動付款流程後，整個付款過程以人的角度來看，是「延遲付款」；因為消費者不知道什麼時候會去繳費，可能三天、可能五天，只有「逾期」或「完成繳費」的時候才會有一個結果出來。這個結果，綠界會以你提供的 `ReturnURL` 這個 webhook 來通知你。
 
 <br />
 
-### 總結特店的基本組態
+### 特店基本組態
 
 <br />
 
@@ -141,23 +141,23 @@ import { Merchant } from 'node-ecpay-aio';
   - `PeriodReturnURL`: 可選。定期定額的後續付款結果，會從這裡進來。
   - `PaymentInfoURL`: 可選。**延遲付款**方式的*取號*結果（ATM 是虛擬帳號、CVS 是超商代碼、BARCODE 是超商繳費條碼），會從這裡進來。
 
-- 特店可以準備讓綠界重導過去的自製頁面
+- 特店可以準備讓綠界前端在消費者付完款(或填完付款資訊)後要重導過去的自製頁面
   - `OrderResultURL`: 可選。顯示給消費者看的付款成功或失敗的結果頁面。
-  - `ClientBackURL`: 可選。直接用綠界官方的付款結果頁面給消費者看，但上面有一個「返回」按鈕，讓消費者按下可回到你的網站。
-  - `ClientRedirectURL`: 可選。**延遲付款**方式的取號結果除了上面通知後端外，你可以再給綠界這個重導網址，綠界會在消費者填完付款資訊後，進行取號，在瀏覽器把消費者連同取號結果重導至你提供的這個頁面。
+  - `ClientBackURL`: 可選。直接用綠界官方的付款結果頁面給消費者看，但上面有一個「返回」按鈕，讓消費者按下可回到你的網站。如果已設定`OrderResultURL`，此設定無效果，因為根本不會跑來綠界預設的結果畫面。
+  - `ClientRedirectURL`: 可選。**延遲付款**方式的取號結果除了上面通知後端外，你可以再給綠界這個重導網址，綠界會在消費者填完付款資訊後，進行取號，於瀏覽器把消費者連同取號結果重導至你提供的這個頁面。
 
 <br />
 
-> **本文件的約定**
+> **如何閱讀本文件**
 >
 > 1. 建議先稍微讀過官方的 API 手冊。
 > 1. 參數物件會以 **必填** 與 **選填** 兩部份區隔開。
 > 1. 因參數眾多，僅在需要之處以註解稍加說明。若對某參數不了解，請直接參考官方 API 手冊。
 > 1. 參數命名一律按官方的大寫駝峰式書寫。
-> 1. 參數 Schema 或參數間的相依條件已有防衛性驗證，違反規則即會拋錯，本文件不會特別說明這些限制。
-> 1. 參數型別是嚴格的，字串就是字串，數字就是數字。官方的 SDK 會自動字串轉數字，但本模組不會，因為這會造成型別混淆。你心裡只要記住幾乎 99%的參數都是字串，僅有部分涉及「金額」、「次數」的地方才會有數字出現。
+> 1. 參數 Schema 或參數間的相依條件已有防衛性驗證，違反規則即會拋錯，故本文件不會特別說明這些限制。
+> 1. 參數型別是嚴格的，字串就是字串，數字就是數字。官方的 SDK 會自動將字串轉數字，但本模組不會，因為這會造成型別混淆。你心裡只要記住幾乎 99% 的參數都是字串，僅有部分涉及「金額」、「次數」的地方才會有數字出現。
 > 1. 關於可用參數及其型別、選項，TypeScript 會協助你。不過，到底要用 TS 還是 JS 來寫，由你自行決定。
-> 1. 空值與 undefined 不同。在官方手冊中提到的「空值」在本模組中一律是指空字串 `''` 而不是 `null` 或 `undefined`。本模組中，只要是 `undefined` 的參數，皆不會編入 x-www-form-urlencoded 的鍵值對字串中。如果你想要將屬性編入字串，請給予該屬性空字串 `''`，而非給予 `undefined`。綠界的請求參數並不使用 `null`，故請勿使用 `null` 表示空值。
+> 1. 空值與 undefined 不同。在官方手冊中提到的「空值」在本模組中一律是指空字串 `''` 而不是 `null` 或 `undefined`。本模組中，只要是 `undefined` 的參數，皆不會編入 x-www-form-urlencoded 的鍵值對字串中。如果你想要將屬性編入 post 字串，請給予該屬性空字串 `''`，而非給予 `undefined`。綠界的**請求參數**並不使用 `null`，故請勿使用 `null` 表示空值。
 
 <br />
 
@@ -167,7 +167,7 @@ import { Merchant } from 'node-ecpay-aio';
 
 ## new Merchant(mode, config[, ecpayServiceUrls])
 
-建立**綠界特店**的實例。建立時需給予組態 `config` 用來設定你的特店資訊。
+建立**綠界特店**的實例。建立時需給予組態 `config` 用來設定你的特店資訊。Merchant 的實例帶有工廠方法 `createPayment()`、`createQuery()` 以及 `createAction()`。
 
 <br />
 
@@ -195,13 +195,9 @@ import { Merchant } from 'node-ecpay-aio';
 
 3. `ecpayServiceUrls` (_Object_, optional): 改寫或新增綠界 API 的服務端點資料，一般不會用到此參數。為節省說明版面，請見 [XXX(有時間再補文件)]() 說明。
 
-<br />
-
 ### Returns:
 
 - (_Object_): merchant 實例
-
-<br />
 
 ### Examples:
 
@@ -218,7 +214,6 @@ const merchant = new Merchant('Test', {
 ```
 
 <br />
-<br />
 
 ---
 
@@ -226,7 +221,7 @@ const merchant = new Merchant('Test', {
 
 ## .createPayment(PaymentClass, baseParams, params)
 
-建立付款方式的工廠方法。建立時請注入要使用的付款方式 Class，並準備好每一種付款方式都要填寫的基本參數 `baseParams`，以及屬於個別付款方式的專屬參數 `params`。
+建立付款方式的工廠方法。建立時請注入要使用的 PaymentClass，並準備好每一種付款方式都要填寫的基本參數 `baseParams`，以及屬於個別付款方式的專屬參數 `params`。
 
 <br />
 
@@ -274,13 +269,9 @@ const merchant = new Merchant('Test', {
 
 3. `params` (_Object_): 根據不同的 PaymentClass 付款方式，各自需要的獨特參數。分述於下方各種付款方式範例。
 
-<br />
-
 ### Returns:
 
 - (_Object_): payment 實例
-
-<br />
 
 ### Examples:
 
@@ -509,7 +500,6 @@ const merchant = new Merchant('Test', {
     ```
 
 <br />
-<br />
 
 ---
 
@@ -517,7 +507,7 @@ const merchant = new Merchant('Test', {
 
 ## .createQuery(QueryClass, params)
 
-建立交易資料查詢的工廠方法。
+建立交易資料查詢的工廠方法。建立時請注入要使用的 QueryClass，並準備好每一種查詢要填寫的參數 `params`。建立的 QueryClass 實例具有 `.read()` 的非同步方法可以向綠界服務發起查詢請求。Query 是冪等操作。
 
 <br />
 
@@ -538,13 +528,9 @@ const merchant = new Merchant('Test', {
    - `FundingReconDetail`: 下載信用卡撥款對帳資料檔
 2. `params` (_Object_): 根據不同的 QueryClass 查詢方式，各自所需的獨特參數。分述於下方各種查詢範例。
 
-<br />
-
 ### Returns:
 
 - (_Object_): query 實例
-
-<br />
 
 ### Examples:
 
@@ -585,7 +571,9 @@ const merchant = new Merchant('Test', {
          PaymentDate: '2022/04/26 14:29:15',
          PaymentType: 'Credit_CreditCard',
          PaymentTypeChargeFee: '29',
-         // 以下欄位和信用卡交易方式有關, 但根據交易狀態不一定會在響應資料中出現
+         // 以下欄位只有當結帳時 baseParams.NeedExtraPaidInfo 設 'Y' 才有
+         // 故不一定會在響應資料中出現
+         // 以下欄位和信用卡交易方式有關
          process_date: '2022/04/27 17:19:44',
          amount: '1440',
          auth_code: '777777'
@@ -593,7 +581,7 @@ const merchant = new Merchant('Test', {
          eci: '0',
          card4no: '2222',
          card6no: '431195',
-         // 以下欄位和此交易方式無關, 也不一定會在響應資料中出現
+         // 以下欄位和此交易方式無關
          ATMAccBank: '',
          ATMAccNo: '',
          WebATMBankName: '',
@@ -642,7 +630,7 @@ const merchant = new Merchant('Test', {
         TotalSuccessTimes: '3',
         PeriodAmount: '200'
         TotalSuccessAmount: '600',
-        // 以下欄位和信用卡交易方式有關, 但根據交易狀態不一定會在響應資料中出現
+        // 以下欄位和信用卡交易方式有關
         process_date: '2021/10/26 17:14:27',
         amount: '200',
         auth_code: '777777',
@@ -791,6 +779,59 @@ const merchant = new Merchant('Test', {
    const data = await query.read();
    ```
 
+   - 查詢「信用卡一次付清」、「信用卡分期」交易的 response data 範例
+
+     ```js
+     {
+         CheckMacValue: 'ABCD...',
+         MerchantID: '2000132',
+         StoreID: '',
+         MerchantTradeNo: '4e5c882cab5a4796be7f',
+         ItemName: '手機/平板 鋁合金桌面支架 | 人體工 學追劇必備#',
+         CustomField1: '',
+         CustomField2: '',
+         CustomField3: '',
+         CustomField4: '',
+         TradeNo: '2204261428508660',
+         TradeDate: '2022/04/26 14:28:50',
+         TradeAmt: '1440',
+         TradeStatus: '1',
+         HandlingCharge: '29',
+         PaymentDate: '2022/04/26 14:29:15',
+         PaymentType: 'Credit_CreditCard',
+         PaymentTypeChargeFee: '29',
+         // 以下欄位只有當結帳時 baseParams.NeedExtraPaidInfo 設 'Y' 才有
+         // 故不一定會在響應資料中出現
+         // 以下欄位和信用卡交易方式有關
+         process_date: '2022/04/27 17:19:44',
+         amount: '1440',
+         auth_code: '777777'
+         gwsr: '11718189',
+         eci: '0',
+         card4no: '2222',
+         card6no: '431195',
+         // 以下欄位和此交易方式無關
+         ATMAccBank: '',
+         ATMAccNo: '',
+         WebATMBankName: '',
+         WebATMAccBank: '',
+         WebATMAccNo: '',
+         PayFrom: '',
+         PaymentNo: '',
+         red_dan: '',
+         red_de_amt: '',
+         red_ok_amt: '',
+         red_yet: '',
+         staed: '',
+         stage: '',
+         stast: '',
+         // 以下官方已棄用
+         AlipayID: '',
+         AlipayTradeNo: '',
+         TenpayTradeNo: '',
+     }
+     ```
+
 <br />
 
 3. 信用卡定期定額訂單查詢 (`CreditCardPeriodInfoQuery`)
@@ -881,7 +922,7 @@ const merchant = new Merchant('Test', {
 
 ## .createAction(ActionClass, params)
 
-建立操作的工廠方法。
+建立操作的工廠方法。建立時請注入要使用的 ActionClass，並準備好每一種操作要填寫的參數 `params`。建立的 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。Action 是非冪等操作。
 
 <br />
 
