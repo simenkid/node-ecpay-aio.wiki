@@ -171,7 +171,7 @@ import { Merchant } from 'node-ecpay-aio';
 
 <br />
 
-#### Arguments:
+**Arguments:**
 
 1. `mode` (_String_): `'Test' | 'Production'`，各表示特店要使用綠界的測試環境或生產環境 API。
 2. `config` (_Object_): 特店的組態參數如下
