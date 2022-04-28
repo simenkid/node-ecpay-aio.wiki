@@ -576,7 +576,7 @@ const merchant = new Merchant('Test', {
          // 以下欄位和信用卡交易方式有關
          process_date: '2022/04/27 17:19:44',
          amount: '1440',
-         auth_code: '777777'
+         auth_code: '777777',
          gwsr: '11718189',
          eci: '0',
          card4no: '2222',
@@ -628,7 +628,7 @@ const merchant = new Merchant('Test', {
         Frequency: '91',
         ExecTimes: '999',
         TotalSuccessTimes: '3',
-        PeriodAmount: '200'
+        PeriodAmount: '200',
         TotalSuccessAmount: '600',
         // 以下欄位和信用卡交易方式有關
         process_date: '2021/10/26 17:14:27',
@@ -765,90 +765,167 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-2. ATM/CVS/BARCODE 取號結果查詢 (`PaymentInfoQuery`)
+2.  ATM/CVS/BARCODE 取號結果查詢 (`PaymentInfoQuery`)
 
-   ```ts
-   import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
+    ```ts
+    import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
 
-   const merchant = new Merchant(...);
+    const merchant = new Merchant(...);
 
-   const query = merchant.createQuery(PaymentInfoQuery, {
-     MerchantTradeNo: 'tn12345678'
-   });
+    const query = merchant.createQuery(PaymentInfoQuery, {
+      MerchantTradeNo: 'tn12345678'
+    });
 
-   const data = await query.read();
-   ```
+    const data = await query.read();
+    ```
 
-   - 查詢「信用卡一次付清」、「信用卡分期」交易的 response data 範例
+    - 查詢「ATM」付款資訊的 response data 範例
 
-     ```js
-     {
+      ```js
+      {
          CheckMacValue: 'ABCD...',
          MerchantID: '2000132',
          StoreID: '',
-         MerchantTradeNo: '4e5c882cab5a4796be7f',
-         ItemName: '手機/平板 鋁合金桌面支架 | 人體工 學追劇必備#',
+         MerchantTradeNo: 'N22042600020513',
+         CustomField1: '',
+         CustomField2: '',
+         CustomField3: 'N22042600020',
+         CustomField4: 'ATM',
+         TradeNo: '2204261421418645',
+         TradeDate: '2022/04/26 14:21:51',
+         TradeAmt: '409',
+         PaymentType: 'ATM_LAND',
+         ExpireDate: '2022/04/29',
+         BankCode: '005',
+         vAccount: '5219111913209840',
+         RtnCode: '2',
+         RtnMsg: 'Get VirtualAccount Succeeded',
+      }
+      ```
+
+    - 查詢「CVS」付款資訊的 response data 範例
+
+      ```js
+      {
+         CheckMacValue: 'ABCD...',
+         MerchantID: '2000132',
+         StoreID: '',
+         MerchantTradeNo: '7c80cdef716c4a2998d',
          CustomField1: '',
          CustomField2: '',
          CustomField3: '',
          CustomField4: '',
-         TradeNo: '2204261428508660',
-         TradeDate: '2022/04/26 14:28:50',
-         TradeAmt: '1440',
-         TradeStatus: '1',
-         HandlingCharge: '29',
-         PaymentDate: '2022/04/26 14:29:15',
-         PaymentType: 'Credit_CreditCard',
-         PaymentTypeChargeFee: '29',
-         // 以下欄位只有當結帳時 baseParams.NeedExtraPaidInfo 設 'Y' 才有
-         // 故不一定會在響應資料中出現
-         // 以下欄位和信用卡交易方式有關
-         process_date: '2022/04/27 17:19:44',
-         amount: '1440',
-         auth_code: '777777'
-         gwsr: '11718189',
-         eci: '0',
-         card4no: '2222',
-         card6no: '431195',
-         // 以下欄位和此交易方式無關
-         ATMAccBank: '',
-         ATMAccNo: '',
-         WebATMBankName: '',
-         WebATMAccBank: '',
-         WebATMAccNo: '',
-         PayFrom: '',
-         PaymentNo: '',
-         red_dan: '',
-         red_de_amt: '',
-         red_ok_amt: '',
-         red_yet: '',
-         staed: '',
-         stage: '',
-         stast: '',
-         // 以下官方已棄用
-         AlipayID: '',
-         AlipayTradeNo: '',
-         TenpayTradeNo: '',
-     }
-     ```
+         TradeNo: '2204261439048696',
+         TradeDate: '2022/04/26 14:39:30',
+         TradeAmt: '200',
+         PaymentType: 'CVS_CVS',
+         ExpireDate: '2022/05/03 14:39:30',
+         PaymentNo: 'LLL22116735498',
+         PaymentURL:
+           'https://payment-stage.ecpay.com.tw/PaymentRule/CVSBarCode?PaymentNo=LLL22116735498',
+         RtnCode: '10100073',
+         RtnMsg: 'Get CVS Code Succeeded.',
+      }
+      ```
 
-<br />
+    - 查詢「BARCODE」付款資訊的 response data 範例
 
-3. 信用卡定期定額訂單查詢 (`CreditCardPeriodInfoQuery`)
+      ```js
+      {
+         CheckMacValue: 'ABCD...',
+         MerchantID: '2000132',
+         StoreID: '',
+         MerchantTradeNo: 'CK20220426401292',
+         CustomField1: '',
+         CustomField2: '',
+         CustomField3: '',
+         CustomField4: '',
+         TradeNo: '2204261401048597',
+         TradeDate: '2022/04/26 14:02:17',
+         TradeAmt: '1500',
+         PaymentType: 'BARCODE_BARCODE',
+         ExpireDate: '2022/05/03 14:39:30',
+         Barcode1: '1105036EA',
+         Barcode2: '3453011539919569',
+         Barcode3: '042677000001500',
+         RtnCode: '10100073',
+         RtnMsg: 'Get CVS Code Succeeded.',
+      }
+      ```
 
-   ```ts
-   import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
+    - **無法查詢**「信用卡」、「ATM」立即付款的資訊（PaymentInfoQuery 只能查延遲付款類的)
 
-   const merchant = new Merchant(...);
+      ```js
+      {
+         // ... 略
+         RtnCode: '10200047',
+         RtnMsg: 'Cant not find the trade data.',
+      }
+      ```
 
-   const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
-     MerchantTradeNo: 'tn12345678'
-   });
+      <br />
 
-   const data = await query.read();
-   ```
+3.  信用卡定期定額訂單查詢 (`CreditCardPeriodInfoQuery`)
 
-<br />
+    ```ts
+    import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
+
+    const merchant = new Merchant(...);
+
+    const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
+      MerchantTradeNo: 'tn12345678'
+    });
+
+    const data = await query.read();
+    ```
+
+    - 查詢「信用卡定期定額」付款資訊的 response data 範例
+
+      ```js
+      {
+        MerchantID: '2000132',
+        MerchantTradeNo: 'a2394da5fa5c4ef6b0b',
+        TradeNo: '2204260959138173',
+        PeriodType: 'M',
+        Frequency: 1,
+        ExecTimes: 12,
+        TotalSuccessTimes: 1,
+        PeriodAmount: 100,
+        TotalSuccessAmount: 100,
+        RtnCode: 1,
+        ExecStatus: '1',
+        ExecLog: [
+          {
+            RtnCode: 1,
+            RtnMsg: '成功.',
+            TradeNo: '2204260959138173',
+            amount: 100,
+            auth_code: '777777',
+            gwsr: 11955800,
+            process_date: '2022/04/26 10:00:22',
+          },
+        ],
+        process_date: '2022/04/26 10:00:22',
+        amount: 100,
+        auth_code: '777777',
+        gwsr: 11955800,
+        card4no: '4444',
+        card6no: '431195',
+      }
+      ```
+
+    - **無法查詢**信用卡「一次付清」、「分期」付款資訊
+
+      ```js
+      {
+        MerchantID: '0',
+        MerchantTradeNo: null,
+        RtnCode: 10200047,
+        // ... 略
+      }
+      ```
+
+  <br />
 
 4. 查詢信用卡單筆明細紀錄 (`TradeV2Query`)
 
@@ -865,6 +942,29 @@ const merchant = new Merchant('Test', {
 
    const data = await query.read();
    ```
+
+   - response data
+
+     ```js
+     {
+       RtnMsg: "",
+       RtnValue: {
+         TradeID: '0015625112',
+         amount: "100",
+         clsamt: "100",
+         authtime: "2016/5/12 下午 07:09:17",
+         status: "已關帳"
+         close_data: [
+           {
+              status: "已關帳",
+              sno: "2782343",
+              amount: "100",
+              datetime: "2016/5/12 下午 08:00:00"
+           }
+         ]
+       },
+     }
+     ```
 
 <br />
 
@@ -892,6 +992,8 @@ const merchant = new Merchant('Test', {
    const data: string = await query.read();  // csv檔
    ```
 
+   - response data: 純文字 (.csv 檔)
+
 <br />
 
 6. 下載信用卡撥款對帳資料檔 (`FundingReconDetail`)
@@ -913,6 +1015,8 @@ const merchant = new Merchant('Test', {
 
    const data: string = await query.read(); // csv檔
    ```
+
+   - response data: 純文字 (.csv 檔)
 
 <br />
 
