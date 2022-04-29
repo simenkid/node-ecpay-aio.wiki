@@ -567,20 +567,20 @@ const merchant = new Merchant('Test', {
          CustomField4: '',
          TradeNo: '2204261428508660',
          TradeDate: '2022/04/26 14:28:50',
-         TradeAmt: '1440',
+         TradeAmt: 1440,
          TradeStatus: '1',
-         HandlingCharge: '29',
+         HandlingCharge: 29,
          PaymentDate: '2022/04/26 14:29:15',
          PaymentType: 'Credit_CreditCard',
-         PaymentTypeChargeFee: '29',
+         PaymentTypeChargeFee: 29,
          // 以下欄位只有當結帳時 baseParams.NeedExtraPaidInfo 設 'Y' 才有
          // 故不一定會在響應資料中出現
          // 以下欄位和信用卡交易方式有關
          process_date: '2022/04/27 17:19:44',
-         amount: '1440',
+         amount: 1440,
          auth_code: '777777',
-         gwsr: '11718189',
-         eci: '0',
+         gwsr: 11718189,
+         eci: 0,
          card4no: '2222',
          card6no: '431195',
          // 以下欄位和此交易方式無關
@@ -620,26 +620,26 @@ const merchant = new Merchant('Test', {
         CustomField4: '',
         TradeNo: '2110261713558708',
         TradeDate: '2021/10/26 17:13:55',
-        TradeAmt: '200',
+        TradeAmt: 200,
         TradeStatus: '1',
-        HandlingCharge: '5',
+        HandlingCharge: 5,
         PaymentDate: '2021/10/26 17:14:27',
         PaymentType: 'Credit_CreditCard',
-        PaymentTypeChargeFee: '5',
+        PaymentTypeChargeFee: 5,
         PeriodType: 'D',
-        Frequency: '91',
-        ExecTimes: '999',
-        TotalSuccessTimes: '3',
-        PeriodAmount: '200',
-        TotalSuccessAmount: '600',
+        Frequency: 91,
+        ExecTimes: 999,
+        TotalSuccessTimes: 3,
+        PeriodAmount: 200,
+        TotalSuccessAmount: 600,
         // 以下欄位和信用卡交易方式有關
         process_date: '2021/10/26 17:14:27',
-        amount: '200',
+        amount: 200,
         auth_code: '777777',
-        gwsr: '11718189',
+        gwsr: 11718189,
         card4no: '2222',
         card6no: '431195',
-        eci: '',
+        eci: '',  // 當非數字時，保持空值(空字串)
         // 其餘欄位和此交易方式無關, 也不一定會出現
         // 所有欄位請參考上方完整的 response data 格式
         // ...略
@@ -693,12 +693,12 @@ const merchant = new Merchant('Test', {
         CustomField4: 'ATM',
         TradeNo: '2204261421418645',
         TradeDate: '2022/04/26 14:21:41',
-        TradeAmt: '409',
+        TradeAmt: 409,
         TradeStatus: '0',
         HandlingCharge: '10',
         PaymentDate: '',
         PaymentType: 'ATM_LAND',
-        PaymentTypeChargeFee: '10',
+        PaymentTypeChargeFee: 10,
         ATMAccBank: '',
         ATMAccNo: '',
         // 其餘欄位和此交易方式無關, 也不一定會出現
@@ -722,14 +722,14 @@ const merchant = new Merchant('Test', {
         CustomField4: '',
         TradeNo: '2204261439048696',
         TradeDate: '2022/04/26 14:39:04',
-        TradeAmt: '200',
+        TradeAmt: 200,
         TradeStatus: '1',
         HandlingCharge: '0',
         PaymentNo: 'LLL22112732600',
         PaymentDate: '2022/04/22 14:11:30',
         PaymentType: 'CVS_CVS',
         PayFrom: 'ibon',
-        PaymentTypeChargeFee: '0',
+        PaymentTypeChargeFee: 0,
         // 其餘欄位和此交易方式無關, 也不一定會出現
         // 所有欄位請參考上方完整的 response data 格式
         // ...略
@@ -751,14 +751,14 @@ const merchant = new Merchant('Test', {
         CustomField4: '',
         TradeNo: '2204261439048696',
         TradeDate: '2022/04/26 14:39:04',
-        TradeAmt: '200',
+        TradeAmt: 200,
         TradeStatus: '1',
-        HandlingCharge: '0',
+        HandlingCharge: 0,
         PaymentNo: 'LLL22112732600',
         PaymentDate: '2022/04/22 14:11:30',
         PaymentType: 'BARCODE_BARCODE',
         PayFrom: 'family',
-        PaymentTypeChargeFee: '0',
+        PaymentTypeChargeFee: 0,
         // 其餘欄位和此交易方式無關, 也不一定會出現
         // 所有欄位請參考上方完整的 response data 格式
         // ...略
@@ -795,12 +795,12 @@ const merchant = new Merchant('Test', {
          CustomField4: 'ATM',
          TradeNo: '2204261421418645',
          TradeDate: '2022/04/26 14:21:51',
-         TradeAmt: '409',
+         TradeAmt: 409,
          PaymentType: 'ATM_LAND',
          ExpireDate: '2022/04/29',
          BankCode: '005',
          vAccount: '5219111913209840',
-         RtnCode: '2',
+         RtnCode: 2,
          RtnMsg: 'Get VirtualAccount Succeeded',
       }
       ```
@@ -819,13 +819,13 @@ const merchant = new Merchant('Test', {
          CustomField4: '',
          TradeNo: '2204261439048696',
          TradeDate: '2022/04/26 14:39:30',
-         TradeAmt: '200',
+         TradeAmt: 200,
          PaymentType: 'CVS_CVS',
          ExpireDate: '2022/05/03 14:39:30',
          PaymentNo: 'LLL22116735498',
          PaymentURL:
            'https://payment-stage.ecpay.com.tw/PaymentRule/CVSBarCode?PaymentNo=LLL22116735498',
-         RtnCode: '10100073',
+         RtnCode: 10100073,
          RtnMsg: 'Get CVS Code Succeeded.',
       }
       ```
@@ -844,13 +844,13 @@ const merchant = new Merchant('Test', {
          CustomField4: '',
          TradeNo: '2204261401048597',
          TradeDate: '2022/04/26 14:02:17',
-         TradeAmt: '1500',
+         TradeAmt: 1500,
          PaymentType: 'BARCODE_BARCODE',
          ExpireDate: '2022/05/03 14:39:30',
          Barcode1: '1105036EA',
          Barcode2: '3453011539919569',
          Barcode3: '042677000001500',
-         RtnCode: '10100073',
+         RtnCode: 10100073,
          RtnMsg: 'Get CVS Code Succeeded.',
       }
       ```
@@ -860,7 +860,7 @@ const merchant = new Merchant('Test', {
       ```js
       {
          // ... 略
-         RtnCode: '10200047',
+         RtnCode: 10200047,
          RtnMsg: 'Cant not find the trade data.',
       }
       ```
@@ -952,15 +952,15 @@ const merchant = new Merchant('Test', {
        RtnMsg: "",
        RtnValue: {
          TradeID: '0015625112',
-         amount: "100",
-         clsamt: "100",
+         amount: 100,
+         clsamt: 100,
          authtime: "2016/5/12 下午 07:09:17",
          status: "已關帳"
          close_data: [
            {
               status: "已關帳",
               sno: "2782343",
-              amount: "100",
+              amount: 100,
               datetime: "2016/5/12 下午 08:00:00"
            }
          ]
