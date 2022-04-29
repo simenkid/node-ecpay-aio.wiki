@@ -1,3 +1,5 @@
+# 注意：文件仍在撰寫中
+
 # 1. Overview
 
 綠界全方位金流(ECPay All-In-One, AIO) node.js SDK。這是根據官方 API 規格書全新實作並且支援 TypeScript 的版本，並非官方 SDK 的 fork 改寫版本。
