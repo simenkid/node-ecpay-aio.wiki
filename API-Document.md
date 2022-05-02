@@ -117,7 +117,7 @@ import { Merchant } from 'node-ecpay-aio';
 
 - (_Object_): merchant 實例
 
-### Examples:
+### Examples
 
 ```ts
 import { Merchant } from 'node-ecpay-aio';
@@ -137,7 +137,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-### .createPayment(PaymentClass, baseParams, params)
+## 3.2 .createPayment(PaymentClass, baseParams, params)
 
 建立付款方式的工廠方法。建立時請注入要使用的 PaymentClass，並準備好每一種付款方式都要填寫的基本參數 `baseParams`，以及屬於個別付款方式的專屬參數 `params`。
 
@@ -191,11 +191,11 @@ const merchant = new Merchant('Test', {
 
 - (_Object_): payment 實例
 
-**Examples:**
+### Examples
 
 <br />
 
-1.  信用卡一次付清 (`CreditOneTimePayment`)
+#### 信用卡一次付清 (`CreditOneTimePayment`)
 
     ```ts
     import { Merchant, CreditOneTimePayment } from 'node-ecpay-aio';
@@ -228,7 +228,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-2.  信用卡分期付款 (`CreditDividePayment`)
+#### 信用卡分期付款 (`CreditDividePayment`)
 
     ```ts
     import { Merchant, CreditDividePayment } from 'node-ecpay-aio';
@@ -253,7 +253,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-3.  信用卡定期定額 (`CreditPeriodPayment`)
+#### 信用卡定期定額 (`CreditPeriodPayment`)
 
     ```ts
     import { Merchant, CreditPeriodPayment } from 'node-ecpay-aio';
@@ -282,7 +282,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-4.  WebATM 付款 (`WebATMPayment`)
+#### WebATM 付款 (`WebATMPayment`)
 
     ```ts
     import { Merchant, WebATMPayment } from 'node-ecpay-aio';
@@ -300,7 +300,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-5.  ATMPayment 付款 (`ATMPayment`)
+#### ATMPayment 付款 (`ATMPayment`)
 
     ```ts
     import { Merchant, ATMPayment } from 'node-ecpay-aio';
@@ -321,7 +321,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-6.  超商代碼付款 (`CVSPayment`)
+#### 超商代碼付款 (`CVSPayment`)
 
     ```ts
     import { Merchant, CVSPayment } from 'node-ecpay-aio';
@@ -346,7 +346,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-7.  超商條碼付款 (`BARCODEPayment`)
+#### 超商條碼付款 (`BARCODEPayment`)
 
     ```ts
     import { Merchant, BARCODEPayment } from 'node-ecpay-aio';
@@ -371,7 +371,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-8.  Android Pay (GooglePay) (`AndroidPayPayment`) - 綠界目前停止服務
+#### Android Pay (GooglePay) (`AndroidPayPayment`) - 綠界目前停止服務
 
     ```ts
     import { Merchant, AndroidPayPayment } from 'node-ecpay-aio';
@@ -389,7 +389,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-9.  由使用者在付款頁面自選付款方式 (`ALLPayment`)
+#### 由使用者在付款頁面自選付款方式 (`ALLPayment`)
 
     ```ts
     import { Merchant, ALLPayment } from 'node-ecpay-aio';
