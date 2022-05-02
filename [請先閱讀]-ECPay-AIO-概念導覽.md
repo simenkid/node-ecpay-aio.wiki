@@ -67,7 +67,7 @@
 ```
         +----------------------------+              +-------------------+
         | Merchant                   |              |                   |
-        | Backend          ReturnURL |<-------------|                   |
+        | Backend         ReturnURL* |<-------------|                   |
         |                            |              |     ECPay AIO     |
         |            PeriodReturnURL |<-------------|      Service      |
         |                            |              |      Backend      |
