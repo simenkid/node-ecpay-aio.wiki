@@ -195,7 +195,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 信用卡一次付清 (`CreditOneTimePayment`)
+#### 1. 信用卡一次付清 (`CreditOneTimePayment`)
 
     ```ts
     import { Merchant, CreditOneTimePayment } from 'node-ecpay-aio';
@@ -228,7 +228,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 信用卡分期付款 (`CreditDividePayment`)
+#### 2. 信用卡分期付款 (`CreditDividePayment`)
 
     ```ts
     import { Merchant, CreditDividePayment } from 'node-ecpay-aio';
@@ -253,7 +253,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 信用卡定期定額 (`CreditPeriodPayment`)
+#### 3. 信用卡定期定額 (`CreditPeriodPayment`)
 
     ```ts
     import { Merchant, CreditPeriodPayment } from 'node-ecpay-aio';
@@ -282,7 +282,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### WebATM 付款 (`WebATMPayment`)
+#### 4. WebATM 付款 (`WebATMPayment`)
 
     ```ts
     import { Merchant, WebATMPayment } from 'node-ecpay-aio';
@@ -300,7 +300,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### ATMPayment 付款 (`ATMPayment`)
+#### 5. ATMPayment 付款 (`ATMPayment`)
 
     ```ts
     import { Merchant, ATMPayment } from 'node-ecpay-aio';
@@ -321,7 +321,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 超商代碼付款 (`CVSPayment`)
+#### 6. 超商代碼付款 (`CVSPayment`)
 
     ```ts
     import { Merchant, CVSPayment } from 'node-ecpay-aio';
@@ -346,7 +346,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 超商條碼付款 (`BARCODEPayment`)
+#### 7. 超商條碼付款 (`BARCODEPayment`)
 
     ```ts
     import { Merchant, BARCODEPayment } from 'node-ecpay-aio';
@@ -371,7 +371,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### Android Pay (GooglePay) (`AndroidPayPayment`) - 綠界目前停止服務
+#### 8. Android Pay (GooglePay) (`AndroidPayPayment`) - 綠界目前停止服務
 
     ```ts
     import { Merchant, AndroidPayPayment } from 'node-ecpay-aio';
@@ -389,7 +389,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-#### 由使用者在付款頁面自選付款方式 (`ALLPayment`)
+#### 9. 由使用者在付款頁面自選付款方式 (`ALLPayment`)
 
     ```ts
     import { Merchant, ALLPayment } from 'node-ecpay-aio';
@@ -423,7 +423,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-### .createQuery(QueryClass, params)
+## 3.3 .createQuery(QueryClass, params)
 
 建立交易資料查詢的工廠方法。建立時請注入要使用的 QueryClass，並準備好每一種查詢要填寫的參數 `params`。建立的 QueryClass 實例具有 `.read()` 的非同步方法可以向綠界服務發起查詢請求。Query 是冪等操作。
 
@@ -450,11 +450,11 @@ const merchant = new Merchant('Test', {
 
 - (_Object_): query 實例
 
-**Examples:**
+### Examples
 
 <br />
 
-1. 訂單資料查詢 (`TradeInfoQuery`)
+#### 1. 訂單資料查詢 (`TradeInfoQuery`)
 
    ```ts
    import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
@@ -683,7 +683,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-2.  ATM/CVS/BARCODE 取號結果查詢 (`PaymentInfoQuery`)
+#### 2.  ATM/CVS/BARCODE 取號結果查詢 (`PaymentInfoQuery`)
 
     ```ts
     import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
@@ -783,7 +783,7 @@ const merchant = new Merchant('Test', {
 
       <br />
 
-3.  信用卡定期定額訂單查詢 (`CreditCardPeriodInfoQuery`)
+#### 3.  信用卡定期定額訂單查詢 (`CreditCardPeriodInfoQuery`)
 
     ```ts
     import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
@@ -845,7 +845,7 @@ const merchant = new Merchant('Test', {
 
   <br />
 
-4. 查詢信用卡單筆明細紀錄 (`TradeV2Query`)
+#### 4. 查詢信用卡單筆明細紀錄 (`TradeV2Query`)
 
    ```ts
    import { Merchant, TradeV2Query } from 'node-ecpay-aio';
@@ -886,7 +886,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-5. 下載特店對帳媒體檔 (`TradeNoAioQuery`)
+#### 5. 下載特店對帳媒體檔 (`TradeNoAioQuery`)
 
    ```ts
    import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
@@ -914,7 +914,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-6. 下載信用卡撥款對帳資料檔 (`FundingReconDetail`)
+#### 6. 下載信用卡撥款對帳資料檔 (`FundingReconDetail`)
 
    ```ts
    import { Merchant, FundingReconDetail } from 'node-ecpay-aio';
@@ -942,7 +942,7 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-### .createAction(ActionClass, params)
+## 3.4 .createAction(ActionClass, params)
 
 建立操作的工廠方法。建立時請注入要使用的 ActionClass，並準備好每一種操作要填寫的參數 `params`。建立的 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。Action 是非冪等操作。
 
@@ -967,9 +967,9 @@ const merchant = new Merchant('Test', {
 
 - (_Object_): action 實例
 
-**Examples**
+### Examples
 
-1. 信用卡關帳、請退款作業 (`DoAction`)
+#### 1. 信用卡關帳、請退款作業 (`DoAction`)
 
    ```ts
    const action = merchant.createAction(DoAction, {
@@ -983,7 +983,7 @@ const merchant = new Merchant('Test', {
    const result = await action.execute(); // {}
    ```
 
-2. 信用卡定期定額訂單作業 (`CreditCardPeriodAction`)
+#### 2. 信用卡定期定額訂單作業 (`CreditCardPeriodAction`)
 
    ```ts
    const action = merchant.createAction(CreditCardPeriodAction, {
@@ -998,9 +998,9 @@ const merchant = new Merchant('Test', {
 <br />
 <br />
 
-## Payment Class
+# 4. Payment Class
 
-### .checkout([invoice])
+## 4.1 .checkout([invoice])
 
 所有的 Payment Classes 都有 `.checkout()` 的結帳方法。
 如果需要開立電子發票，請於結帳時帶入發票參數 `chekcout(invoice)`。如不開立發票，直接執行`checkout()`即可。
@@ -1014,15 +1014,15 @@ const merchant = new Merchant('Test', {
 
 - (_String_): html redirect post form
 
-**Examples:**
+### Examples
 
-1. 不開立電子發票
+#### 1. 不開立電子發票
 
    ```ts
    payment.checkout();
    ```
 
-2. 要開立電子發票
+#### 2. 要開立電子發票
 
    ```ts
    const invoice: InvoiceParams = {
@@ -1044,33 +1044,9 @@ const merchant = new Merchant('Test', {
 <br />
 <br />
 
-## Query Class
+# 5. Query Class
 
-### .read()
-
-所有的 Query Classes 都有 `.read()` 的查詢資料讀取方法。
-
-**Arguments:**
-
-1. `invoice` (_Object_, optional): 發票參數
-   結帳時開立電子發票
-
-**Returns:**
-
-- (_Promise_): promise
-
-**Examples:**
-
-```ts
-query.read();
-```
-
-<br />
-<br />
-
-## Action Class
-
-### .read()
+## 5.1 .read()
 
 所有的 Query Classes 都有 `.read()` 的查詢資料讀取方法。
 
@@ -1083,100 +1059,32 @@ query.read();
 
 - (_Promise_): promise
 
-**Examples:**
+### Examples
 
 ```ts
 query.read();
 ```
 
-## 使用情境示意
+<br />
+<br />
+
+# 6. Action Class
+
+## 6.1 .read()
+
+所有的 Query Classes 都有 `.read()` 的查詢資料讀取方法。
+
+**Arguments:**
+
+1. `invoice` (_Object_, optional): 發票參數
+   結帳時開立電子發票
+
+**Returns:**
+
+- (_Promise_): promise
+
+### Examples
 
 ```ts
-import { Merchant } from 'node-ecpay-aio';
-
-// Step 1: 建立特店
-
-const merchant = new Merchant(/* 特店設定參數 */);
-
-// [使用情境一] Step 2: 特店建立 payment => Step 3: 結帳
-
-const payment = merchant.createPayment(/* 付款參數 */);
-const result = await payment.checkout(/* (選填)發票參數 */);
-
-// [使用情境二] Step 2: 特店建立 query => Step 3: 執行查詢
-
-const query = merchant.createQuery(/* 查詢參數 */);
-const result = await query.read();
-
-// [使用情境三] Step 2: 特店建立 action => Step 3: 執行操作
-
-const action = merchant.createAction(/* 操作參數 */);
-const result = await action.execute();
-```
-
-### 結帳範例
-
-```ts
-import { Merchant, CreditOneTimePayment } from 'node-ecpay-aio';
-
-const merchant = new Merchant('Test', {
-  MerchantID: 'merchant-id',
-  HashKey: 'test-merchant-hashkey',
-  HashIV: 'test-merchant-hashiv',
-  ReturnURL: 'https://api.test.com/our/hook',
-});
-
-const creditCard = merchant.createPayment(CreditOneTimePayment, {});
-
-// Pick one:
-// 不開發票
-// const htmlRedirectPostForm = await payment.checkout();
-// 要開發票
-const htmlRedirectPostForm = await creditCard.checkout({
-  RelateNumber: 'order-123456',
-  TaxType: '1',
-  Donation: '0',
-  Print: '0',
-  InvoiceItemName: '鉛筆|橡皮擦',
-  InvoiceItemCount: '10|2',
-  InvoiceItemWord: '支|顆',
-  InvoiceItemPrice: '12|18',
-  DelayDay: 0,
-});
-```
-
-### 查詢範例
-
-```ts
-import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
-
-const merchant = new Merchant('Test', {
-  MerchantID: 'merchant-id',
-  HashKey: 'test-merchant-hashkey',
-  HashIV: 'test-merchant-hashiv',
-  ReturnURL: 'https://api.test.com/our/hook',
-});
-
-const tradeInfo = merchant.createQuery(TradeInfoQuery, {});
-const result = await tradeInfo.read();
-```
-
-### 操作範例
-
-```ts
-import { Merchant, CreditCardPeriodAction } from 'node-ecpay-aio';
-
-const merchant = new Merchant('Test', {
-  MerchantID: 'merchant-id',
-  HashKey: 'test-merchant-hashkey',
-  HashIV: 'test-merchant-hashiv',
-  ReturnURL: 'https://api.test.com/our/hook',
-});
-
-const creditReAtuh = merchant.createAction(CreditCardPeriodAction, {
-   MerchantTradeNo: 'some-trade-no';
-   Action: 'ReAuth'
-});
-
-const result = await creditReAtuh.execute();
+query.read();
 ```
