@@ -1,5 +1,3 @@
-# 注意：文件仍在撰寫中
-
 # 1. Overview
 
 綠界全方位金流(ECPay All-In-One, AIO) node.js SDK。這是根據官方 API 規格書全新實作並且支援 TypeScript 的版本，並非官方 SDK 的 fork 改寫版本。
@@ -56,7 +54,9 @@ npm install --save node-ecpay-aio
 <br />
 <br />
 
-# 3. Merchant Class
+# 3. API
+
+## Merchant Class
 
 代表**綠界特店**的 Class，它的實例帶有工廠方法 `createPayment()`、`createQuery()` 以及 `createAction()` 可以產生特店的結帳、資料查詢與信用卡作業操作。特店是指「提供綠界金流付款服務給消費者付款交易的賣家系統」，一般來講也就是你的後端系統。
 
@@ -85,7 +85,7 @@ import { Merchant } from 'node-ecpay-aio';
 
 <br />
 
-## new Merchant(mode, config[, ecpayServiceUrls])
+### new Merchant(mode, config[, ecpayServiceUrls])
 
 建立**綠界特店**的實例。建立時需給予組態 `config` 用來設定你的特店資訊。Merchant 的實例帶有工廠方法 `createPayment()`、`createQuery()` 以及 `createAction()`。
 
@@ -115,11 +115,11 @@ import { Merchant } from 'node-ecpay-aio';
 
 3. `ecpayServiceUrls` (_Object_, optional): 改寫或新增綠界 API 的服務端點資料，一般不會用到此參數。為節省說明版面，請見 [XXX(有時間再補文件)]() 說明。
 
-#### Returns:
+**Returns:**
 
 - (_Object_): merchant 實例
 
-### Examples:
+**Examples:**
 
 ```ts
 import { Merchant } from 'node-ecpay-aio';
@@ -139,19 +139,19 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-## .createPayment(PaymentClass, baseParams, params)
+### .createPayment(PaymentClass, baseParams, params)
 
 建立付款方式的工廠方法。建立時請注入要使用的 PaymentClass，並準備好每一種付款方式都要填寫的基本參數 `baseParams`，以及屬於個別付款方式的專屬參數 `params`。
 
 <br />
 
-> #### 注意
+> **注意**
 >
 > 永遠不可以省略 `params`，即使你並未使用 `params` 中的任何屬性，還是應該令其為空物件 `{}` 而非 `undefined`。這其中有一些設計考量，在此省略說明。
 
 <br />
 
-### Arguments:
+**Arguments:**
 
 1. `PaymentClass` (_Class_): 各種付款方式的 Class，包含有
    - `CreditOneTimePayment`: 信用卡一次付清
@@ -189,11 +189,11 @@ const merchant = new Merchant('Test', {
 
 3. `params` (_Object_): 根據不同的 PaymentClass 付款方式，各自需要的獨特參數。分述於下方各種付款方式範例。
 
-### Returns:
+**Returns:**
 
 - (_Object_): payment 實例
 
-### Examples:
+**Examples:**
 
 <br />
 
@@ -425,19 +425,19 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-## .createQuery(QueryClass, params)
+### .createQuery(QueryClass, params)
 
 建立交易資料查詢的工廠方法。建立時請注入要使用的 QueryClass，並準備好每一種查詢要填寫的參數 `params`。建立的 QueryClass 實例具有 `.read()` 的非同步方法可以向綠界服務發起查詢請求。Query 是冪等操作。
 
 <br />
 
-> #### 注意
+> **注意**
 >
 > 永遠不可以省略 `params`，即使你並未使用 `params` 中的任何屬性，還是應該令其為空物件 `{}` 而非 `undefined`。
 
 <br />
 
-### Arguments:
+**Arguments:**
 
 1. `QueryClass` (_Class_): 各種查詢的 Class，包含有
    - `TradeInfoQuery`: 訂單資料查詢
@@ -448,11 +448,11 @@ const merchant = new Merchant('Test', {
    - `FundingReconDetail`: 下載信用卡撥款對帳資料檔
 2. `params` (_Object_): 根據不同的 QueryClass 查詢方式，各自所需的獨特參數。分述於下方各種查詢範例。
 
-### Returns:
+**Returns:**
 
 - (_Object_): query 實例
 
-### Examples:
+**Examples:**
 
 <br />
 
@@ -944,19 +944,19 @@ const merchant = new Merchant('Test', {
 
 <br />
 
-## .createAction(ActionClass, params)
+### .createAction(ActionClass, params)
 
 建立操作的工廠方法。建立時請注入要使用的 ActionClass，並準備好每一種操作要填寫的參數 `params`。建立的 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。Action 是非冪等操作。
 
 <br />
 
-> #### 注意
+> **注意**
 >
 > 永遠不可以省略 `params`，即使你並未使用 `params` 中的任何屬性，還是應該令其為空物件 `{}` 而非 `undefined`。
 
 <br />
 
-### Arguments:
+**Arguments:**
 
 1. `ActionClass` (_Class_): 各種操作的 Class，包含有
 
@@ -965,11 +965,11 @@ const merchant = new Merchant('Test', {
 
 2. `params` (_Object_): 根據不同的 ActionClass 操作方式，各自所需的獨特參數。分述於下方各種操作範例。
 
-### Returns:
+**Returns:**
 
 - (_Object_): action 實例
 
-### Examples (各種操作範例):
+**Examples**
 
 1. 信用卡關帳、請退款作業 (`DoAction`)
 
@@ -1000,23 +1000,23 @@ const merchant = new Merchant('Test', {
 <br />
 <br />
 
-# 4. Payment Class
+## Payment Class
 
-## .checkout([invoice])
+### .checkout([invoice])
 
 所有的 Payment Classes 都有 `.checkout()` 的結帳方法。
 如果需要開立電子發票，請於結帳時帶入發票參數 `chekcout(invoice)`。如不開立發票，直接執行`checkout()`即可。
 
-### Arguments:
+**Arguments:**
 
 1. `invoice` (_Object_, optional): 發票參數
    結帳時開立電子發票
 
-### Returns:
+**Returns:**
 
 - (_String_): html redirect post form
 
-### Examples (各種操作範例):
+**Examples:**
 
 1. 不開立電子發票
 
@@ -1046,22 +1046,22 @@ const merchant = new Merchant('Test', {
 <br />
 <br />
 
-# 5. Query Class
+## Query Class
 
-## .read()
+### .read()
 
 所有的 Query Classes 都有 `.read()` 的查詢資料讀取方法。
 
-### Arguments:
+**Arguments:**
 
 1. `invoice` (_Object_, optional): 發票參數
    結帳時開立電子發票
 
-### Returns:
+**Returns:**
 
 - (_Promise_): promise
 
-### Examples (各種操作範例):
+**Examples:**
 
 ```ts
 query.read();
@@ -1070,22 +1070,22 @@ query.read();
 <br />
 <br />
 
-# 6. Action Class
+## Action Class
 
-## .read()
+### .read()
 
 所有的 Query Classes 都有 `.read()` 的查詢資料讀取方法。
 
-### Arguments:
+**Arguments:**
 
 1. `invoice` (_Object_, optional): 發票參數
    結帳時開立電子發票
 
-### Returns:
+**Returns:**
 
 - (_Promise_): promise
 
-### Examples (各種操作範例):
+**Examples:**
 
 ```ts
 query.read();
