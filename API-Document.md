@@ -54,7 +54,7 @@ npm install --save node-ecpay-aio
 <br />
 <br />
 
-# 3 Merchant Class
+# 3. Merchant Class
 
 代表**綠界特店**的 Class，它的實例帶有工廠方法 `createPayment()`、`createQuery()` 以及 `createAction()` 可以產生特店的結帳、資料查詢與信用卡作業操作。特店是指「提供綠界金流付款服務給消費者付款交易的賣家系統」，一般來講也就是你的後端系統。
 
@@ -117,7 +117,7 @@ import { Merchant } from 'node-ecpay-aio';
 
 - (_Object_): merchant 實例
 
-**Examples:**
+### Examples:
 
 ```ts
 import { Merchant } from 'node-ecpay-aio';
