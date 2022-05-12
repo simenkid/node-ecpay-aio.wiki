@@ -315,7 +315,7 @@ const merchant = new Merchant('Test', {
 
   const params: ATMPaymentParams = {
     // 皆選填
-    ExpireDate: '2022/04/18',
+    ExpireDate: 7,
     PaymentInfoURL: 'https://...',    // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
     ClientRedirectURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
   };
@@ -336,7 +336,7 @@ const merchant = new Merchant('Test', {
 
   const params: CVSPaymentParams = {
     // 皆選填
-    StoreExpireDate: '2022/04/30',
+    StoreExpireDate: 7,
     Desc_1: 'POS 機顯示條目 1',
     Desc_2: 'POS 機顯示條目 2',
     Desc_3: 'POS 機顯示條目 3',
@@ -361,7 +361,7 @@ const merchant = new Merchant('Test', {
 
   const extraParams: BARCODEPaymentParams = {
     // 皆為可選
-    StoreExpireDate: '2022/04/30',
+    StoreExpireDate: 7,
     PaymentInfoURL: 'https://...',    // 不必特別設定, 因未設定會自動吃 merchant config 的值
     ClientRedirectURL: 'https://...', // 不必特別設定, 因未設定會自動吃 merchant config 的值
     Desc_1: 'POS 機顯示條目 1',
