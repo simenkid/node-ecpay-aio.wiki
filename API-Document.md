@@ -169,7 +169,7 @@ merchant.createPayment(PaymentClass, baseParams, params);
 
 > **注意**
 >
-> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。這其中有一些擴充設計考量，在此省略說明。
+> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。
 
 <br />
 
@@ -331,7 +331,7 @@ merchant.createPayment(PaymentClass, baseParams, params);
   };
 
   const payment = merchant.createPayment(WebATMPayment, baseParams, params);
-  const htmlRedirectPostForm = await payment.checkout();
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
 ```
 
 <br />
@@ -355,7 +355,13 @@ merchant.createPayment(PaymentClass, baseParams, params);
   };
 
   const payment = merchant.createPayment(ATMPayment, baseParams, params);
-  const htmlRedirectPostForm = await payment.checkout();
+
+  // pick one
+  // (1) 取得前端瀏覽器重新導向的 Post Form
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  // 或 (2) 於後端直接建立訂單, paymentInfo 為取號結果
+  const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
+
 ```
 
 <br />
@@ -383,7 +389,12 @@ merchant.createPayment(PaymentClass, baseParams, params);
   };
 
   const payment = merchant.createPayment(CVSPayment, baseParams, params);
-  const htmlRedirectPostForm = await payment.checkout();
+
+  // pick one
+  // (1) 取得前端瀏覽器重新導向的 Post Form
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  // 或 (2) 於後端直接建立訂單, paymentInfo 為取號結果
+  const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
 ```
 
 <br />
@@ -411,7 +422,12 @@ merchant.createPayment(PaymentClass, baseParams, params);
   };
 
   const payment = merchant.createPayment(BARCODEPayment, baseParams, params);
-  const htmlRedirectPostForm = await payment.checkout();
+
+  // pick one
+  // (1) 取得前端瀏覽器重新導向的 Post Form
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  // 或 (2) 於後端直接建立訂單, paymentInfo 為取號結果
+  const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
 ```
 
 <br />
@@ -432,14 +448,14 @@ merchant.createPayment(PaymentClass, baseParams, params);
   };
 
   const payment = merchant.createPayment(AndroidPayPayment, baseParams, params);
-  const htmlRedirectPostForm = await payment.checkout();
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
 ```
 
 <br />
 
 #### 9. 使用者自選付款方式
 
-- 付款模式: 立即付款/延遲付款（須導向綠界結帳頁）
+- 付款模式: 立即付款/延遲付款（須導向綠界結帳頁；不支援 `placeOrder()`）
 - 付款類別: `ALLPayment`
 
 ```ts
@@ -484,13 +500,13 @@ merchant.createQuery(QueryClass, params);
 
 <br />
 
-建立交易資料查詢的工廠方法。建立時請注入要使用的 QueryClass，並準備好每一種查詢要填寫的參數 `params`。建立的 QueryClass 實例具有 `.read()` 的非同步方法可以向綠界服務發起查詢請求。Query 是冪等操作。
+建立交易資料查詢的工廠方法。建立時請注入要使用的 QueryClass，並準備好每一種查詢要填寫的參數 `params`。建立的 QueryClass 實例具有 `.read()` 的非同步方法可以向綠界服務發起查詢請求。查詢結果的響應格式請見 Query Class: [5.1 .read()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#51-read) API 說明。Query 是冪等操作。
 
 <br />
 
 > **注意**
 >
-> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。這其中有一些擴充設計考量，在此省略說明。
+> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。
 
 <br />
 
@@ -657,13 +673,13 @@ merchant.createAction(ActionClass, params);
 
 <br />
 
-建立操作的工廠方法。建立時請注入要使用的 ActionClass，並準備好每一種操作要填寫的參數 `params`。建立的 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。Action 是非冪等操作。
+建立操作的工廠方法。建立時請注入要使用的 ActionClass，並準備好每一種操作要填寫的參數 `params`。建立的 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。操作結果的響應格式請見 Action Class: [6.1 .execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) API 說明。Action 是非冪等操作。
 
 <br />
 
 > **注意**
 >
-> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。這其中有一些擴充設計考量，在此省略說明。
+> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。
 > <br />
 
 **Arguments:**
@@ -1504,7 +1520,7 @@ const reuslt = action.execute();
 import { Merchant } from 'node-ecpay-aio';
 
 // Step 1: 建立特店
-const merchant = new Merchant('Test', {
+const merchant = new Merchant('Test', { // 生產環境請記得將 'Test' 改成 'Production'
   MerchantID: 'your-merchant-id',
   HashKey: 'your-merchant-hashkey',
   HashIV: 'your-merchant-hashiv',
