@@ -49,12 +49,12 @@ npm install --save node-ecpay-aio
 - **Step 3**:
   - payment 可以執行結帳
     - 如果是立即付款
-      - 一定要在前端導向綠界結帳頁面: `await payment.checkout()`
+      - 一定要取得在前端重導向至綠界結帳頁面的 html: `const html = await payment.checkout()`
     - 如果是延遲付款
-      - 可以在前端導向綠界結帳頁面: `await payment.checkout()`
-      - 也可直接於後端請求建立綠界訂單: `await payment.placeOrder()`
-  - query 可以執行讀取: `await query.read()`
-  - action 可以執行操作: `await action.execute()`
+      - 可以取得在前端重導向至綠界結帳頁面的 html: `const html = await payment.checkout()`
+      - 也可直接於後端請求建立綠界訂單: `const paymentInfo = await payment.placeOrder()`
+  - query 可以執行讀取: `const data = await query.read()`
+  - action 可以執行操作: `const result = await action.execute()`
 
 <br />
 <br />
@@ -68,7 +68,7 @@ npm install --save node-ecpay-aio
 > 1. 參數 Schema 或參數間的相依條件已有防衛性驗證，違反規則即會拋錯，故 NEA 文件不會特別說明這些限制。
 > 1. 參數型別是嚴格的，字串就是字串，數字就是數字。官方的 SDK 會自動將字串轉數字，但 NEA 不會，因為這會造成型別混淆。你心裡只要記住幾乎 99% 的參數都是字串，僅有部分涉及「金額」、「次數」、「天數」的地方才會有數字出現。
 > 1. 關於可用參數及其型別、選項，TypeScript 會協助你。不過，到底要用 TS 還是 JS 來寫，由你自行決定。
-> 1. 空值與 undefined 不同。在官方手冊中提到的「空值」在 NEA 中一律是指空字串 `''` 而不是 `null` 或 `undefined`。本模組中，只要是 `undefined` 的參數，皆不會編入 x-www-form-urlencoded 的鍵值對字串中。如果你想要將屬性編入 post 字串，請給予該屬性空字串 `''`，而非給予 `undefined`。綠界的**請求參數**並不使用 `null`，故請勿使用 `null` 表示空值。
+> 1. 空值與 undefined 不同。在官方手冊中提到的「空值」在 NEA 中一律是指空字串 `''` 而不是 `null` 或 `undefined`。在 NEA，只要是 `undefined` 的參數，皆不會編入 x-www-form-urlencoded 的鍵值對字串中。如果你想要將屬性編入 post 字串，請給予該屬性空字串 `''`，而非給予 `undefined`。綠界的**請求參數**並不使用 `null`，故請勿使用 `null` 表示空值。
 
 <br />
 <br />
@@ -133,6 +133,12 @@ new Merchant(mode, config[, ecpayServiceUrls])
 
 <br />
 
+**Errors:**
+
+- (_ValidationError_): `ValidationError` 實例
+
+<br />
+
 **Examples:**
 
 ```ts
@@ -158,7 +164,7 @@ const merchant = new Merchant('Test', {
 **Syntax:**
 
 ```ts
-merchant.createPayment(PaymentClass, baseParams, params);
+merchant.createPayment(PaymentClass, baseParams[, params]);
 ```
 
 <br />
@@ -169,7 +175,7 @@ merchant.createPayment(PaymentClass, baseParams, params);
 
 > **注意**
 >
-> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。
+> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`，保持一致的呼叫風格。
 
 <br />
 
@@ -214,6 +220,12 @@ merchant.createPayment(PaymentClass, baseParams, params);
 **Returns:**
 
 - (_Object_): payment 實例
+
+<br />
+
+**Errors:**
+
+- (_ValidationError_): `ValidationError` 實例
 
 <br />
 
@@ -527,6 +539,12 @@ merchant.createQuery(QueryClass, params);
 
 <br />
 
+**Errors:**
+
+- (_ValidationError_): `ValidationError` 實例
+
+<br />
+
 **Examples:**
 
 #### 1. 查詢訂單資料
@@ -673,7 +691,7 @@ merchant.createAction(ActionClass, params);
 
 <br />
 
-建立操作的工廠方法。建立時請注入要使用的 ActionClass，並準備好每一種操作要填寫的參數 `params`。建立的 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。操作結果的響應格式請見 Action Class: [6.1 .execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) API 說明。Action 是非冪等操作。
+建立操作的工廠方法。建立時請注入要使用的 Action Class，並準備好每一種操作要填寫的參數 `params`。建立的 Action Class 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。操作結果的響應格式請見 Action Class: [6.1 .execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) API 說明。Action 是非冪等操作。
 
 <br />
 
@@ -689,11 +707,18 @@ merchant.createAction(ActionClass, params);
    - `DoAction`: 信用卡請退款作業
    - `CreditCardPeriodAction`: 信用卡定期定額訂單作業
 
-2. `params` (_Object_): 根據不同的 ActionClass 操作方式，各自所需的獨特參數。分述於下方各種操作範例。
+2. `params` (_Object_): 根據不同的 Action Class 操作方式，各自所需的獨特參數。分述於下方各種操作範例。
 
 **Returns:**
 
 - (_Object_): action 實例
+
+<br />
+
+
+**Errors:**
+
+- (_ValidationError_): `ValidationError` 實例
 
 <br />
 
@@ -796,6 +821,15 @@ payment.checkout([invoice]);
 **Returns:**
 
 - (_String_): html redirect post form
+
+<br />
+
+**Errors:**
+
+- (_QueryError_): `QueryError` 實例
+- (_CheckMacValueError_): `CheckMacValueError` 實例
+
+<br />
 
 **Examples:**
 
@@ -904,6 +938,15 @@ payment.placeOrder([invoice]);
 
 - (_Object_): 取號結果
 
+<br />
+
+**Errors:**
+
+- (_PlaceOrderError_): `PlaceOrderError` 實例
+- (_CheckMacValueError_): `CheckMacValueError` 實例
+
+<br />
+
 **Examples:**
 
 #### 1. 不開立電子發票
@@ -945,6 +988,15 @@ query.read();
 **Returns:**
 
 - (_Promise_): promise
+
+<br />
+
+<br />
+
+**Errors:**
+
+- (_QueryError_): `QueryError` 實例
+- (_CheckMacValueError_): `CheckMacValueError` 實例
 
 <br />
 
@@ -1500,6 +1552,13 @@ action.execute();
 **Returns:**
 
 - (_Promise_): promise
+
+<br />
+
+**Errors:**
+
+- (_ActionError_): `ActionError` 實例
+- (_CheckMacValueError_): `CheckMacValueError` 實例
 
 <br />
 
