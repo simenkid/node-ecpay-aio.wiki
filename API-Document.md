@@ -1573,7 +1573,51 @@ const reuslt = action.execute();
 <br />
 <br />
 
-# 7. 範例
+# 7. Error Classes
+
+# 8. 發票格式
+
+```ts
+ RelateNumber: 'nea-ci',
+    TaxType: '1',
+    Donation: '0',
+    Print: '0',
+    InvoiceItemName: 'item1|item2',
+    InvoiceItemCount: '2|5',
+    InvoiceItemWord: '台|張',
+    InvoiceItemPrice: '100|50',
+    InvoiceRemark: '測試發票備註',
+    CustomerPhone: '0911111111',
+
+const invoice = {
+  RelateNumber: 'unique-id-for-a-customer',
+  TaxType: '1',  // '1': 應稅, '2': 零税, '3': 免稅, '9': 混合
+
+//  CustomerID?: string;  // 客戶編號
+  CustomerIdentifier?: string; // 統編
+  CustomerName?: string; // 客戶名稱, 若設定要印發票則必填
+  CustomerAddr?: string; // 客戶地址, 若設定要印發票則必填
+  CustomerPhone?: string; // 聯絡電話, 必需要為手機號碼, 與 CustomerEmail 需二擇一
+  CustomerEmail?: string; // 信箱, 與 CustomerPhone 需二擇一
+  ClearanceMark?: '1', // '1': 非經海關, '2': 經海關, TaxType若為'2', 此欄必填
+  CarruerType?: '', // '': 無載具, '1': 特店載具, '2': 自然人憑證, '3': 手機條碼; 若有設統編, 不可用 '1' 與 '2'
+                    // 設定發票要列印時(Print: '1'), CarruerType必須設無載具
+  CarruerNum?: string; //  無載具: '', 特店載具: '統編+RelateNumber(此欄由綠界設定)', 自然人憑證: 'AB12345...', 手機條碼: '/Yabc123'
+  Donation: '0', // '0': 不捐贈, '1': 捐贈, 當有統編時不能填捐贈
+  LoveCode: '123456', // 受贈單位碼, 當選擇捐贈時, 此欄必填
+  Print: '1' | '0'; // '1': 列印發票, '0': 不列印, 捐贈時只能選不列印, 有統編時只能選列印
+  InvoiceItemName: string;
+  InvoiceItemCount: string;
+  InvoiceItemWord: string;
+  InvoiceItemPrice: string;
+  InvoiceItemTaxType?: string;
+  InvoiceRemark?: string;
+  DelayDay?: number;
+  InvType?: '07';
+}
+```
+
+# 9. 範例
 
 ```ts
 import { Merchant } from 'node-ecpay-aio';
