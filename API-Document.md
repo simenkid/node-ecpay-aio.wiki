@@ -1,6 +1,6 @@
 # 1. Overview
 
-node-ecpay-aio (NEA) 是綠界全方位金流(ECPay All-In-One, AIO) Node.js SDK。NEA 是根據官方 API 規格書全新實作並且支援 TypeScript 的版本，並非官方 SDK 的 fork 改寫版本。
+node-ecpay-aio (NEA) 是綠界全方位金流(AIO)的 Node.js SDK。NEA 是根據官方 API 規格書的全新實作並且支援 TypeScript，它並非官方 SDK 的 fork 改寫版本。
 
 > 因綠界主要使用者皆在台灣，故 NEA 文件皆以中文書寫。
 
