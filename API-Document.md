@@ -18,25 +18,25 @@ npm install --save node-ecpay-aio
 # 2. 使用流程說說明
 
 ```
-          Step 1           |               Step 2                  |           Step 3
+          Step 1           |               Step 2               |           Step 3
 
-                                                      +------------+
-                             merchant.createPayment() |            |
-                           +------------------------->|   payment  |--> await payment.checkout()
-                           |                          |            |
-                           |                          +------------+
+                                                   +------------+
+                             .createPayment()      |            |--> await payment.checkout()
+                           +---------------------->|   payment  |
+                           |                       |            |--> await payment.placeOrder()
+                           |                       +------------+
                            |
-                    +------------+                    +------------+
-                    |            | .createQuery()     |            |
- new Merchant() --->|  merchant  |------------------->|   query    |--> await query.read()
-                    |            |                    |            |
-                    +------------+                    +------------+
+                    +------------+                 +------------+
+                    |            | .createQuery()  |            |
+ new Merchant() --->|  merchant  |---------------->|   query    |--> await query.read()
+                    |            |                 |            |
+                    +------------+                 +------------+
                            |
-                           |                          +------------+
-                           |                          |            |
-                           +------------------------->|   action   |--> await action.execute()
-                             merchant.createAction()  |            |
-                                                      +------------+
+                           |                       +------------+
+                           |                       |            |
+                           +---------------------->|   action   |--> await action.execute()
+                             .createAction()       |            |
+                                                   +------------+
 ```
 
 <br />
@@ -49,10 +49,10 @@ npm install --save node-ecpay-aio
 - **Step 3**:
   - payment 可以執行結帳
     - 如果是立即付款
-      - 一定要導向綠界結帳頁面: `await payment.checkout()`
+      - 一定要在前端導向綠界結帳頁面: `await payment.checkout()`
     - 如果是延遲付款
-      - 可以導向綠界結帳頁面: `await payment.checkout()`
-      - 或不導向，直接請求建立綠界訂單: `await payment.placeOrder()`
+      - 可以在前端導向綠界結帳頁面: `await payment.checkout()`
+      - 也可直接於後端請求建立綠界訂單: `await payment.placeOrder()`
   - query 可以執行讀取: `await query.read()`
   - action 可以執行操作: `await action.execute()`
 
@@ -125,7 +125,7 @@ new Merchant(mode, config[, ecpayServiceUrls])
    }
    ```
 
-3. `ecpayServiceUrls` (_Object_, optional): 改寫或新增綠界 API 的服務端點資料，一般不會用到此參數。為節省說明版面，請見 [XXX(有時間再補文件)]() 說明。
+3. `ecpayServiceUrls` (_Object_, optional): 改寫或新增綠界 API 的服務端點資料，一般不會用到此參數。為節省說明版面，此處暫省略說明。
 
 **Returns:**
 
@@ -169,7 +169,7 @@ merchant.createPayment(PaymentClass, baseParams, params);
 
 > **注意**
 >
-> 永遠不可以省略 `params`，即使你並未使用 `params` 中的任何屬性，還是應該令其為空物件 `{}` 而非 `undefined`。這其中有一些設計考量，在此省略說明。
+> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。這其中有一些擴充設計考量，在此省略說明。
 
 <br />
 
@@ -490,7 +490,7 @@ merchant.createQuery(QueryClass, params);
 
 > **注意**
 >
-> 永遠不可以省略 `params`，即使你並未使用 `params` 中的任何屬性，還是應該令其為空物件 `{}` 而非 `undefined`。
+> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。這其中有一些擴充設計考量，在此省略說明。
 
 <br />
 
@@ -663,9 +663,8 @@ merchant.createAction(ActionClass, params);
 
 > **注意**
 >
-> 永遠不可以省略 `params`，即使你並未使用 `params` 中的任何屬性，還是應該令其為空物件 `{}` 而非 `undefined`。
-
-<br />
+> 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。這其中有一些擴充設計考量，在此省略說明。
+> <br />
 
 **Arguments:**
 
@@ -742,6 +741,21 @@ const result = await action.execute(); // {}
 <br />
 
 # 4. Payment Class
+
+Payment Classes 分類如下:
+
+- 立即付款類
+
+  - `CreditOneTimePayment`: 信用卡一次付清
+  - `CreditDividePayment`: 信用卡分期付款
+  - `CreditPeriodPayment`: 信用卡定期定額 (訂閱式收費)
+  - `AndroidPayPaymen`: Google Pay 付款。綠界目前暫時停止此服務，目前產生 AndroidPayPayment 時會自動 throw Error。
+
+- 延遲付款類
+  - `WebATMPayment`: WebATM 付款
+  - `ATMPayment`: ATM 付款
+  - `CVSPayment`: 超商代碼付款
+  - `BARCODEPayment`: 超商條碼付款
 
 ## 4.1 .checkout()
 
@@ -861,8 +875,7 @@ payment.placeOrder([invoice]);
 
 <br />
 
-只有延遲付款的 Payment Classes 才有 `.placeOrder()` 的方法。
-如果需要開立電子發票，請於結帳時帶入發票參數 `placeOrder(invoice)`。如不開立發票，直接執行`placeOrder()`即可。
+只有**延遲付款**的 Payment Classes 才有 `.placeOrder()` 方法。 如果需要開立電子發票，請於結帳時帶入發票參數`placeOrder(invoice)`。如不開立發票，直接執行`placeOrder()`即可。
 
 <br />
 
