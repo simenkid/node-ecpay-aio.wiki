@@ -248,9 +248,7 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, CreditOneTimePayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
+  const merchant = new Merchant('Test', { /* 略 */ });
 
   const baseParams: BasePaymentParams = {
     MerchantTradeNo: 'NEA12345678',
@@ -290,12 +288,8 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, CreditDividePayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
-  const baseParams: BasePaymentParams = {
-    /* 略 */
-  };
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
   const extraParams: CreditDividePaymentParams = {
     // 必填
@@ -326,12 +320,8 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, CreditPeriodPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
-  const baseParams: BasePaymentParams = {
-    /* 略 */
-  };
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
   const params: CreditPeriodPaymentParams = {
     // 必填
@@ -366,12 +356,8 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, WebATMPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
-  const baseParams: BasePaymentParams = {
-    /* 略 */
-  };
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
   const params: WebATMPaymentParams = {
     /* 無參數, 請保持空物件*/
@@ -391,12 +377,8 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, ATMPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
-  const baseParams: BasePaymentParams = {
-    /* 略 */
-  };
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
   const params: ATMPaymentParams = {
     // 皆選填
@@ -424,12 +406,8 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, CVSPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
-  const baseParams: BasePaymentParams = {
-    /* 略 */
-  };
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
   const params: CVSPaymentParams = {
     // 皆選填
@@ -461,12 +439,8 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, BARCODEPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
-  const baseParams: BasePaymentParams = {
-    /* 略 */
-  };
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
   const extraParams: BARCODEPaymentParams = {
     // 皆為可選
@@ -498,12 +472,8 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, AndroidPayPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
-  const baseParams: BasePaymentParams = {
-    /* 略 */
-  };
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
   const params: AndroidPayPaymentParams = {
     /* 綠界當前不提供此服務, 無參數, 請保持空物件 */
@@ -523,12 +493,8 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, ALLPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
-  const baseParams: BasePaymentParams = {
-    /* 略 */
-  };
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
   const params: ALLPaymentParams = {
     // 選填
@@ -602,9 +568,7 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
+  const merchant = new Merchant('Test', { /* 略 */ });
 
   const query = merchant.createQuery(TradeInfoQuery, {
     MerchantTradeNo: 'NEA12345678',
@@ -623,9 +587,7 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
+  const merchant = new Merchant('Test', { /* 略 */ });
 
   const query = merchant.createQuery(PaymentInfoQuery, {
     MerchantTradeNo: 'NEA12345678',
@@ -644,9 +606,7 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
+  const merchant = new Merchant('Test', { /* 略 */ });
 
   const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
     MerchantTradeNo: 'NEA12345678',
@@ -664,9 +624,7 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, TradeV2Query } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
+  const merchant = new Merchant('Test', { /* 略 */ });
 
   const query = merchant.createQuery(TradeV2Query, {
     CreditRefundId: 10123456,  // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
@@ -686,9 +644,7 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
+  const merchant = new Merchant('Test', { /* 略 */ });
 
   const query = merchant.createQuery(TradeNoAioQuery, {
     // 必填
@@ -719,9 +675,7 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, FundingReconDetail } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
+  const merchant = new Merchant('Test', { /* 略 */ });
 
   const query = merchant.createQuery(FundingReconDetail, {
     // 必填
@@ -1120,9 +1074,7 @@ query.read();
 ```ts
 import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(TradeInfoQuery, {
   MerchantTradeNo: 'NEA12345678',
@@ -1364,9 +1316,7 @@ const data = await query.read(); // 響應格式列如下方
 ```ts
 import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(PaymentInfoQuery, {
   MerchantTradeNo: 'NEA12345678',
@@ -1464,9 +1414,7 @@ const data = await query.read();
 ```ts
 import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
   MerchantTradeNo: 'NEA12345678',
@@ -1521,9 +1469,7 @@ const data = await query.read();
 ```ts
 import { Merchant, TradeV2Query } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(TradeV2Query, {
   CreditRefundId: 10123456,  // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
@@ -1569,9 +1515,7 @@ const data = await query.read();
 ```ts
 import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(TradeNoAioQuery, {
   // 必填
@@ -1606,9 +1550,7 @@ const data = await query.read(); // csv檔
 ```ts
 import { Merchant, FundingReconDetail } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(FundingReconDetail, {
   // 必填
@@ -1711,9 +1653,7 @@ action.execute();
 ```ts
 import { Merchant, CreditCardPeriodAction } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const action = merchant.createAction(CreditCardPeriodAction, {
   // 皆為必填
