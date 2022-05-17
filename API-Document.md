@@ -14,31 +14,15 @@ npm install --save node-ecpay-aio
 
 <br />
 
-## API 表
+## APIs
 
-* Merchant Class 
-  * [new Merchant()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#31-new-merchant)
-  * [.createPayment()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#32-createpayment)
-  * [.createQuery()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#33-createquery)
-  * [.createAction()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#34-createaction)
-* Payment Class 
-  * [.checkout()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#41-checkout)
-  * [.placeOrder()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#42-placeorder)
-* Query Class 
-  * [.read()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#51-read)
-* Action Class 
-  * [.execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute)
+* Merchant Class: [new Merchant()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#31-new-merchant) / [.createPayment()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#32-createpayment) / [.createQuery()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#33-createquery) / [.createAction()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#34-createaction)
+* Payment Class: [.checkout()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#41-checkout) / [.placeOrder()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#42-placeorder)
+* Query Class: [.read()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#51-read)
+* Action Class: [.execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute)
 
-* Error Class 
-  * [ValidationError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute)
-  * [PlaceOrderError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute)
-  * [QueryError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute)
-  * [ActionError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute)
-  * [CheckMacValueError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute)
-
-* Utilities
-  * [isValidReceivedCheckMacValue](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#81-isvalidreceivedcheckmacvalue)
-  * [getCurrentTaipeiTimeString](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#82-getcurrenttaipeitimestring)
+* Error Classes: [ValidationError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [PlaceOrderError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [QueryError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [ActionError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [CheckMacValueError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes)
+* Utilities: [isValidReceivedCheckMacValue](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#81-isvalidreceivedcheckmacvalue) / [getCurrentTaipeiTimeString](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#82-getcurrenttaipeitimestring)
  
 
 
