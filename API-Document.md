@@ -21,7 +21,7 @@ npm install --save node-ecpay-aio
 - Query Class: [.read()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#51-read)
 - Action Class: [.execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute)
 
-- Error Classes: [ValidationError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [PlaceOrderError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [QueryError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [ActionError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [CheckMacValueError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes)
+- Error Classes: [ValidationError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#71-validationerror) / [PlaceOrderError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#72-placeordererror) / [QueryError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#73-queryerror) / [ActionError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#74-actionerror) / [CheckMacValueError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#75-checkmacvalueerror)
 - Utilities: [isValidReceivedCheckMacValue](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#81-isvalidreceivedcheckmacvalue) / [getCurrentTaipeiTimeString](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#82-getcurrenttaipeitimestring)
 
 <br />
