@@ -784,10 +784,10 @@ Payment Classes 分類如下:
   - `CreditOneTimePayment`: 信用卡一次付清
   - `CreditDividePayment`: 信用卡分期付款
   - `CreditPeriodPayment`: 信用卡定期定額 (訂閱式收費)
+  - `WebATMPayment`: WebATM 付款
   - `AndroidPayPaymen`: Google Pay 付款。綠界目前暫時停止此服務，目前產生 AndroidPayPayment 時會自動 throw Error。
 
 - 延遲付款類
-  - `WebATMPayment`: WebATM 付款
   - `ATMPayment`: ATM 付款
   - `CVSPayment`: 超商代碼付款
   - `BARCODEPayment`: 超商條碼付款
@@ -1772,7 +1772,7 @@ const reuslt = await action.execute();
 
 ## 8.1 isValidReceivedCheckMacValue()
 
-用於檢驗響應資料物件中的 `CheckMacValue` 值是否正確。如果響應資料中並未帶有 `CheckMacValue` 欄位，函數執行時將會拋出錯誤。NEA 提供的查詢 API 會自動檢驗響應的校驗碼是否正確，故此函數的主要用途給開發者在實作 `ReturnURL`, `PeriodReturnURL`, `PaymentInfoURL` 等 webhooks 時檢驗收到的資料時使用。
+用於檢驗響應資料物件中的 `CheckMacValue` 值是否正確。如果響應資料中並未帶有 `CheckMacValue` 欄位，函數執行時將會拋出錯誤。NEA 提供的查詢 API 會自動檢驗響應的校驗碼是否正確，故此函數的主要用途是給開發者在實作 `ReturnURL`, `PeriodReturnURL`, `PaymentInfoURL` 等 webhooks 時檢驗收到的資料使用。
 
 <br />
 
