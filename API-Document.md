@@ -246,40 +246,38 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
 - 付款模式: 立即付款（須導向綠界結帳頁）
 - 付款類別: `CreditOneTimePayment`
 
-```ts
-import { Merchant, CreditOneTimePayment } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, CreditOneTimePayment } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+  const merchant = new Merchant('Test', { /* 略 */ });
 
-const baseParams: BasePaymentParams = {
-  MerchantTradeNo: 'NEA12345678',
-  MerchantTradeDate: '2021/04/17 10:55:26',
-  TotalAmount: 1000,
-  TradeDesc: '交易描述',
-  ItemName: '商品名稱',
-  // ReturnURL: undefined,      // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
-  // ClientBackURL: undefined,  // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的轉導網址
-  // OrderResultURL: undefined, // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的轉導網址
-};
+  const baseParams: BasePaymentParams = {
+    MerchantTradeNo: 'NEA12345678',
+    MerchantTradeDate: '2021/04/17 10:55:26',
+    TotalAmount: 1000,
+    TradeDesc: '交易描述',
+    ItemName: '商品名稱',
+    // ReturnURL: undefined,      // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
+    // ClientBackURL: undefined,  // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的轉導網址
+    // OrderResultURL: undefined, // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的轉導網址
+  };
 
-const params: CreditOneTimePaymentParams = {
-  // 皆為選填
-  BindingCard: 1, // 記憶信用卡: 1 (記) | 0 (不記)
-  MerchantMemberID: '2000132u001', // 記憶卡片需加註識別碼: MerchantId+廠商會員編號
-  Language: 'ENG', // 語系: undefined(繁中) | 'ENG' | 'KOR' | 'JPN' | 'CHI'
-  Redeem: 'Y', // 紅利折抵: undefined(不用) | 'Y' (使用)
-  UnionPay: 2, // [需申請] 銀聯卡: 0 (可用, default) | 1 (導至銀聯網) | 2 (不可用)
-};
+  const params: CreditOneTimePaymentParams = {
+    // 皆為選填
+    BindingCard: 1, // 記憶信用卡: 1 (記) | 0 (不記)
+    MerchantMemberID: '2000132u001', // 記憶卡片需加註識別碼: MerchantId+廠商會員編號
+    Language: 'ENG', // 語系: undefined(繁中) | 'ENG' | 'KOR' | 'JPN' | 'CHI'
+    Redeem: 'Y', // 紅利折抵: undefined(不用) | 'Y' (使用)
+    UnionPay: 2, // [需申請] 銀聯卡: 0 (可用, default) | 1 (導至銀聯網) | 2 (不可用)
+  };
 
-const payment = merchant.createPayment(
-  CreditOneTimePayment,
-  baseParams,
-  params
-);
-const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
-```
+  const payment = merchant.createPayment(
+    CreditOneTimePayment,
+    baseParams,
+    params
+  );
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  ```
 
 <br />
 
@@ -288,30 +286,26 @@ const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
 - 付款模式: 立即付款（須導向綠界結帳頁）
 - 付款類別: `CreditDividePayment`
 
-```ts
-import { Merchant, CreditDividePayment } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, CreditDividePayment } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
-const baseParams: BasePaymentParams = {
-  /* 略 */
-};
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
-const extraParams: CreditDividePaymentParams = {
-  // 必填
-  CreditInstallment: '3', // 分期數: '3' | '6' | '12' | '18' | '24' | '30N'(圓夢彈性分期)
-  // 選填
-  BindingCard: 0,
-  MerchantMemberID: undefined, // 寫 undefined 只是表示有此參數可設定, 實際上不賦值就不用寫此屬性
-  Language: undefined, // 同上
-  Redeem: undefined, // 同上
-  UnionPay: undefined, // 同上
-};
+  const extraParams: CreditDividePaymentParams = {
+    // 必填
+    CreditInstallment: '3', // 分期數: '3' | '6' | '12' | '18' | '24' | '30N'(圓夢彈性分期)
+    // 選填
+    BindingCard: 0,
+    MerchantMemberID: undefined, // 寫 undefined 只是表示有此參數可設定, 實際上不賦值就不用寫此屬性
+    Language: undefined, // 同上
+    Redeem: undefined, // 同上
+    UnionPay: undefined, // 同上
+  };
 
-const payment = merchant.createPayment(CreditDividePayment, baseParams, params);
-const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
-```
+  const payment = merchant.createPayment(CreditDividePayment, baseParams, params);
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  ```
 
 <br />
 
@@ -320,34 +314,30 @@ const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
 - 付款模式: 立即付款（須導向綠界結帳頁）
 - 付款類別: `CreditPeriodPayment`
 
-```ts
-import { Merchant, CreditPeriodPayment } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, CreditPeriodPayment } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
-const baseParams: BasePaymentParams = {
-  /* 略 */
-};
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
-const params: CreditPeriodPaymentParams = {
-  // 必填
-  PeriodAmount: 500, // 週期授權金額, 須與 baseParams.TotalAmount 相等, 否則拋錯
-  PeriodType: 'M', // 'D'(日) | 'M'(月) | 'Y'(年)
-  Frequency: 1, // 多久執行一次, min: 1, max: 365(天) | 12(月) | 1(年)
-  ExecTimes: 10, // 執行次數, min: 1, max: 999(天) | 99(月) | 9(年)
-  // 選填
-  BindingCard: 0,
-  MerchantMemberID: undefined,
-  Language: undefined,
-  Redeem: undefined,
-  UnionPay: 2,
-  PeriodReturnURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
-};
+  const params: CreditPeriodPaymentParams = {
+    // 必填
+    PeriodAmount: 500, // 週期授權金額, 須與 baseParams.TotalAmount 相等, 否則拋錯
+    PeriodType: 'M', // 'D'(日) | 'M'(月) | 'Y'(年)
+    Frequency: 1, // 多久執行一次, min: 1, max: 365(天) | 12(月) | 1(年)
+    ExecTimes: 10, // 執行次數, min: 1, max: 999(天) | 99(月) | 9(年)
+    // 選填
+    BindingCard: 0,
+    MerchantMemberID: undefined,
+    Language: undefined,
+    Redeem: undefined,
+    UnionPay: 2,
+    PeriodReturnURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
+  };
 
-const payment = merchant.createPayment(CreditPeriodPayment, baseParams, params);
-const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
-```
+  const payment = merchant.createPayment(CreditPeriodPayment, baseParams, params);
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  ```
 
 <br />
 
@@ -356,23 +346,19 @@ const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
 - 付款模式: 立即付款（須導向綠界結帳頁）
 - 付款類別: `WebATMPayment`
 
-```ts
-import { Merchant, WebATMPayment } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, WebATMPayment } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
-const baseParams: BasePaymentParams = {
-  /* 略 */
-};
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
-const params: WebATMPaymentParams = {
-  /* 無參數, 請保持空物件*/
-};
+  const params: WebATMPaymentParams = {
+    /* 無參數, 請保持空物件*/
+  };
 
-const payment = merchant.createPayment(WebATMPayment, baseParams, params);
-const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
-```
+  const payment = merchant.createPayment(WebATMPayment, baseParams, params);
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  ```
 
 <br />
 
@@ -381,31 +367,27 @@ const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
 - 付款模式: 延遲付款（可選擇是否導向綠界結帳頁）
 - 付款類別: `ATMPayment`
 
-```ts
-import { Merchant, ATMPayment } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, ATMPayment } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
-const baseParams: BasePaymentParams = {
-  /* 略 */
-};
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
-const params: ATMPaymentParams = {
-  // 皆選填
-  ExpireDate: 7,
-  PaymentInfoURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
-  ClientRedirectURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
-};
+  const params: ATMPaymentParams = {
+    // 皆選填
+    ExpireDate: 7,
+    PaymentInfoURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
+    ClientRedirectURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
+  };
 
-const payment = merchant.createPayment(ATMPayment, baseParams, params);
+  const payment = merchant.createPayment(ATMPayment, baseParams, params);
 
-// pick one
-// (1) 取得前端瀏覽器重新導向的 Post Form
-const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
-// 或 (2) 於後端直接建立訂單, paymentInfo 為取號結果
-const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
-```
+  // pick one
+  // (1) 取得前端瀏覽器重新導向的 Post Form
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  // 或 (2) 於後端直接建立訂單, paymentInfo 為取號結果
+  const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
+  ```
 
 <br />
 
@@ -414,35 +396,31 @@ const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
 - 付款模式: 延遲付款（可選擇是否導向綠界結帳頁）
 - 付款類別: `CVSPayment`
 
-```ts
-import { Merchant, CVSPayment } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, CVSPayment } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
-const baseParams: BasePaymentParams = {
-  /* 略 */
-};
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
-const params: CVSPaymentParams = {
-  // 皆選填
-  StoreExpireDate: 7,
-  Desc_1: 'POS 機顯示條目 1',
-  Desc_2: 'POS 機顯示條目 2',
-  Desc_3: 'POS 機顯示條目 3',
-  Desc_4: 'POS 機顯示條目 4',
-  PaymentInfoURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
-  ClientRedirectURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
-};
+  const params: CVSPaymentParams = {
+    // 皆選填
+    StoreExpireDate: 7,
+    Desc_1: 'POS 機顯示條目 1',
+    Desc_2: 'POS 機顯示條目 2',
+    Desc_3: 'POS 機顯示條目 3',
+    Desc_4: 'POS 機顯示條目 4',
+    PaymentInfoURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
+    ClientRedirectURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
+  };
 
-const payment = merchant.createPayment(CVSPayment, baseParams, params);
+  const payment = merchant.createPayment(CVSPayment, baseParams, params);
 
-// pick one
-// (1) 取得前端瀏覽器重新導向的 Post Form
-const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
-// 或 (2) 於後端直接建立訂單, paymentInfo 為取號結果
-const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
-```
+  // pick one
+  // (1) 取得前端瀏覽器重新導向的 Post Form
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  // 或 (2) 於後端直接建立訂單, paymentInfo 為取號結果
+  const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
+  ```
 
 <br />
 
@@ -451,35 +429,31 @@ const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
 - 付款模式: 延遲付款（可選擇是否導向綠界結帳頁）
 - 付款類別: `BARCODEPayment`
 
-```ts
-import { Merchant, BARCODEPayment } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, BARCODEPayment } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
-const baseParams: BasePaymentParams = {
-  /* 略 */
-};
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
-const extraParams: BARCODEPaymentParams = {
-  // 皆為可選
-  StoreExpireDate: 7,
-  PaymentInfoURL: 'https://...', // 不必特別設定, 因未設定會自動吃 merchant config 的值
-  ClientRedirectURL: 'https://...', // 不必特別設定, 因未設定會自動吃 merchant config 的值
-  Desc_1: 'POS 機顯示條目 1',
-  Desc_2: 'POS 機顯示條目 2',
-  Desc_3: 'POS 機顯示條目 3',
-  Desc_4: 'POS 機顯示條目 4',
-};
+  const extraParams: BARCODEPaymentParams = {
+    // 皆為可選
+    StoreExpireDate: 7,
+    PaymentInfoURL: 'https://...', // 不必特別設定, 因未設定會自動吃 merchant config 的值
+    ClientRedirectURL: 'https://...', // 不必特別設定, 因未設定會自動吃 merchant config 的值
+    Desc_1: 'POS 機顯示條目 1',
+    Desc_2: 'POS 機顯示條目 2',
+    Desc_3: 'POS 機顯示條目 3',
+    Desc_4: 'POS 機顯示條目 4',
+  };
 
-const payment = merchant.createPayment(BARCODEPayment, baseParams, params);
+  const payment = merchant.createPayment(BARCODEPayment, baseParams, params);
 
-// pick one
-// (1) 取得前端瀏覽器重新導向的 Post Form
-const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
-// 或 (2) 於後端直接建立訂單, paymentInfo 為取號結果
-const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
-```
+  // pick one
+  // (1) 取得前端瀏覽器重新導向的 Post Form
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  // 或 (2) 於後端直接建立訂單, paymentInfo 為取號結果
+  const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
+  ```
 
 <br />
 
@@ -488,23 +462,19 @@ const paymentInfo = await payment.placeOrder(/* 可選填發票 */);
 - 付款模式: 立即付款（AIO 目前已停止本服務）
 - 付款類別: `AndroidPayPayment`
 
-```ts
-import { Merchant, AndroidPayPayment } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, AndroidPayPayment } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
-const baseParams: BasePaymentParams = {
-  /* 略 */
-};
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
-const params: AndroidPayPaymentParams = {
-  /* 綠界當前不提供此服務, 無參數, 請保持空物件 */
-};
+  const params: AndroidPayPaymentParams = {
+    /* 綠界當前不提供此服務, 無參數, 請保持空物件 */
+  };
 
-const payment = merchant.createPayment(AndroidPayPayment, baseParams, params);
-const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
-```
+  const payment = merchant.createPayment(AndroidPayPayment, baseParams, params);
+  const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
+  ```
 
 <br />
 
@@ -513,35 +483,31 @@ const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
 - 付款模式: 立即付款/延遲付款（須導向綠界結帳頁；不支援 `placeOrder()`）
 - 付款類別: `ALLPayment`
 
-```ts
-import { Merchant, ALLPayment } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, ALLPayment } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
-const baseParams: BasePaymentParams = {
-  /* 略 */
-};
+  const merchant = new Merchant('Test', { /* 略 */ });
+  const baseParams: BasePaymentParams = { /* 略 */ };
 
-const params: ALLPaymentParams = {
-  // 選填
-  IgnorePayment: ['WebATM', 'ATM'],
-  // 陣列可填 'Credit', 'WebATM', 'ATM', 'CVS', 'BARCODE', 'AndroidPay'
-  // 表示不提供這些付款方式給消費者選擇
+  const params: ALLPaymentParams = {
+    // 選填
+    IgnorePayment: ['WebATM', 'ATM'],
+    // 陣列可填 'Credit', 'WebATM', 'ATM', 'CVS', 'BARCODE', 'AndroidPay'
+    // 表示不提供這些付款方式給消費者選擇
 
-  // 其餘參數: 根據可用的付款方式, 將所有 params 結合起來在此設定
-  //          個別設定請參考前述 1~8 之設定
-  BindingCard: 0,
-  MerchantMemberID: undefined,
-  Language: undefined,
-  Redeem: undefined,
-  UnionPay: 2,
-  // ... 略
-};
+    // 其餘參數: 根據可用的付款方式, 將所有 params 結合起來在此設定
+    //          個別設定請參考前述 1~8 之設定
+    BindingCard: 0,
+    MerchantMemberID: undefined,
+    Language: undefined,
+    Redeem: undefined,
+    UnionPay: 2,
+    // ... 略
+  };
 
-const payment = merchant.createPayment(ALLPayment, baseParams, params);
-const htmlRedirectPostForm = await payment.checkout();
-```
+  const payment = merchant.createPayment(ALLPayment, baseParams, params);
+  const htmlRedirectPostForm = await payment.checkout();
+  ```
 
 <br />
 
@@ -596,19 +562,17 @@ merchant.createQuery(QueryClass, params);
 
 - 查詢類別: `TradeInfoQuery`
 
-```ts
-import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+  const merchant = new Merchant('Test', { /* 略 */ });
 
-const query = merchant.createQuery(TradeInfoQuery, {
-  MerchantTradeNo: 'NEA12345678',
-});
+  const query = merchant.createQuery(TradeInfoQuery, {
+    MerchantTradeNo: 'NEA12345678',
+  });
 
-const data = await query.read();
-```
+  const data = await query.read();
+  ```
 
 <br />
 
@@ -616,39 +580,35 @@ const data = await query.read();
 
 - 查詢類別: `PaymentInfoQuery`
 
-```ts
-import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+  const merchant = new Merchant('Test', { /* 略 */ });
 
-const query = merchant.createQuery(PaymentInfoQuery, {
-  MerchantTradeNo: 'NEA12345678',
-});
+  const query = merchant.createQuery(PaymentInfoQuery, {
+    MerchantTradeNo: 'NEA12345678',
+  });
 
-const data = await query.read();
-```
+  const data = await query.read();
+  ```
 
 <br />
 
 #### 3. 查詢信用卡定期定額訂單
 
-- 查詢類別: `CreditCardPeriodInfoQuery`
+  - 查詢類別: `CreditCardPeriodInfoQuery`
 
-```ts
-import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
+    ```ts
+    import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+    const merchant = new Merchant('Test', { /* 略 */ });
 
-const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
-  MerchantTradeNo: 'NEA12345678',
-});
+    const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
+      MerchantTradeNo: 'NEA12345678',
+    });
 
-const data = await query.read();
-```
+    const data = await query.read();
+    ```
 
 <br />
 
@@ -656,21 +616,19 @@ const data = await query.read();
 
 - 查詢類別: `TradeV2Query`
 
-```ts
-import { Merchant, TradeV2Query } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, TradeV2Query } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+  const merchant = new Merchant('Test', { /* 略 */ });
 
-const query = merchant.createQuery(TradeV2Query, {
-  CreditRefundId: 10123456, // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
-  CreditAmount: 500,
-  CreditCheckCode: 59997889, // 商家檢查碼, 後台 > 信用卡收單 > 信用卡授權資訊可查到
-});
+  const query = merchant.createQuery(TradeV2Query, {
+    CreditRefundId: 10123456, // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
+    CreditAmount: 500,
+    CreditCheckCode: 59997889, // 商家檢查碼, 後台 > 信用卡收單 > 信用卡授權資訊可查到
+  });
 
-const data = await query.read();
-```
+  const data = await query.read();
+  ```
 
 <br />
 
@@ -678,30 +636,28 @@ const data = await query.read();
 
 - 查詢類別: `TradeNoAioQuery`
 
-```ts
-import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+  const merchant = new Merchant('Test', { /* 略 */ });
 
-const query = merchant.createQuery(TradeNoAioQuery, {
-  // 必填
-  DateType: '2', // '2'(付款日) | '4'(撥款日) | '6'(訂單日)
-  BeginDate: '2022-04-25',
-  EndDate: '2022-04-26',
-  MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
-  // 選填
-  PaymentType: '01', // '01'(信用卡) | '02'(WebATM) | '03'(ATM) | '04'(CVS) |
-  // '05'(BARCODE) | '10'(全家立即儲) | '11'(圓夢彈性分期);
-  PlatformStatus: undefined, // undefined(全部) | '1'(一般) | '2'(平台)
-  PaymentStatus: '0', // undefined(全部) | '0'(未付款) | '1'(已付款) | '2'(訂單失敗)
-  AllocateStatus: undefined, // undefined(全部) | '0'(未撥款) | '1'(已撥款)
-  CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
-});
+  const query = merchant.createQuery(TradeNoAioQuery, {
+    // 必填
+    DateType: '2', // '2'(付款日) | '4'(撥款日) | '6'(訂單日)
+    BeginDate: '2022-04-25',
+    EndDate: '2022-04-26',
+    MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
+    // 選填
+    PaymentType: '01', // '01'(信用卡) | '02'(WebATM) | '03'(ATM) | '04'(CVS) |
+    // '05'(BARCODE) | '10'(全家立即儲) | '11'(圓夢彈性分期);
+    PlatformStatus: undefined, // undefined(全部) | '1'(一般) | '2'(平台)
+    PaymentStatus: '0', // undefined(全部) | '0'(未付款) | '1'(已付款) | '2'(訂單失敗)
+    AllocateStatus: undefined, // undefined(全部) | '0'(未撥款) | '1'(已撥款)
+    CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
+  });
 
-const data = await query.read(); // csv檔
-```
+  const data = await query.read(); // csv檔
+  ```
 
 - Response data: 純文字 (.csv 檔)
 
@@ -711,25 +667,23 @@ const data = await query.read(); // csv檔
 
 - 查詢類別: `FundingReconDetail`
 
-```ts
-import { Merchant, FundingReconDetail } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, FundingReconDetail } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+  const merchant = new Merchant('Test', { /* 略 */ });
 
-const query = merchant.createQuery(FundingReconDetail, {
-  // 必填
-  PayDateType: 'fund', // 'fund'(依結算日) | 'close'(依關帳日) | 'enter'(依撥款日)
-  StartDate: '2022-04-25',
-  EndDate: '2022-04-26',
-  MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
-  // 選填
-  CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
-});
+  const query = merchant.createQuery(FundingReconDetail, {
+    // 必填
+    PayDateType: 'fund', // 'fund'(依結算日) | 'close'(依關帳日) | 'enter'(依撥款日)
+    StartDate: '2022-04-25',
+    EndDate: '2022-04-26',
+    MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
+    // 選填
+    CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
+  });
 
-const data = await query.read(); // csv檔
-```
+  const data = await query.read(); // csv檔
+  ```
 
 - Response data: 純文字 (.csv 檔)
 
@@ -785,17 +739,17 @@ merchant.createAction(ActionClass, params);
 
 - 操作類別: `DoAction`
 
-```ts
-  const action = merchant.createAction(DoAction, {
-    // 皆為必填
-    MerchantTradeNo: 'NEA12345678',
-    TradeNo: '8811223388121'.
-    Action: 'C' , // 'C'(關帳) | 'R'(退刷) | 'E'(取消) | 'N'(放棄)
-    TotalAmount: 500
-  });
+  ```ts
+    const action = merchant.createAction(DoAction, {
+      // 皆為必填
+      MerchantTradeNo: 'NEA12345678',
+      TradeNo: '8811223388121'.
+      Action: 'C' , // 'C'(關帳) | 'R'(退刷) | 'E'(取消) | 'N'(放棄)
+      TotalAmount: 500
+    });
 
-  const result = await action.execute();
-```
+    const result = await action.execute();
+  ```
 
 - 響應資料格式請見 [6.1 excute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) 說明。
 
@@ -805,15 +759,15 @@ merchant.createAction(ActionClass, params);
 
 - 操作類別: `CreditCardPeriodAction`
 
-```ts
-const action = merchant.createAction(CreditCardPeriodAction, {
-  // 皆為必填
-  MerchantTradeNo: 'NEA12345678',
-  Action: 'ReAuth', // 'ReAuth' | 'Cancel';
-});
+  ```ts
+  const action = merchant.createAction(CreditCardPeriodAction, {
+    // 皆為必填
+    MerchantTradeNo: 'NEA12345678',
+    Action: 'ReAuth', // 'ReAuth' | 'Cancel';
+  });
 
-const result = await action.execute();
-```
+  const result = await action.execute();
+  ```
 
 - 響應資料格式請見 [6.1 excute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) 說明。
 
@@ -872,9 +826,9 @@ payment.checkout([invoice]);
 
 #### 1. 不開立電子發票
 
-```ts
-const htmlRedirectPostForm = await payment.checkout();
-```
+  ```ts
+  const htmlRedirectPostForm = await payment.checkout();
+  ```
 
 - Result (htmlRedirectPostForm)
 
@@ -903,22 +857,22 @@ const htmlRedirectPostForm = await payment.checkout();
 
 #### 2. 要開立電子發票
 
-```ts
-const invoice: InvoiceParams = {
-  RelateNumber: 'foo-rl-no',
-  TaxType: '1',
-  Donation: '0',
-  Print: '0',
-  InvoiceItemName: 'item1|item2',
-  InvoiceItemCount: '2|5',
-  InvoiceItemWord: '台|張',
-  InvoiceItemPrice: '100|50',
-  InvoiceRemark: '測試發票備註',
-  CustomerPhone: '0911111111',
-};
+  ```ts
+  const invoice: InvoiceParams = {
+    RelateNumber: 'foo-rl-no',
+    TaxType: '1',
+    Donation: '0',
+    Print: '0',
+    InvoiceItemName: 'item1|item2',
+    InvoiceItemCount: '2|5',
+    InvoiceItemWord: '台|張',
+    InvoiceItemPrice: '100|50',
+    InvoiceRemark: '測試發票備註',
+    CustomerPhone: '0911111111',
+  };
 
-const htmlRedirectPostForm = await payment.checkout(invoice);
-```
+  const htmlRedirectPostForm = await payment.checkout(invoice);
+  ```
 
 - Result (htmlRedirectPostForm)
 
@@ -1129,9 +1083,7 @@ query.read()
 ```ts
 import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(TradeInfoQuery, {
   MerchantTradeNo: 'NEA12345678',
@@ -1144,9 +1096,10 @@ const data = await query.read(); // 響應格式列如下方
 
 #### 響應資料
 
-##### (1) 信用卡一次付清與分期
+- ##### (1) 信用卡一次付清與分期
 
-```js
+
+  ```js
   {
     CheckMacValue: 'ABCD...',
     MerchantID: '2000132',
@@ -1195,13 +1148,13 @@ const data = await query.read(); // 響應格式列如下方
     AlipayTradeNo: '',
     TenpayTradeNo: '',
   }
-```
+  ```
 
 <br />
 
-##### (2) 信用卡定期定額訂單
+- ##### (2) 信用卡定期定額訂單
 
-```js
+  ```js
   {
     CheckMacValue: 'ABCD...',
     MerchantID: '2000132',
@@ -1238,13 +1191,13 @@ const data = await query.read(); // 響應格式列如下方
     // 所有欄位請參考上方完整的 response data 格式
     // ...略
   }
-```
+  ```
 
 <br />
 
-##### (3) WebATM 訂單
+- ##### (3) WebATM 訂單
 
-```js
+  ```js
   {
     CheckMacValue: 'ABCD...',
     MerchantID: '2000132',
@@ -1270,13 +1223,13 @@ const data = await query.read(); // 響應格式列如下方
     // 所有欄位請參考上方完整的 response data 格式
     // ...略
   }
-```
+  ```
 
 <br />
 
-##### (4) ATM 訂單
+- ##### (4) ATM 訂單
 
-```js
+  ```js
   {
     CheckMacValue: 'ABCD...',
     MerchantID: '2000132',
@@ -1302,13 +1255,13 @@ const data = await query.read(); // 響應格式列如下方
     // 所有欄位請參考上方完整的 response data 格式
     // ...略
   }
-```
+  ```
 
 <br />
 
-##### (5) 超商代碼訂單
+- ##### (5) 超商代碼訂單
 
-```js
+  ```js
   {
     CheckMacValue: 'ABCD...',
     MerchantID: '2000132',
@@ -1333,13 +1286,13 @@ const data = await query.read(); // 響應格式列如下方
     // 所有欄位請參考上方完整的 response data 格式
     // ...略
   }
-```
+  ```
 
 <br />
 
-##### (6) 超商條碼訂單
+- ##### (6) 超商條碼訂單
 
-```js
+  ```js
   {
     CheckMacValue: 'ABCD...',
     MerchantID: '2000132',
@@ -1364,7 +1317,7 @@ const data = await query.read(); // 響應格式列如下方
     // 所有欄位請參考上方完整的 response data 格式
     // ...略
   }
-```
+  ```
 
 
 <br />
@@ -1374,9 +1327,7 @@ const data = await query.read(); // 響應格式列如下方
 ```ts
 import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(PaymentInfoQuery, {
   MerchantTradeNo: 'NEA12345678',
@@ -1389,83 +1340,83 @@ const data = await query.read();
 
 #### 響應資料
 
-##### (1) ATM
+- ##### (1) ATM
 
-```js
+  ```js
   {
-     CheckMacValue: 'ABCD...',
-     MerchantID: '2000132',
-     StoreID: '',
-     MerchantTradeNo: 'NEA12345678',
-     CustomField1: '',
-     CustomField2: '',
-     CustomField3: 'N22042600020',
-     CustomField4: 'ATM',
-     TradeNo: '2204261421418645',
-     TradeDate: '2022/04/26 14:21:51',
-     TradeAmt: 409,
-     PaymentType: 'ATM_LAND',
-     ExpireDate: '2022/04/29',
-     BankCode: '005',
-     vAccount: '5219111913209840',
-     RtnCode: 2,
-     RtnMsg: 'Get VirtualAccount Succeeded',
+    CheckMacValue: 'ABCD...',
+    MerchantID: '2000132',
+    StoreID: '',
+    MerchantTradeNo: 'NEA12345678',
+    CustomField1: '',
+    CustomField2: '',
+    CustomField3: 'N22042600020',
+    CustomField4: 'ATM',
+    TradeNo: '2204261421418645',
+    TradeDate: '2022/04/26 14:21:51',
+    TradeAmt: 409,
+    PaymentType: 'ATM_LAND',
+    ExpireDate: '2022/04/29',
+    BankCode: '005',
+    vAccount: '5219111913209840',
+    RtnCode: 2,
+    RtnMsg: 'Get VirtualAccount Succeeded',
   }
-```
+  ```
 
 <br />
 
-##### (2) 超商代碼
+- ##### (2) 超商代碼
 
-```js
+  ```js
   {
-     CheckMacValue: 'ABCD...',
-     MerchantID: '2000132',
-     StoreID: '',
-     MerchantTradeNo: '7c80cdef716c4a2998d',
-     CustomField1: '',
-     CustomField2: '',
-     CustomField3: '',
-     CustomField4: '',
-     TradeNo: '2204261439048696',
-     TradeDate: '2022/04/26 14:39:30',
-     TradeAmt: 200,
-     PaymentType: 'CVS_CVS',
-     ExpireDate: '2022/05/03 14:39:30',
-     PaymentNo: 'LLL22116735498',
-     PaymentURL:
-       'https://payment-stage.ecpay.com.tw/PaymentRule/CVSBarCode?PaymentNo=LLL22116735498',
-     RtnCode: 10100073,
-     RtnMsg: 'Get CVS Code Succeeded.',
+    CheckMacValue: 'ABCD...',
+    MerchantID: '2000132',
+    StoreID: '',
+    MerchantTradeNo: '7c80cdef716c4a2998d',
+    CustomField1: '',
+    CustomField2: '',
+    CustomField3: '',
+    CustomField4: '',
+    TradeNo: '2204261439048696',
+    TradeDate: '2022/04/26 14:39:30',
+    TradeAmt: 200,
+    PaymentType: 'CVS_CVS',
+    ExpireDate: '2022/05/03 14:39:30',
+    PaymentNo: 'LLL22116735498',
+    PaymentURL:
+      'https://payment-stage.ecpay.com.tw/PaymentRule/CVSBarCodePaymentNo=LLL22116735498',
+    RtnCode: 10100073,
+    RtnMsg: 'Get CVS Code Succeeded.',
   }
-```
+  ```
 
 <br />
 
-##### (3) 超商條碼
+- ##### (3) 超商條碼
 
-```js
+  ```js
   {
-     CheckMacValue: 'ABCD...',
-     MerchantID: '2000132',
-     StoreID: '',
-     MerchantTradeNo: 'CK20220426401292',
-     CustomField1: '',
-     CustomField2: '',
-     CustomField3: '',
-     CustomField4: '',
-     TradeNo: '2204261401048597',
-     TradeDate: '2022/04/26 14:02:17',
-     TradeAmt: 1500,
-     PaymentType: 'BARCODE_BARCODE',
-     ExpireDate: '2022/05/03 14:39:30',
-     Barcode1: '1105036EA',
-     Barcode2: '3453011539919569',
-     Barcode3: '042677000001500',
-     RtnCode: 10100073,
-     RtnMsg: 'Get CVS Code Succeeded.',
+    CheckMacValue: 'ABCD...',
+    MerchantID: '2000132',
+    StoreID: '',
+    MerchantTradeNo: 'CK20220426401292',
+    CustomField1: '',
+    CustomField2: '',
+    CustomField3: '',
+    CustomField4: '',
+    TradeNo: '2204261401048597',
+    TradeDate: '2022/04/26 14:02:17',
+    TradeAmt: 1500,
+    PaymentType: 'BARCODE_BARCODE',
+    ExpireDate: '2022/05/03 14:39:30',
+    Barcode1: '1105036EA',
+    Barcode2: '3453011539919569',
+    Barcode3: '042677000001500',
+    RtnCode: 10100073,
+    RtnMsg: 'Get CVS Code Succeeded.',
   }
-```
+  ```
 
 <br />
 
@@ -1474,9 +1425,7 @@ const data = await query.read();
 ```ts
 import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
   MerchantTradeNo: 'NEA12345678',
@@ -1489,9 +1438,9 @@ const data = await query.read();
 
 #### 響應資料
 
-##### (1) 信用卡定期定額
+- ##### (1) 信用卡定期定額
 
-```js
+  ```js
   {
     MerchantID: '2000132',
     MerchantTradeNo: 'a2394da5fa5c4ef6b0b',
@@ -1522,7 +1471,7 @@ const data = await query.read();
     card4no: '4444',
     card6no: '431195',
   }
-```
+  ```
 
 <br />
 
@@ -1531,9 +1480,7 @@ const data = await query.read();
 ```ts
 import { Merchant, TradeV2Query } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(TradeV2Query, {
   CreditRefundId: 10123456, // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
@@ -1578,9 +1525,7 @@ const data = await query.read();
 ```ts
 import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(TradeNoAioQuery, {
   // 必填
@@ -1614,9 +1559,7 @@ const data = await query.read(); // csv檔
 ```ts
 import { Merchant, FundingReconDetail } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', {
-  /* 略 */
-});
+const merchant = new Merchant('Test', { /* 略 */ });
 
 const query = merchant.createQuery(FundingReconDetail, {
   // 必填
@@ -1678,9 +1621,7 @@ action.execute();
 ```ts
   import { Merchant, DoAction } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', {
-    /* 略 */
-  });
+  const merchant = new Merchant('Test', { /* 略 */ });
 
   const action = merchant.createAction(DoAction, {
     // 皆為必填
@@ -1700,7 +1641,7 @@ action.execute();
 
 <br />
 
-#### A. 響應資料
+#### 響應資料
 
 ```js
   {
@@ -1710,41 +1651,6 @@ action.execute();
     RtnCode: 1,
     RtnMsg: '關帳成功',
   }
-```
-
-<br />
-
-#### B. 錯誤
-
-```ts
-try {
-  const data = query.read();
-} catch (err) {
-  console.log(err.name);
-  console.log(err.code);
-  console.log(err.message);
-  console.log(err.response);
-}
-```
-
-##### (1) Action Error
-
-```js
-  {
-    name: 'ECPayReturnedActionError',
-    code: 10200047,  // TBD
-    message: 'Cant not find the trade data.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-
-
-  {
-  CheckMacValue: '205B4135AAB1F78AAD407838E344A291C0CCD67BB3188A58992B07F27BE61006',
-  MerchantID: '2000132',
-  MerchantTradeNo: '20211026001969730',
-  RtnCode: 1,
-  RtnMsg: '停用成功',
-}
 ```
 
 <br />
@@ -1879,6 +1785,44 @@ try {
     response: '/{ ... /}' // 原始響應的 json string
   }
 ```
+
+
+<br />
+
+#### B. 錯誤
+
+```ts
+try {
+  const data = query.read();
+} catch (err) {
+  console.log(err.name);
+  console.log(err.code);
+  console.log(err.message);
+  console.log(err.response);
+}
+```
+
+##### (1) Action Error
+
+```js
+  {
+    name: 'ECPayReturnedActionError',
+    code: 10200047,  // TBD
+    message: 'Cant not find the trade data.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+
+
+  {
+  CheckMacValue: '205B4135AAB1F78AAD407838E344A291C0CCD67BB3188A58992B07F27BE61006',
+  MerchantID: '2000132',
+  MerchantTradeNo: '20211026001969730',
+  RtnCode: 1,
+  RtnMsg: '停用成功',
+}
+```
+
+
 <br />
 <br />
 
