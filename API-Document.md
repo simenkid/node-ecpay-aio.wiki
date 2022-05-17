@@ -131,8 +131,6 @@ new Merchant(mode, config[, ecpayServiceUrls])
 
 - (_Object_): merchant 實例
 
-<br />
-
 **Errors:**
 
 - (_ValidationError_): `ValidationError` 實例
@@ -221,8 +219,6 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
 
 - (_Object_): payment 實例
 
-<br />
-
 **Errors:**
 
 - (_ValidationError_): `ValidationError` 實例
@@ -256,11 +252,11 @@ const baseParams: BasePaymentParams = {
 
 const params: CreditOneTimePaymentParams = {
   // 皆為選填
-  BindingCard: 1,  // 記憶信用卡: 1 (記) | 0 (不記)
+  BindingCard: 1, // 記憶信用卡: 1 (記) | 0 (不記)
   MerchantMemberID: '2000132u001', // 記憶卡片需加註識別碼: MerchantId+廠商會員編號
   Language: 'ENG', // 語系: undefined(繁中) | 'ENG' | 'KOR' | 'JPN' | 'CHI'
-  Redeem: 'Y',     // 紅利折抵: undefined(不用) | 'Y' (使用)
-  UnionPay: 2,     // [需申請] 銀聯卡: 0 (可用, default) | 1 (導至銀聯網) | 2 (不可用)
+  Redeem: 'Y', // 紅利折抵: undefined(不用) | 'Y' (使用)
+  UnionPay: 2, // [需申請] 銀聯卡: 0 (可用, default) | 1 (導至銀聯網) | 2 (不可用)
 };
 
 const payment = merchant.createPayment(
@@ -294,9 +290,9 @@ const extraParams: CreditDividePaymentParams = {
   // 選填
   BindingCard: 0,
   MerchantMemberID: undefined, // 寫 undefined 只是表示有此參數可設定, 實際上不賦值就不用寫此屬性
-  Language: undefined,         // 同上
-  Redeem: undefined,           // 同上
-  UnionPay: undefined,         // 同上
+  Language: undefined, // 同上
+  Redeem: undefined, // 同上
+  UnionPay: undefined, // 同上
 };
 
 const payment = merchant.createPayment(CreditDividePayment, baseParams, params);
@@ -323,9 +319,9 @@ const baseParams: BasePaymentParams = {
 const params: CreditPeriodPaymentParams = {
   // 必填
   PeriodAmount: 500, // 週期授權金額, 須與 baseParams.TotalAmount 相等, 否則拋錯
-  PeriodType: 'M',   // 'D'(日) | 'M'(月) | 'Y'(年)
-  Frequency: 1,      // 多久執行一次, min: 1, max: 365(天) | 12(月) | 1(年)
-  ExecTimes: 10,     // 執行次數, min: 1, max: 999(天) | 99(月) | 9(年)
+  PeriodType: 'M', // 'D'(日) | 'M'(月) | 'Y'(年)
+  Frequency: 1, // 多久執行一次, min: 1, max: 365(天) | 12(月) | 1(年)
+  ExecTimes: 10, // 執行次數, min: 1, max: 999(天) | 99(月) | 9(年)
   // 選填
   BindingCard: 0,
   MerchantMemberID: undefined,
@@ -384,7 +380,7 @@ const baseParams: BasePaymentParams = {
 const params: ATMPaymentParams = {
   // 皆選填
   ExpireDate: 7,
-  PaymentInfoURL: 'https://...',    // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
+  PaymentInfoURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
   ClientRedirectURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
 };
 
@@ -421,7 +417,7 @@ const params: CVSPaymentParams = {
   Desc_2: 'POS 機顯示條目 2',
   Desc_3: 'POS 機顯示條目 3',
   Desc_4: 'POS 機顯示條目 4',
-  PaymentInfoURL: 'https://...',    // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
+  PaymentInfoURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
   ClientRedirectURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
 };
 
@@ -454,7 +450,7 @@ const baseParams: BasePaymentParams = {
 const extraParams: BARCODEPaymentParams = {
   // 皆為可選
   StoreExpireDate: 7,
-  PaymentInfoURL: 'https://...',    // 不必特別設定, 因未設定會自動吃 merchant config 的值
+  PaymentInfoURL: 'https://...', // 不必特別設定, 因未設定會自動吃 merchant config 的值
   ClientRedirectURL: 'https://...', // 不必特別設定, 因未設定會自動吃 merchant config 的值
   Desc_1: 'POS 機顯示條目 1',
   Desc_2: 'POS 機顯示條目 2',
@@ -572,9 +568,7 @@ merchant.createQuery(QueryClass, params);
 
 **Returns:**
 
-- (_Object_): query 實例
-
-<br />
+- (_Object_): Query 實例
 
 **Errors:**
 
@@ -656,7 +650,7 @@ const merchant = new Merchant('Test', {
 });
 
 const query = merchant.createQuery(TradeV2Query, {
-  CreditRefundId: 10123456,  // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
+  CreditRefundId: 10123456, // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
   CreditAmount: 500,
   CreditCheckCode: 59997889, // 商家檢查碼, 後台 > 信用卡收單 > 信用卡授權資訊可查到
 });
@@ -679,23 +673,23 @@ const merchant = new Merchant('Test', {
 
 const query = merchant.createQuery(TradeNoAioQuery, {
   // 必填
-  DateType: '2',      // '2'(付款日) | '4'(撥款日) | '6'(訂單日)
+  DateType: '2', // '2'(付款日) | '4'(撥款日) | '6'(訂單日)
   BeginDate: '2022-04-25',
   EndDate: '2022-04-26',
   MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
   // 選填
-  PaymentType: '01',         // '01'(信用卡) | '02'(WebATM) | '03'(ATM) | '04'(CVS) |
-                             // '05'(BARCODE) | '10'(全家立即儲) | '11'(圓夢彈性分期);
+  PaymentType: '01', // '01'(信用卡) | '02'(WebATM) | '03'(ATM) | '04'(CVS) |
+  // '05'(BARCODE) | '10'(全家立即儲) | '11'(圓夢彈性分期);
   PlatformStatus: undefined, // undefined(全部) | '1'(一般) | '2'(平台)
-  PaymentStatus: '0',        // undefined(全部) | '0'(未付款) | '1'(已付款) | '2'(訂單失敗)
+  PaymentStatus: '0', // undefined(全部) | '0'(未付款) | '1'(已付款) | '2'(訂單失敗)
   AllocateStatus: undefined, // undefined(全部) | '0'(未撥款) | '1'(已撥款)
-  CharSet: '1',              // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
+  CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
 });
 
-const data: string = await query.read(); // csv檔
+const data = await query.read(); // csv檔
 ```
 
-- response data: 純文字 (.csv 檔)
+- Response data: 純文字 (.csv 檔)
 
 <br />
 
@@ -715,15 +709,15 @@ const query = merchant.createQuery(FundingReconDetail, {
   PayDateType: 'fund', // 'fund'(依結算日) | 'close'(依關帳日) | 'enter'(依撥款日)
   StartDate: '2022-04-25',
   EndDate: '2022-04-26',
-  MediaFormated: '1',  // '0'(舊格式) | '1'(新格式)
+  MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
   // 選填
-  CharSet: '1',        // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
+  CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
 });
 
-const data: string = await query.read(); // csv檔
+const data = await query.read(); // csv檔
 ```
 
-- response data: 純文字 (.csv 檔)
+- Response data: 純文字 (.csv 檔)
 
 <br />
 
@@ -741,7 +735,7 @@ merchant.createAction(ActionClass, params);
 
 <br />
 
-建立操作的工廠方法。建立時請注入要使用的 Action Class，並準備好每一種操作要填寫的參數 `params`。建立的 Action Class 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。操作結果的響應格式請見 Action Class: [6.1 .execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) API 說明。Action 是非冪等操作。
+建立操作的工廠方法。建立時請注入要使用的 ActionClass，並準備好每一種操作要填寫的參數 `params`。建立的 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。操作結果的響應格式請見 Action Class: [6.1 .execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) API 說明。Action 是非冪等操作。
 
 <br />
 
@@ -749,6 +743,8 @@ merchant.createAction(ActionClass, params);
 >
 > 建議不要省略 `params`，即使你並未使用 `params` 中的任何屬性，請令其為空物件 `{}` 而非 `undefined`。
 > <br />
+
+<br />
 
 **Arguments:**
 
@@ -762,8 +758,6 @@ merchant.createAction(ActionClass, params);
 **Returns:**
 
 - (_Object_): action 實例
-
-<br />
 
 **Errors:**
 
@@ -786,20 +780,12 @@ merchant.createAction(ActionClass, params);
     TotalAmount: 500
   });
 
-  const result = await action.execute(); // {}
+  const result = await action.execute();
 ```
 
-- response data
+- 響應資料格式請見 [6.1 excute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) 說明。
 
-  ```js
-  {
-    MerchantID: '2000132',
-    MerchantTradeNo: '20211026001969730',
-    TradeNo: '20120315174058256423',
-    RtnCode: 1,
-    RtnMsg: '關帳成功',
-  }
-  ```
+<br />
 
 #### 2. 信用卡定期定額訂單作業
 
@@ -812,20 +798,10 @@ const action = merchant.createAction(CreditCardPeriodAction, {
   Action: 'ReAuth', // 'ReAuth' | 'Cancel';
 });
 
-const result = await action.execute(); // {}
+const result = await action.execute();
 ```
 
-- response data
-
-  ```js
-  {
-    CheckMacValue: '205B4135AAB1F78AAD407838E344A291C0CCD67BB3188A58992B07F27BE61006',
-    MerchantID: '2000132',
-    MerchantTradeNo: '20211026001969730',
-    RtnCode: 1,
-    RtnMsg: '停用成功',
-  }
-  ```
+- 響應資料格式請見 [6.1 excute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) 說明。
 
 <br />
 <br />
@@ -847,6 +823,8 @@ Payment Classes 分類如下:
   - `CVSPayment`: 超商代碼付款
   - `BARCODEPayment`: 超商條碼付款
 
+<br />
+
 ## 4.1 .checkout()
 
 **Syntax:**
@@ -858,25 +836,21 @@ payment.checkout([invoice]);
 <br />
 
 所有的 Payment Classes 都有 `.checkout()` 的結帳方法。
-如果需要開立電子發票，請於結帳時帶入發票參數 `chekcout(invoice)`。如不開立發票，直接執行`checkout()`即可。
+如果需要開立電子發票，請於結帳時帶入發票參數 `chekcout(invoice)`。如不開立發票，直接執行`checkout()`即可。關於帶入的發票請見 [8. 發票格式](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#8-%E7%99%BC%E7%A5%A8%E6%A0%BC%E5%BC%8F) 說明。
 
 <br />
 
 **Arguments:**
 
-1. `invoice` (_Object_, optional): 發票參數
-   結帳時開立電子發票
+1. `invoice` (_Object_, optional): 發票參數。結帳時填入可一併開立電子發票。
 
 **Returns:**
 
-- (_String_): html redirect post form
-
-<br />
+- (_String_): 傳給前端重導向至綠界結帳頁的 Post Form
 
 **Errors:**
 
-- (_QueryError_): `QueryError` 實例
-- (_CheckMacValueError_): `CheckMacValueError` 實例
+- (_ValidationError_): `ValidationError` 實例
 
 <br />
 
@@ -888,7 +862,7 @@ payment.checkout([invoice]);
 const htmlRedirectPostForm = await payment.checkout();
 ```
 
-- result (a html redirect post form)
+- Result (htmlRedirectPostForm)
 
   ```html
   <form
@@ -917,7 +891,7 @@ const htmlRedirectPostForm = await payment.checkout();
 
 ```ts
 const invoice: InvoiceParams = {
-  RelateNumber: 'rl-no',
+  RelateNumber: 'foo-rl-no',
   TaxType: '1',
   Donation: '0',
   Print: '0',
@@ -932,7 +906,7 @@ const invoice: InvoiceParams = {
 const htmlRedirectPostForm = await payment.checkout(invoice);
 ```
 
-- result (a html redirect post form)
+- Result (htmlRedirectPostForm)
 
   ```html
   <form
@@ -980,14 +954,78 @@ payment.placeOrder([invoice]);
 
 **Arguments:**
 
-1. `invoice` (_Object_, optional): 發票參數
-   結帳時開立電子發票
+1. `invoice` (_Object_, optional): 發票參數。結帳時填入可一併開立電子發票。
 
 **Returns:**
 
-- (_Object_): 取號結果
-
-<br />
+- (_Object_): 延遲付款訂單的取號結果。
+  - ATM
+    ```js
+    {
+      CheckMacValue: 'ABCD...',
+      MerchantID: '2000132',
+      StoreID: '',
+      MerchantTradeNo: 'NEA12345678',
+      CustomField1: '',
+      CustomField2: '',
+      CustomField3: 'N22042600020',
+      CustomField4: 'ATM',
+      TradeNo: '2204261421418645',
+      TradeDate: '2022/04/26 14:21:51',
+      TradeAmt: 409,
+      PaymentType: 'ATM_LAND',
+      ExpireDate: '2022/04/29',
+      BankCode: '005',
+      vAccount: '5219111913209840',
+      RtnCode: 2,
+      RtnMsg: 'Get VirtualAccount Succeeded',
+    }
+    ```
+  - 超商代碼 (CVS)
+    ```js
+    {
+      CheckMacValue: 'ABCD...',
+      MerchantID: '2000132',
+      StoreID: '',
+      MerchantTradeNo: '7c80cdef716c4a2998d',
+      CustomField1: '',
+      CustomField2: '',
+      CustomField3: '',
+      CustomField4: '',
+      TradeNo: '2204261439048696',
+      TradeDate: '2022/04/26 14:39:30',
+      TradeAmt: 200,
+      PaymentType: 'CVS_CVS',
+      ExpireDate: '2022/05/03 14:39:30',
+      PaymentNo: 'LLL22116735498',
+      PaymentURL: 'https://payment-stage.ecpay.com.tw/PaymentRule/CVSBarCode?PaymentNo=LLL22116735498',
+      RtnCode: 10100073,
+      RtnMsg: 'Get CVS Code Succeeded.',
+    }
+    ```
+  - 超商條碼 (BARCODE)
+    ```js
+    {
+      CheckMacValue: 'ABCD...',
+      MerchantID: '2000132',
+      StoreID: '',
+      MerchantTradeNo: 'CK20220426401292',
+      CustomField1: '',
+      CustomField2: '',
+      CustomField3: '',
+      CustomField4: '',
+      TradeNo: '2204261401048597',
+      TradeDate: '2022/04/26 14:02:17',
+      TradeAmt: 1500,
+      PaymentType: 'BARCODE_BARCODE',
+      ExpireDate: '2022/05/03 14:39:30',
+      Barcode1: '1105036EA',
+      Barcode2: '3453011539919569',
+      Barcode3: '042677000001500',
+      RtnCode: 10100073,
+      RtnMsg: 'Get CVS Code Succeeded.',
+    }
+    ```
 
 **Errors:**
 
@@ -1007,9 +1045,20 @@ const info = await payment.placeOrder();
 #### 2. 開立電子發票
 
 ```ts
-const info = await payment.placeOrder({
-  ...
-});
+const invoice: InvoiceParams = {
+  RelateNumber: 'foo-rl-no',
+  TaxType: '1',
+  Donation: '0',
+  Print: '0',
+  InvoiceItemName: 'item1|item2',
+  InvoiceItemCount: '2|5',
+  InvoiceItemWord: '台|張',
+  InvoiceItemPrice: '100|50',
+  InvoiceRemark: '測試發票備註',
+  CustomerPhone: '0911111111',
+};
+
+const info = await payment.placeOrder(invoice);
 ```
 
 <br />
@@ -1037,12 +1086,12 @@ const info = await payment.placeOrder({
 **Syntax:**
 
 ```ts
-query.read();
+query.read()
 ```
 
 <br />
 
-所有的 Query Classes 都有 `.read()` 的查詢資料讀取方法。
+所有的 Query Classes 都有 `.read()` 的非同步讀取查詢資料方法。
 
 **Arguments:**
 
@@ -1051,8 +1100,6 @@ query.read();
 **Returns:**
 
 - (_Promise_): promise
-
-<br />
 
 **Errors:**
 
@@ -1081,7 +1128,7 @@ const data = await query.read(); // 響應格式列如下方
 
 <br />
 
-#### A. 響應資料
+#### 響應資料
 
 ##### (1) 信用卡一次付清與分期
 
@@ -1305,41 +1352,6 @@ const data = await query.read(); // 響應格式列如下方
   }
 ```
 
-<br />
-
-#### B. 錯誤
-
-```ts
-try {
-  const data = query.read();
-} catch (err) {
-  console.log(err.name);
-  console.log(err.code);
-  console.log(err.message);
-  console.log(err.response);
-}
-```
-
-##### (1) Query Error
-
-```js
-  {
-    name: 'ECPayReturnedQueryError',
-    code: 10200047,
-    message: 'Cant not find the trade data.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
-
-##### (2) CheckMacValue Error
-
-```js
-  {
-    name: 'CheckMacValueError',
-    message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
 
 <br />
 
@@ -1361,7 +1373,7 @@ const data = await query.read();
 
 <br />
 
-#### A. 響應資料
+#### 響應資料
 
 ##### (1) ATM
 
@@ -1443,44 +1455,6 @@ const data = await query.read();
 
 <br />
 
-#### B. 錯誤
-
-- **無法查詢**「信用卡」、「ATM」立即付款的資訊（`PaymentInfoQuery` 只適用查詢延遲付款訂單)
-
-```ts
-try {
-  const data = query.read();
-} catch (err) {
-  console.log(err.name);
-  console.log(err.code);
-  console.log(err.message);
-  console.log(err.response);
-}
-```
-
-##### (1) Query Error
-
-```js
-  {
-    name: 'ECPayReturnedQueryError',
-    code: 10200047,
-    message: 'Cant not find the trade data.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
-
-##### (2) CheckMacValue Error
-
-```js
-  {
-    name: 'CheckMacValueError',
-    message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
-
-<br />
-
 ### 3. 查詢信用卡定期定額訂單
 
 ```ts
@@ -1499,7 +1473,7 @@ const data = await query.read();
 
 <br />
 
-#### A. 響應資料
+#### 響應資料
 
 ##### (1) 信用卡定期定額
 
@@ -1538,34 +1512,6 @@ const data = await query.read();
 
 <br />
 
-#### B. 錯誤
-
-- **無法查詢**信用卡「一次付清」、「分期」付款資訊
-
-```ts
-try {
-  const data = query.read();
-} catch (err) {
-  console.log(err.name);
-  console.log(err.code);
-  console.log(err.message);
-  console.log(err.response);
-}
-```
-
-##### (1) Query Error
-
-```js
-  {
-    name: 'ECPayReturnedQueryError',
-    code: 10200047,
-    message: 'Cant not find the trade data.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
-
-<br />
-
 ### 4. 查詢信用卡單筆明細紀錄
 
 ```ts
@@ -1586,7 +1532,7 @@ const data = await query.read();
 
 <br />
 
-#### A. 響應資料
+#### 響應資料
 
 ```js
   {
@@ -1609,31 +1555,6 @@ const data = await query.read();
   }
 ```
 
-<br />
-
-#### B. 錯誤
-
-```ts
-try {
-  const data = query.read();
-} catch (err) {
-  console.log(err.name);
-  console.log(err.code);
-  console.log(err.message);
-  console.log(err.response);
-}
-```
-
-##### (1) Query Error
-
-```js
-  {
-    name: 'ECPayReturnedQueryError',
-    code: 10200047,
-    message: 'Cant not find the trade data.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
 
 <br />
 <br />
@@ -1661,21 +1582,17 @@ const query = merchant.createQuery(TradeNoAioQuery, {
   CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
 });
 
-const data: string = await query.read(); // csv檔
+const data = await query.read(); // csv檔
 ```
 
 <br />
 
-#### A. 響應資料
+#### 響應資料
 
 - 純文字 (.csv 檔)
+- 錯誤訊息綠界置於 cvs 檔案內
 
 <br />
-
-#### B. 錯誤
-
-- 錯誤訊息於 cvs 檔案內
-
 <br />
 
 ### 6. 下載信用卡撥款對帳資料檔
@@ -1697,20 +1614,16 @@ const query = merchant.createQuery(FundingReconDetail, {
   CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
 });
 
-const data: string = await query.read(); // csv檔
+const data = await query.read(); // csv檔
 ```
 
 <br />
 
-#### A. 響應資料
+#### 響應資料
 
 - 純文字 (.csv 檔)
+- 錯誤訊息綠界置於 cvs 檔案內
 
-<br />
-
-#### B. 錯誤
-
-- 錯誤訊息於 cvs 檔案內
 
 <br />
 <br />
@@ -1736,8 +1649,6 @@ action.execute();
 **Returns:**
 
 - (_Promise_): promise
-
-<br />
 
 **Errors:**
 
@@ -1811,6 +1722,15 @@ try {
     message: 'Cant not find the trade data.',
     response: '/{ ... /}' // 原始響應的 json string
   }
+
+
+  {
+  CheckMacValue: '205B4135AAB1F78AAD407838E344A291C0CCD67BB3188A58992B07F27BE61006',
+  MerchantID: '2000132',
+  MerchantTradeNo: '20211026001969730',
+  RtnCode: 1,
+  RtnMsg: '停用成功',
+}
 ```
 
 <br />
@@ -1818,10 +1738,249 @@ try {
 
 # 7. Error Classes
 
+
+<br />
+
+#### B. 錯誤
+
+```ts
+try {
+  const data = query.read();
+} catch (err) {
+  console.log(err.name);
+  console.log(err.code);
+  console.log(err.message);
+  console.log(err.response);
+}
+```
+
+##### (1) Query Error
+
+```js
+  {
+    name: 'ECPayReturnedQueryError',
+    code: 10200047,
+    message: 'Cant not find the trade data.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
+
+##### (2) CheckMacValue Error
+
+```js
+  {
+    name: 'CheckMacValueError',
+    message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
+
+
+#### B. 錯誤
+
+- **無法查詢**「信用卡」、「ATM」立即付款的資訊（`PaymentInfoQuery` 只適用查詢延遲付款訂單)
+
+```ts
+try {
+  const data = query.read();
+} catch (err) {
+  console.log(err.name);
+  console.log(err.code);
+  console.log(err.message);
+  console.log(err.response);
+}
+```
+
+##### (1) Query Error
+
+```js
+  {
+    name: 'ECPayReturnedQueryError',
+    code: 10200047,
+    message: 'Cant not find the trade data.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
+
+##### (2) CheckMacValue Error
+
+```js
+  {
+    name: 'CheckMacValueError',
+    message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
+
+
+<br />
+
+
+#### B. 錯誤
+
+- **無法查詢**信用卡「一次付清」、「分期」付款資訊
+
+```ts
+try {
+  const data = query.read();
+} catch (err) {
+  console.log(err.name);
+  console.log(err.code);
+  console.log(err.message);
+  console.log(err.response);
+}
+```
+
+##### (1) Query Error
+
+```js
+  {
+    name: 'ECPayReturnedQueryError',
+    code: 10200047,
+    message: 'Cant not find the trade data.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
+
+#### B. 錯誤
+
+```ts
+try {
+  const data = query.read();
+} catch (err) {
+  console.log(err.name);
+  console.log(err.code);
+  console.log(err.message);
+  console.log(err.response);
+}
+```
+
+##### (1) Query Error
+
+```js
+  {
+    name: 'ECPayReturnedQueryError',
+    code: 10200047,
+    message: 'Cant not find the trade data.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
 <br />
 <br />
 
-# 8. 發票格式
+# 8. 輔助函式
+
+## 8.1 isValidReceivedCheckMacValue()
+
+**Syntax:**
+
+```ts
+isValidReceivedCheckMacValue(data, hashKey, hashIV);
+```
+
+<br />
+
+用於檢驗 `data` 物件中的 `CheckMacValue` 值是否正確。如果 `data` 中並未帶有 `CheckMacValue` 欄位，函數執行時將會拋出錯誤。NEA 提供的查詢 API 會自動檢驗響應的校驗碼是否正確，故此函數的主要用途給開發者在實作 `ReturnURL`, `PeriodReturnURL`, `PaymentInfoURL` 等 webhooks 時檢驗收到的資料時使用。
+
+**Arguments:**
+
+1. `data` (_Object_): 帶有 `CheckMacValue` 欄位的資料物件。
+2. `hashKey` (_String_): 綠界配發給特店的檢驗碼。
+3. `hashIV` (_String_): 綠界配發給特店的檢驗碼。
+
+**Returns:**
+
+- (_Boolean_): `true` 檢驗符合, `false` 檢驗不符
+
+
+**Errors:**
+
+- (_CheckMacValueError_): `CheckMacValueError` 實例
+
+<br />
+
+**Examples:**
+
+```ts
+import { isValidReceivedCheckMacValue } from 'node-ecpay-aio';
+
+const reponseDataToCheck = {
+  CheckMacValue: 'ABCD...',
+  // ... 其它欄位
+};
+
+try {
+  const isValid = isValidReceivedCheckMacValue(reponseDataToCheck);
+  console.log(isValid); // true
+} catch (err) {
+  console.log(err);
+  // { name: 'CheckMacValueError', message: 'No CheckMacValue field within data.' }
+}
+```
+
+<br />
+
+## 8.2 getCurrentTaipeiTimeString()
+
+**Syntax:**
+
+```ts
+getCurrentTaipeiTimeString([config]);
+```
+
+<br />
+
+由於生產環境可能部署在世界任意時區的伺服器，。
+
+**Arguments:**
+
+1. `config` (_Object_, optional): 設定物件。
+
+- `timestamp` (_Number_, optional): UNIX timestamp milliseconds
+- `format` (_String_, optional): `'Datetime'` | `'Date'` | `'Serial'`
+  - `'Datetime'`: 函數將傳出 `'2022/05/17 10:55:26'` 日期時分秒格式之字串
+  - `'Date'`: 函數將傳出 `'2022/05/17'` 日期格式之字串
+  - `'Serial'`: 函數將傳出 `'20220517105526763'` 時間流水號(至毫秒)格式之字串
+
+```js
+{
+}
+```
+
+**Returns:**
+
+- (_Boolean_): `true` 檢驗符合, `false` 檢驗不符
+
+
+**Errors:**
+
+- (_CheckMacValueError_): `CheckMacValueError` 實例
+
+<br />
+
+**Examples:**
+
+```ts
+import { isValidReceivedCheckMacValue } from 'node-ecpay-aio';
+
+const reponseDataToCheck = {
+  CheckMacValue: 'ABCD...',
+  // ... 其它欄位
+};
+
+try {
+  const isValid = isValidReceivedCheckMacValue(reponseDataToCheck);
+  console.log(isValid); // true
+} catch (err) {
+  console.log(err);
+  // { name: 'CheckMacValueError', message: 'No CheckMacValue field within data.' }
+}
+```
+
+<br />
+<br />
+
+# 9. 發票格式
 
 - 關於發票格式詳細說明與限制，請參閱綠界官方 AIO 技術文件說明，下方盡可能摘要重點。
 - NEA 會驗證發票參數格式與相依條件，若設定有誤則會立即拋錯。
