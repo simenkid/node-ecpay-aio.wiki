@@ -1807,7 +1807,7 @@ const reponsedDataToCheck = {
 };
 
 try {
-  const isValid = isValidReceivedCheckMacValue(reponsedDataToCheck);
+  const isValid = isValidReceivedCheckMacValue(reponsedDataToCheck, 'your_hashkey', 'your_hashiv');
   console.log(isValid); // true
 } catch (err) {
   console.log(err);
