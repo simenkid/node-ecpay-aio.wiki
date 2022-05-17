@@ -1901,7 +1901,7 @@ getCurrentTaipeiTimeString([config]);
 
 **Returns:**
 
-- (_Boolean_): `true` 檢驗符合, `false` 檢驗不符
+- (_String_): 根據 `'format'` 設定所傳出的台北時間字串
 
 **Examples:**
 
