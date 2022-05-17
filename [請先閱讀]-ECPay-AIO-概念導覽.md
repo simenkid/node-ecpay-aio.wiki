@@ -8,9 +8,14 @@
 
 <br />
 
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/simenkid)
-
 我把綠界官方文件中提到的付款方式切成：「**立即付款**」與「**延遲付款**」兩大類。
+
+<br />
+
+> 🇹🇼 本專案免費使用、無料授權 <br />
+> 👇 期待有人請我喝杯飲料慰勞一下啊！😎<br />
+> [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/simenkid)
+> 
 
 <br />
 
