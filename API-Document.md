@@ -16,15 +16,13 @@ npm install --save node-ecpay-aio
 
 ## APIs
 
-* Merchant Class: [new Merchant()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#31-new-merchant) / [.createPayment()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#32-createpayment) / [.createQuery()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#33-createquery) / [.createAction()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#34-createaction)
-* Payment Class: [.checkout()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#41-checkout) / [.placeOrder()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#42-placeorder)
-* Query Class: [.read()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#51-read)
-* Action Class: [.execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute)
+- Merchant Class: [new Merchant()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#31-new-merchant) / [.createPayment()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#32-createpayment) / [.createQuery()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#33-createquery) / [.createAction()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#34-createaction)
+- Payment Class: [.checkout()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#41-checkout) / [.placeOrder()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#42-placeorder)
+- Query Class: [.read()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#51-read)
+- Action Class: [.execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute)
 
-* Error Classes: [ValidationError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [PlaceOrderError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [QueryError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [ActionError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [CheckMacValueError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes)
-* Utilities: [isValidReceivedCheckMacValue](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#81-isvalidreceivedcheckmacvalue) / [getCurrentTaipeiTimeString](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#82-getcurrenttaipeitimestring)
- 
-
+- Error Classes: [ValidationError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [PlaceOrderError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [QueryError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [ActionError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes) / [CheckMacValueError](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#7-error-classes)
+- Utilities: [isValidReceivedCheckMacValue](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#81-isvalidreceivedcheckmacvalue) / [getCurrentTaipeiTimeString](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#82-getcurrenttaipeitimestring)
 
 <br />
 <br />
@@ -93,6 +91,8 @@ npm install --save node-ecpay-aio
 
 <br />
 
+**Syntax:**
+
 ```ts
 import { Merchant } from 'node-ecpay-aio';
 ```
@@ -105,17 +105,15 @@ import { Merchant } from 'node-ecpay-aio';
 
 ## 3.1 new Merchant()
 
+建立**綠界特店**的實例。建立時需給予組態 `config` 用來設定你的特店資訊。Merchant 的實例帶有工廠方法 `createPayment()`、`createQuery()` 以及 `createAction()`。
+
+<br />
+
 **Syntax:**
 
 ```ts
 new Merchant(mode, config[, ecpayServiceUrls])
 ```
-
-<br />
-
-建立**綠界特店**的實例。建立時需給予組態 `config` 用來設定你的特店資訊。Merchant 的實例帶有工廠方法 `createPayment()`、`createQuery()` 以及 `createAction()`。
-
-<br />
 
 **Arguments:**
 
@@ -149,8 +147,6 @@ new Merchant(mode, config[, ecpayServiceUrls])
 
 - (_ValidationError_): `ValidationError` 實例
 
-<br />
-
 **Examples:**
 
 ```ts
@@ -173,17 +169,15 @@ const merchant = new Merchant('Test', {
 
 ## 3.2 .createPayment()
 
+建立付款方式的工廠方法。建立時請注入要使用的 PaymentClass，並準備好每一種付款方式都要填寫的基本參數 `baseParams`，以及屬於個別付款方式的專屬參數 `params`。
+
+<br />
+
 **Syntax:**
 
 ```ts
 merchant.createPayment(PaymentClass, baseParams[, params]);
 ```
-
-<br />
-
-建立付款方式的工廠方法。建立時請注入要使用的 PaymentClass，並準備好每一種付款方式都要填寫的基本參數 `baseParams`，以及屬於個別付款方式的專屬參數 `params`。
-
-<br />
 
 > **注意**
 >
@@ -237,8 +231,6 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
 
 - (_ValidationError_): `ValidationError` 實例
 
-<br />
-
 **Examples:**
 
 #### 1. 信用卡一次付清
@@ -249,7 +241,9 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, CreditOneTimePayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
 
   const baseParams: BasePaymentParams = {
     MerchantTradeNo: 'NEA12345678',
@@ -289,8 +283,12 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, CreditDividePayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
-  const baseParams: BasePaymentParams = { /* 略 */ };
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
+  const baseParams: BasePaymentParams = {
+    /* 略 */
+  };
 
   const extraParams: CreditDividePaymentParams = {
     // 必填
@@ -303,7 +301,11 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
     UnionPay: undefined, // 同上
   };
 
-  const payment = merchant.createPayment(CreditDividePayment, baseParams, params);
+  const payment = merchant.createPayment(
+    CreditDividePayment,
+    baseParams,
+    params
+  );
   const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
   ```
 
@@ -317,8 +319,12 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, CreditPeriodPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
-  const baseParams: BasePaymentParams = { /* 略 */ };
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
+  const baseParams: BasePaymentParams = {
+    /* 略 */
+  };
 
   const params: CreditPeriodPaymentParams = {
     // 必填
@@ -335,7 +341,11 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
     PeriodReturnURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
   };
 
-  const payment = merchant.createPayment(CreditPeriodPayment, baseParams, params);
+  const payment = merchant.createPayment(
+    CreditPeriodPayment,
+    baseParams,
+    params
+  );
   const htmlRedirectPostForm = await payment.checkout(/* 可選填發票 */);
   ```
 
@@ -349,8 +359,12 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, WebATMPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
-  const baseParams: BasePaymentParams = { /* 略 */ };
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
+  const baseParams: BasePaymentParams = {
+    /* 略 */
+  };
 
   const params: WebATMPaymentParams = {
     /* 無參數, 請保持空物件*/
@@ -370,8 +384,12 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, ATMPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
-  const baseParams: BasePaymentParams = { /* 略 */ };
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
+  const baseParams: BasePaymentParams = {
+    /* 略 */
+  };
 
   const params: ATMPaymentParams = {
     // 皆選填
@@ -399,8 +417,12 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, CVSPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
-  const baseParams: BasePaymentParams = { /* 略 */ };
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
+  const baseParams: BasePaymentParams = {
+    /* 略 */
+  };
 
   const params: CVSPaymentParams = {
     // 皆選填
@@ -432,8 +454,12 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, BARCODEPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
-  const baseParams: BasePaymentParams = { /* 略 */ };
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
+  const baseParams: BasePaymentParams = {
+    /* 略 */
+  };
 
   const extraParams: BARCODEPaymentParams = {
     // 皆為可選
@@ -465,8 +491,12 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, AndroidPayPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
-  const baseParams: BasePaymentParams = { /* 略 */ };
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
+  const baseParams: BasePaymentParams = {
+    /* 略 */
+  };
 
   const params: AndroidPayPaymentParams = {
     /* 綠界當前不提供此服務, 無參數, 請保持空物件 */
@@ -486,8 +516,12 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   ```ts
   import { Merchant, ALLPayment } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
-  const baseParams: BasePaymentParams = { /* 略 */ };
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
+  const baseParams: BasePaymentParams = {
+    /* 略 */
+  };
 
   const params: ALLPaymentParams = {
     // 選填
@@ -517,17 +551,15 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
 
 ## 3.3 .createQuery()
 
+建立交易資料查詢的工廠方法。建立時請注入要使用的 QueryClass，並準備好每一種查詢要填寫的參數 `params`。建立的 QueryClass 實例具有 `.read()` 的非同步方法可以向綠界服務發起查詢請求。查詢結果的響應格式請見 Query Class: [5.1 .read()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#51-read) API 說明。Query 是冪等操作。
+
+<br />
+
 **Syntax:**
 
 ```ts
 merchant.createQuery(QueryClass, params);
 ```
-
-<br />
-
-建立交易資料查詢的工廠方法。建立時請注入要使用的 QueryClass，並準備好每一種查詢要填寫的參數 `params`。建立的 QueryClass 實例具有 `.read()` 的非同步方法可以向綠界服務發起查詢請求。查詢結果的響應格式請見 Query Class: [5.1 .read()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#51-read) API 說明。Query 是冪等操作。
-
-<br />
 
 > **注意**
 >
@@ -554,8 +586,6 @@ merchant.createQuery(QueryClass, params);
 
 - (_ValidationError_): `ValidationError` 實例
 
-<br />
-
 **Examples:**
 
 #### 1. 查詢訂單資料
@@ -565,7 +595,9 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
 
   const query = merchant.createQuery(TradeInfoQuery, {
     MerchantTradeNo: 'NEA12345678',
@@ -583,7 +615,9 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
 
   const query = merchant.createQuery(PaymentInfoQuery, {
     MerchantTradeNo: 'NEA12345678',
@@ -596,19 +630,21 @@ merchant.createQuery(QueryClass, params);
 
 #### 3. 查詢信用卡定期定額訂單
 
-  - 查詢類別: `CreditCardPeriodInfoQuery`
+- 查詢類別: `CreditCardPeriodInfoQuery`
 
-    ```ts
-    import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
+  ```ts
+  import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
 
-    const merchant = new Merchant('Test', { /* 略 */ });
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
 
-    const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
-      MerchantTradeNo: 'NEA12345678',
-    });
+  const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
+    MerchantTradeNo: 'NEA12345678',
+  });
 
-    const data = await query.read();
-    ```
+  const data = await query.read();
+  ```
 
 <br />
 
@@ -619,7 +655,9 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, TradeV2Query } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
 
   const query = merchant.createQuery(TradeV2Query, {
     CreditRefundId: 10123456, // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
@@ -639,7 +677,9 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
 
   const query = merchant.createQuery(TradeNoAioQuery, {
     // 必填
@@ -670,7 +710,9 @@ merchant.createQuery(QueryClass, params);
   ```ts
   import { Merchant, FundingReconDetail } from 'node-ecpay-aio';
 
-  const merchant = new Merchant('Test', { /* 略 */ });
+  const merchant = new Merchant('Test', {
+    /* 略 */
+  });
 
   const query = merchant.createQuery(FundingReconDetail, {
     // 必填
@@ -695,17 +737,15 @@ merchant.createQuery(QueryClass, params);
 
 ## 3.4 .createAction()
 
+建立操作的工廠方法。建立時請注入要使用的 ActionClass，並準備好每一種操作要填寫的參數 `params`。建立的 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。操作結果的響應格式請見 Action Class: [6.1 .execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) API 說明。Action 是非冪等操作。
+
+<br />
+
 **Syntax:**
 
 ```ts
 merchant.createAction(ActionClass, params);
 ```
-
-<br />
-
-建立操作的工廠方法。建立時請注入要使用的 ActionClass，並準備好每一種操作要填寫的參數 `params`。建立的 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起遠端操作請求。操作結果的響應格式請見 Action Class: [6.1 .execute()](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#61-execute) API 說明。Action 是非冪等操作。
-
-<br />
 
 > **注意**
 >
@@ -731,11 +771,9 @@ merchant.createAction(ActionClass, params);
 
 - (_ValidationError_): `ValidationError` 實例
 
-<br />
-
 **Examples:**
 
-#### 1. 信用卡關帳、請退款
+#### 1. 信用卡關帳、刷退
 
 - 操作類別: `DoAction`
 
@@ -795,18 +833,16 @@ Payment Classes 分類如下:
 
 ## 4.1 .checkout()
 
+所有的 Payment Classes 都有 `.checkout()` 的結帳方法。
+如果需要開立電子發票，請於結帳時帶入發票參數 `chekcout(invoice)`。如不開立發票，直接執行`checkout()`即可。關於帶入的發票請見 [8. 發票格式](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#8-%E7%99%BC%E7%A5%A8%E6%A0%BC%E5%BC%8F) 說明。
+
+<br />
+
 **Syntax:**
 
 ```ts
 payment.checkout([invoice]);
 ```
-
-<br />
-
-所有的 Payment Classes 都有 `.checkout()` 的結帳方法。
-如果需要開立電子發票，請於結帳時帶入發票參數 `chekcout(invoice)`。如不開立發票，直接執行`checkout()`即可。關於帶入的發票請見 [8. 發票格式](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#8-%E7%99%BC%E7%A5%A8%E6%A0%BC%E5%BC%8F) 說明。
-
-<br />
 
 **Arguments:**
 
@@ -820,42 +856,40 @@ payment.checkout([invoice]);
 
 - (_ValidationError_): `ValidationError` 實例
 
-<br />
-
 **Examples:**
 
-#### 1. 不開立電子發票
+- #### 1. 不開立電子發票
 
   ```ts
   const htmlRedirectPostForm = await payment.checkout();
   ```
 
-- Result (htmlRedirectPostForm)
+  - Result (htmlRedirectPostForm)
 
-  ```html
-  <form
-    id="_form_aio_checkout"
-    action="https://payment-stage.ecpay.com.tw/Cashier/AioCheckOut/V5"
-    method="post"
-  >
-    <input
-      type="hidden"
-      name="CheckMacValue"
-      id="CheckMacValue"
-      value="2C6E582088B63CE828D27CE7E89FE0BA840F2599F10002A6AC0213DFD147C116"
-    />...略...<input
-      type="hidden"
-      name="TradeDesc"
-      id="TradeDesc"
-      value="node-ecpay-aio testing order for CreditOneTimePayment"
-    />
-    <script type="text/javascript">
-      document.getElementById('_form_aio_checkout').submit();
-    </script>
-  </form>
-  ```
+    ```html
+    <form
+      id="_form_aio_checkout"
+      action="https://payment-stage.ecpay.com.tw/Cashier/AioCheckOut/V5"
+      method="post"
+    >
+      <input
+        type="hidden"
+        name="CheckMacValue"
+        id="CheckMacValue"
+        value="2C6E582088B63CE828D27CE7E89FE0BA840F2599F10002A6AC0213DFD147C116"
+      />...略...<input
+        type="hidden"
+        name="TradeDesc"
+        id="TradeDesc"
+        value="node-ecpay-aio testing order for CreditOneTimePayment"
+      />
+      <script type="text/javascript">
+        document.getElementById('_form_aio_checkout').submit();
+      </script>
+    </form>
+    ```
 
-#### 2. 要開立電子發票
+- #### 2. 要開立電子發票
 
   ```ts
   const invoice: InvoiceParams = {
@@ -874,51 +908,49 @@ payment.checkout([invoice]);
   const htmlRedirectPostForm = await payment.checkout(invoice);
   ```
 
-- Result (htmlRedirectPostForm)
+  - Result (htmlRedirectPostForm)
 
-  ```html
-  <form
-    id="_form_aio_checkout"
-    action="https://payment-stage.ecpay.com.tw/Cashier/AioCheckOut/V5"
-    method="post"
-  >
-    <input type="hidden" name="CarruerType" id="CarruerType" value="" /><input
-      type="hidden"
-      name="CheckMacValue"
-      id="CheckMacValue"
-      value="3185EDD19B600CA2780AD3DE387DB09434A84AE0BE37B64EB36C428D3BA40264"
-    />...略...<input
-      type="hidden"
-      name="TotalAmount"
-      id="TotalAmount"
-      value="999"
-    /><input
-      type="hidden"
-      name="TradeDesc"
-      id="TradeDesc"
-      value="node-ecpay-aio testing order for CreditOneTimePayment"
-    />
-    <script type="text/javascript">
-      document.getElementById('_form_aio_checkout').submit();
-    </script>
-  </form>
-  ```
+    ```html
+    <form
+      id="_form_aio_checkout"
+      action="https://payment-stage.ecpay.com.tw/Cashier/AioCheckOut/V5"
+      method="post"
+    >
+      <input type="hidden" name="CarruerType" id="CarruerType" value="" /><input
+        type="hidden"
+        name="CheckMacValue"
+        id="CheckMacValue"
+        value="3185EDD19B600CA2780AD3DE387DB09434A84AE0BE37B64EB36C428D3BA40264"
+      />...略...<input
+        type="hidden"
+        name="TotalAmount"
+        id="TotalAmount"
+        value="999"
+      /><input
+        type="hidden"
+        name="TradeDesc"
+        id="TradeDesc"
+        value="node-ecpay-aio testing order for CreditOneTimePayment"
+      />
+      <script type="text/javascript">
+        document.getElementById('_form_aio_checkout').submit();
+      </script>
+    </form>
+    ```
 
 <br />
 
 ## 4.2 .placeOrder()
+
+只有**延遲付款**的 Payment Classes 才有 `.placeOrder()` 方法。 如果需要開立電子發票，請於結帳時帶入發票參數`placeOrder(invoice)`。如不開立發票，直接執行`placeOrder()`即可。
+
+<br />
 
 **Syntax:**
 
 ```ts
 payment.placeOrder([invoice]);
 ```
-
-<br />
-
-只有**延遲付款**的 Payment Classes 才有 `.placeOrder()` 方法。 如果需要開立電子發票，請於結帳時帶入發票參數`placeOrder(invoice)`。如不開立發票，直接執行`placeOrder()`即可。
-
-<br />
 
 **Arguments:**
 
@@ -1000,34 +1032,32 @@ payment.placeOrder([invoice]);
 - (_PlaceOrderError_): `PlaceOrderError` 實例
 - (_CheckMacValueError_): `CheckMacValueError` 實例
 
-<br />
-
 **Examples:**
 
-#### 1. 不開立電子發票
+- #### 1. 不開立電子發票
 
-```ts
-const info = await payment.placeOrder();
-```
+  ```ts
+  const info = await payment.placeOrder();
+  ```
 
-#### 2. 開立電子發票
+- #### 2. 開立電子發票
 
-```ts
-const invoice: InvoiceParams = {
-  RelateNumber: 'foo-rl-no',
-  TaxType: '1',
-  Donation: '0',
-  Print: '0',
-  InvoiceItemName: 'item1|item2',
-  InvoiceItemCount: '2|5',
-  InvoiceItemWord: '台|張',
-  InvoiceItemPrice: '100|50',
-  InvoiceRemark: '測試發票備註',
-  CustomerPhone: '0911111111',
-};
+  ```ts
+  const invoice: InvoiceParams = {
+    RelateNumber: 'foo-rl-no',
+    TaxType: '1',
+    Donation: '0',
+    Print: '0',
+    InvoiceItemName: 'item1|item2',
+    InvoiceItemCount: '2|5',
+    InvoiceItemWord: '台|張',
+    InvoiceItemPrice: '100|50',
+    InvoiceRemark: '測試發票備註',
+    CustomerPhone: '0911111111',
+  };
 
-const info = await payment.placeOrder(invoice);
-```
+  const info = await payment.placeOrder(invoice);
+  ```
 
 <br />
 <br />
@@ -1051,15 +1081,15 @@ const info = await payment.placeOrder(invoice);
 
 ## 5.1 .read()
 
-**Syntax:**
-
-```ts
-query.read()
-```
+所有的 Query Classes 都有 `.read()` 的非同步讀取查詢資料方法。
 
 <br />
 
-所有的 Query Classes 都有 `.read()` 的非同步讀取查詢資料方法。
+**Syntax:**
+
+```ts
+query.read();
+```
 
 **Arguments:**
 
@@ -1074,8 +1104,6 @@ query.read()
 - (_QueryError_): `QueryError` 實例
 - (_CheckMacValueError_): `CheckMacValueError` 實例
 
-<br />
-
 **Examples:**
 
 ### 1. 查詢訂單
@@ -1083,7 +1111,9 @@ query.read()
 ```ts
 import { Merchant, TradeInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', { /* 略 */ });
+const merchant = new Merchant('Test', {
+  /* 略 */
+});
 
 const query = merchant.createQuery(TradeInfoQuery, {
   MerchantTradeNo: 'NEA12345678',
@@ -1097,7 +1127,6 @@ const data = await query.read(); // 響應格式列如下方
 #### 響應資料
 
 - ##### (1) 信用卡一次付清與分期
-
 
   ```js
   {
@@ -1319,7 +1348,6 @@ const data = await query.read(); // 響應格式列如下方
   }
   ```
 
-
 <br />
 
 ### 2. 查詢延遲付款取號結果
@@ -1327,7 +1355,9 @@ const data = await query.read(); // 響應格式列如下方
 ```ts
 import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', { /* 略 */ });
+const merchant = new Merchant('Test', {
+  /* 略 */
+});
 
 const query = merchant.createQuery(PaymentInfoQuery, {
   MerchantTradeNo: 'NEA12345678',
@@ -1425,7 +1455,9 @@ const data = await query.read();
 ```ts
 import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', { /* 略 */ });
+const merchant = new Merchant('Test', {
+  /* 略 */
+});
 
 const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
   MerchantTradeNo: 'NEA12345678',
@@ -1480,7 +1512,9 @@ const data = await query.read();
 ```ts
 import { Merchant, TradeV2Query } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', { /* 略 */ });
+const merchant = new Merchant('Test', {
+  /* 略 */
+});
 
 const query = merchant.createQuery(TradeV2Query, {
   CreditRefundId: 10123456, // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
@@ -1516,7 +1550,6 @@ const data = await query.read();
   }
 ```
 
-
 <br />
 <br />
 
@@ -1525,7 +1558,9 @@ const data = await query.read();
 ```ts
 import { Merchant, TradeNoAioQuery } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', { /* 略 */ });
+const merchant = new Merchant('Test', {
+  /* 略 */
+});
 
 const query = merchant.createQuery(TradeNoAioQuery, {
   // 必填
@@ -1559,7 +1594,9 @@ const data = await query.read(); // csv檔
 ```ts
 import { Merchant, FundingReconDetail } from 'node-ecpay-aio';
 
-const merchant = new Merchant('Test', { /* 略 */ });
+const merchant = new Merchant('Test', {
+  /* 略 */
+});
 
 const query = merchant.createQuery(FundingReconDetail, {
   // 必填
@@ -1581,7 +1618,6 @@ const data = await query.read(); // csv檔
 - 純文字 (.csv 檔)
 - 錯誤訊息綠界置於 cvs 檔案內
 
-
 <br />
 <br />
 
@@ -1589,15 +1625,15 @@ const data = await query.read(); // csv檔
 
 ## 6.1 .execute()
 
+所有的 Action Classes 都有 `.execute()` 的執行操作方法。
+
+<br />
+
 **Syntax:**
 
 ```ts
 action.execute();
 ```
-
-<br />
-
-所有的 Action Classes 都有 `.execute()` 的執行操作方法。
 
 **Arguments:**
 
@@ -1611,8 +1647,6 @@ action.execute();
 
 - (_ActionError_): `ActionError` 實例
 - (_CheckMacValueError_): `CheckMacValueError` 實例
-
-<br />
 
 **Examples:**
 
@@ -1658,7 +1692,6 @@ action.execute();
 
 # 7. Error Classes
 
-
 <br />
 
 #### B. 錯誤
@@ -1694,7 +1727,6 @@ try {
     response: '/{ ... /}' // 原始響應的 json string
   }
 ```
-
 
 #### B. 錯誤
 
@@ -1732,9 +1764,7 @@ try {
   }
 ```
 
-
 <br />
-
 
 #### B. 錯誤
 
@@ -1786,7 +1816,6 @@ try {
   }
 ```
 
-
 <br />
 
 #### B. 錯誤
@@ -1822,7 +1851,6 @@ try {
 }
 ```
 
-
 <br />
 <br />
 
@@ -1830,15 +1858,15 @@ try {
 
 ## 8.1 isValidReceivedCheckMacValue()
 
+用於檢驗 `data` 物件中的 `CheckMacValue` 值是否正確。如果 `data` 中並未帶有 `CheckMacValue` 欄位，函數執行時將會拋出錯誤。NEA 提供的查詢 API 會自動檢驗響應的校驗碼是否正確，故此函數的主要用途給開發者在實作 `ReturnURL`, `PeriodReturnURL`, `PaymentInfoURL` 等 webhooks 時檢驗收到的資料時使用。
+
+<br />
+
 **Syntax:**
 
 ```ts
 isValidReceivedCheckMacValue(data, hashKey, hashIV);
 ```
-
-<br />
-
-用於檢驗 `data` 物件中的 `CheckMacValue` 值是否正確。如果 `data` 中並未帶有 `CheckMacValue` 欄位，函數執行時將會拋出錯誤。NEA 提供的查詢 API 會自動檢驗響應的校驗碼是否正確，故此函數的主要用途給開發者在實作 `ReturnURL`, `PeriodReturnURL`, `PaymentInfoURL` 等 webhooks 時檢驗收到的資料時使用。
 
 **Arguments:**
 
@@ -1850,12 +1878,9 @@ isValidReceivedCheckMacValue(data, hashKey, hashIV);
 
 - (_Boolean_): `true` 檢驗符合, `false` 檢驗不符
 
-
 **Errors:**
 
 - (_CheckMacValueError_): `CheckMacValueError` 實例
-
-<br />
 
 **Examples:**
 
@@ -1880,15 +1905,15 @@ try {
 
 ## 8.2 getCurrentTaipeiTimeString()
 
+由於生產環境可能部署在世界任意時區的伺服器，。
+
+<br />
+
 **Syntax:**
 
 ```ts
 getCurrentTaipeiTimeString([config]);
 ```
-
-<br />
-
-由於生產環境可能部署在世界任意時區的伺服器，。
 
 **Arguments:**
 
@@ -1909,12 +1934,9 @@ getCurrentTaipeiTimeString([config]);
 
 - (_Boolean_): `true` 檢驗符合, `false` 檢驗不符
 
-
 **Errors:**
 
 - (_CheckMacValueError_): `CheckMacValueError` 實例
-
-<br />
 
 **Examples:**
 
