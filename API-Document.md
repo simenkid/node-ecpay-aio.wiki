@@ -611,6 +611,7 @@ merchant.createQuery(QueryClass, params);
 #### 2. 查詢延遲付款取號結果
 
 - 查詢類別: `PaymentInfoQuery`
+- 注意: **無法查詢**「信用卡」、「ATM」立即付款的資訊（`PaymentInfoQuery` 只適用查詢延遲付款訂單)
 
   ```ts
   import { Merchant, PaymentInfoQuery } from 'node-ecpay-aio';
@@ -631,6 +632,7 @@ merchant.createQuery(QueryClass, params);
 #### 3. 查詢信用卡定期定額訂單
 
 - 查詢類別: `CreditCardPeriodInfoQuery`
+- 注意: **無法查詢**信用卡「一次付清」、「分期」付款資訊
 
   ```ts
   import { Merchant, CreditCardPeriodInfoQuery } from 'node-ecpay-aio';
@@ -1694,160 +1696,92 @@ action.execute();
 
 <br />
 
-#### B. 錯誤
+## 7.1 ValidationError
 
-```ts
-try {
-  const data = query.read();
-} catch (err) {
-  console.log(err.name);
-  console.log(err.code);
-  console.log(err.message);
-  console.log(err.response);
-}
-```
-
-##### (1) Query Error
-
-```js
-  {
-    name: 'ECPayReturnedQueryError',
-    code: 10200047,
-    message: 'Cant not find the trade data.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
-
-##### (2) CheckMacValue Error
-
-```js
-  {
-    name: 'CheckMacValueError',
-    message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
-
-#### B. 錯誤
-
-- **無法查詢**「信用卡」、「ATM」立即付款的資訊（`PaymentInfoQuery` 只適用查詢延遲付款訂單)
-
-```ts
-try {
-  const data = query.read();
-} catch (err) {
-  console.log(err.name);
-  console.log(err.code);
-  console.log(err.message);
-  console.log(err.response);
-}
-```
-
-##### (1) Query Error
-
-```js
-  {
-    name: 'ECPayReturnedQueryError',
-    code: 10200047,
-    message: 'Cant not find the trade data.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
-
-##### (2) CheckMacValue Error
-
-```js
-  {
-    name: 'CheckMacValueError',
-    message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
+輸入參數驗證錯誤。
 
 <br />
 
-#### B. 錯誤
-
-- **無法查詢**信用卡「一次付清」、「分期」付款資訊
+**Format:**
 
 ```ts
-try {
-  const data = query.read();
-} catch (err) {
-  console.log(err.name);
-  console.log(err.code);
-  console.log(err.message);
-  console.log(err.response);
+{
+  name: 'ValidationError',
+  message: 'foo can not be less than 6.'
 }
 ```
 
-##### (1) Query Error
+## 7.2 PlaceOrderError
 
-```js
-  {
-    name: 'ECPayReturnedQueryError',
-    code: 10200047,
-    message: 'Cant not find the trade data.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
-
-#### B. 錯誤
-
-```ts
-try {
-  const data = query.read();
-} catch (err) {
-  console.log(err.name);
-  console.log(err.code);
-  console.log(err.message);
-  console.log(err.response);
-}
-```
-
-##### (1) Query Error
-
-```js
-  {
-    name: 'ECPayReturnedQueryError',
-    code: 10200047,
-    message: 'Cant not find the trade data.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
-```
+建立訂單發生錯誤。
 
 <br />
 
-#### B. 錯誤
+**Format:**
 
 ```ts
-try {
-  const data = query.read();
-} catch (err) {
-  console.log(err.name);
-  console.log(err.code);
-  console.log(err.message);
-  console.log(err.response);
+{
+  name: 'PlaceOrderError',
+  message: 'Duplicated MerchantTradeNo, create order failed.',
 }
 ```
 
-##### (1) Action Error
+## 7.3 QueryError
 
-```js
-  {
-    name: 'ECPayReturnedActionError',
-    code: 10200047,  // TBD
-    message: 'Cant not find the trade data.',
-    response: '/{ ... /}' // 原始響應的 json string
-  }
+遠端查詢資料失敗。
 
+<br />
 
-  {
+**Format:**
+
+```ts
+{
+  name: 'ECPayReturnedQueryError',
+  code: 10200047,
+  message: 'Cant not find the trade data.',
+  response: '/{ ... /}' // 原始響應的 json string
+}
+```
+
+## 7.4 ActionError
+
+遠端操作執行失敗。
+
+<br />
+
+**Format:**
+
+```ts
+{
+  name: 'ECPayReturnedActionError',
+  code: 10200047,
+  message: 'Cant not find the trade data.',
+  response: '/{ ... /}' // 原始響應的 json string
+}
+
+// TBD
+{
   CheckMacValue: '205B4135AAB1F78AAD407838E344A291C0CCD67BB3188A58992B07F27BE61006',
   MerchantID: '2000132',
   MerchantTradeNo: '20211026001969730',
   RtnCode: 1,
   RtnMsg: '停用成功',
+}
+```
+
+## 7.5 CheckMacValueError
+
+收到的響應其校驗碼驗證失敗。
+
+<br />
+
+**Format:**
+
+```ts
+{
+  name: 'CheckMacValueError',
+  message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
+  response: '/{ ... /}' // 原始響應的 json string
 }
 ```
 
