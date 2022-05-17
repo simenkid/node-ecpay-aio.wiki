@@ -25,6 +25,13 @@ npm install --save node-ecpay-aio
 - Utilities: [isValidReceivedCheckMacValue](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#81-isvalidreceivedcheckmacvalue) / [getCurrentTaipeiTimeString](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#82-getcurrenttaipeitimestring)
 
 <br />
+
+> 🇹🇼 本專案免費使用、無料授權 <br />
+> 👇 期待有人請我喝杯飲料慰勞一下啊！😎<br />
+> [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/simenkid)
+> 
+
+<br />
 <br />
 
 # 2. 使用流程說說明
