@@ -195,7 +195,7 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
    ```ts
    {
      // 必填
-     MerchantTradeNo: 'tn12345678', // 廠商自己的訂單編號, 只接受大小寫英數字組合, min: 4, max: 20
+     MerchantTradeNo: 'NEA12345678', // 廠商自己的訂單編號, 只接受大小寫英數字組合, min: 4, max: 20
      MerchantTradeDate: '2022/04/25 18:26:12',
      TotalAmount: 500,
      TradeDesc: '交易描述',
@@ -244,7 +244,7 @@ const merchant = new Merchant('Test', {
 });
 
 const baseParams: BasePaymentParams = {
-  MerchantTradeNo: 'tn12345678',
+  MerchantTradeNo: 'NEA12345678',
   MerchantTradeDate: '2021/04/17 10:55:26',
   TotalAmount: 1000,
   TradeDesc: '交易描述',
@@ -596,7 +596,7 @@ const merchant = new Merchant('Test', {
 });
 
 const query = merchant.createQuery(TradeInfoQuery, {
-  MerchantTradeNo: 'tn12345678',
+  MerchantTradeNo: 'NEA12345678',
 });
 
 const data = await query.read();
@@ -616,7 +616,7 @@ const merchant = new Merchant('Test', {
 });
 
 const query = merchant.createQuery(PaymentInfoQuery, {
-  MerchantTradeNo: 'tn12345678',
+  MerchantTradeNo: 'NEA12345678',
 });
 
 const data = await query.read();
@@ -636,7 +636,7 @@ const merchant = new Merchant('Test', {
 });
 
 const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
-  MerchantTradeNo: 'tn12345678',
+  MerchantTradeNo: 'NEA12345678',
 });
 
 const data = await query.read();
@@ -779,7 +779,7 @@ merchant.createAction(ActionClass, params);
 ```ts
   const action = merchant.createAction(DoAction, {
     // 皆為必填
-    MerchantTradeNo: 'tn12345678',
+    MerchantTradeNo: 'NEA12345678',
     TradeNo: '8811223388121'.
     Action: 'C' , // 'C'(關帳) | 'R'(退刷) | 'E'(取消) | 'N'(放棄)
     TotalAmount: 500
@@ -807,7 +807,7 @@ merchant.createAction(ActionClass, params);
 ```ts
 const action = merchant.createAction(CreditCardPeriodAction, {
   // 皆為必填
-  MerchantTradeNo: 'tn12345678',
+  MerchantTradeNo: 'NEA12345678',
   Action: 'ReAuth', // 'ReAuth' | 'Cancel';
 });
 
@@ -1052,7 +1052,6 @@ query.read();
 - (_Promise_): promise
 
 <br />
-<br />
 
 **Errors:**
 
@@ -1081,7 +1080,7 @@ const data = await query.read(); // 響應格式列如下方
 
 <br />
 
-#### 響應資料
+#### A. 響應資料
 
 ##### (1) 信用卡一次付清與分期
 
@@ -1307,6 +1306,42 @@ const data = await query.read(); // 響應格式列如下方
 
 <br />
 
+#### B. 錯誤
+
+```ts
+try {
+  const data = query.read();
+} catch (err) {
+  console.log(err.name);
+  console.log(err.code);
+  console.log(err.message);
+  console.log(err.response);
+}
+```
+
+##### (1) Query Error
+
+```js
+  {
+    name: 'ECPayReturnedQueryError',
+    code: 10200047,
+    message: 'Cant not find the trade data.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
+
+##### (2) CheckMacValue Error
+
+```js
+  {
+    name: 'CheckMacValueError',
+    message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
+
+<br />
+
 ### 2. 查詢延遲付款取號結果
 
 ```ts
@@ -1317,7 +1352,7 @@ const merchant = new Merchant('Test', {
 });
 
 const query = merchant.createQuery(PaymentInfoQuery, {
-  MerchantTradeNo: 'tn12345678',
+  MerchantTradeNo: 'NEA12345678',
 });
 
 const data = await query.read();
@@ -1325,7 +1360,7 @@ const data = await query.read();
 
 <br />
 
-#### 響應資料
+#### A. 響應資料
 
 ##### (1) ATM
 
@@ -1334,7 +1369,7 @@ const data = await query.read();
      CheckMacValue: 'ABCD...',
      MerchantID: '2000132',
      StoreID: '',
-     MerchantTradeNo: 'N22042600020513',
+     MerchantTradeNo: 'NEA12345678',
      CustomField1: '',
      CustomField2: '',
      CustomField3: 'N22042600020',
@@ -1407,15 +1442,39 @@ const data = await query.read();
 
 <br />
 
-##### (4) 無法查詢者
+#### B. 錯誤
 
 - **無法查詢**「信用卡」、「ATM」立即付款的資訊（`PaymentInfoQuery` 只適用查詢延遲付款訂單)
 
+```ts
+try {
+  const data = query.read();
+} catch (err) {
+  console.log(err.name);
+  console.log(err.code);
+  console.log(err.message);
+  console.log(err.response);
+}
+```
+
+##### (1) Query Error
+
 ```js
   {
-     // ... 略
-     RtnCode: 10200047,
-     RtnMsg: 'Cant not find the trade data.',
+    name: 'ECPayReturnedQueryError',
+    code: 10200047,
+    message: 'Cant not find the trade data.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
+
+##### (2) CheckMacValue Error
+
+```js
+  {
+    name: 'CheckMacValueError',
+    message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
+    response: '/{ ... /}' // 原始響應的 json string
   }
 ```
 
@@ -1431,7 +1490,7 @@ const merchant = new Merchant('Test', {
 });
 
 const query = merchant.createQuery(CreditCardPeriodInfoQuery, {
-  MerchantTradeNo: 'tn12345678',
+  MerchantTradeNo: 'NEA12345678',
 });
 
 const data = await query.read();
@@ -1439,7 +1498,7 @@ const data = await query.read();
 
 <br />
 
-#### 響應資料
+#### A. 響應資料
 
 ##### (1) 信用卡定期定額
 
@@ -1476,20 +1535,45 @@ const data = await query.read();
   }
 ```
 
+
 <br />
 
-##### (2) 無法查詢者
+#### B. 錯誤
 
 - **無法查詢**信用卡「一次付清」、「分期」付款資訊
 
+```ts
+try {
+  const data = query.read();
+} catch (err) {
+  console.log(err.name);
+  console.log(err.code);
+  console.log(err.message);
+  console.log(err.response);
+}
+```
+
+##### (1) Query Error
+
 ```js
   {
-    MerchantID: '0',
-    MerchantTradeNo: null,
-    RtnCode: 10200047,
-    // ... 略
+    name: 'ECPayReturnedQueryError',
+    code: 10200047,
+    message: 'Cant not find the trade data.',
+    response: '/{ ... /}' // 原始響應的 json string
   }
 ```
+
+##### (2) CheckMacValue Error
+
+```js
+  {
+    name: 'CheckMacValueError',
+    message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
+
 
 <br />
 
@@ -1513,7 +1597,7 @@ const data = await query.read();
 
 <br />
 
-#### 響應資料
+#### A. 響應資料
 
 ```js
   {
@@ -1533,6 +1617,43 @@ const data = await query.read();
         }
       ]
     },
+  }
+```
+
+
+<br />
+
+#### B. 錯誤
+
+```ts
+try {
+  const data = query.read();
+} catch (err) {
+  console.log(err.name);
+  console.log(err.code);
+  console.log(err.message);
+  console.log(err.response);
+}
+```
+
+##### (1) Query Error
+
+```js
+  {
+    name: 'ECPayReturnedQueryError',
+    code: 10200047,
+    message: 'Cant not find the trade data.',
+    response: '/{ ... /}' // 原始響應的 json string
+  }
+```
+
+##### (2) CheckMacValue Error
+
+```js
+  {
+    name: 'CheckMacValueError',
+    message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
+    response: '/{ ... /}' // 原始響應的 json string
   }
 ```
 
@@ -1646,7 +1767,7 @@ const merchant = new Merchant('Test', {
 });
 
 const query = merchant.createAction(TradeInfoQuery, {
-  MerchantTradeNo: 'tn12345678',
+  MerchantTradeNo: 'NEA12345678',
 });
 
 const data = await query.read(); // 響應格式列如下方
@@ -1836,7 +1957,7 @@ const reuslt = action.execute();
   // [使用情境二] Step 2: 特店建立 query => Step 3: 執行查詢
 
   const tradeInfoQuery = merchant.createQuery(TradeInfoQuery, {
-    MerchantTradeNo: 'tn12345678',
+    MerchantTradeNo: 'NEA12345678',
   });
 
   const tradeInfo = await tradeInfoQuery.read();
