@@ -258,11 +258,11 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
 
   const params: CreditOneTimePaymentParams = {
     // 皆為選填
-    BindingCard: 1, // 記憶信用卡: 1 (記) | 0 (不記)
+    BindingCard: 1,                  // 記憶信用卡: 1 (記) | 0 (不記)
     MerchantMemberID: '2000132u001', // 記憶卡片需加註識別碼: MerchantId+廠商會員編號
-    Language: 'ENG', // 語系: undefined(繁中) | 'ENG' | 'KOR' | 'JPN' | 'CHI'
-    Redeem: 'Y', // 紅利折抵: undefined(不用) | 'Y' (使用)
-    UnionPay: 2, // [需申請] 銀聯卡: 0 (可用, default) | 1 (導至銀聯網) | 2 (不可用)
+    Language: 'ENG',                 // 語系: undefined(繁中) | 'ENG' | 'KOR' | 'JPN' | 'CHI'
+    Redeem: 'Y',                     // 紅利折抵: undefined(不用) | 'Y' (使用)
+    UnionPay: 2,                     // [需申請] 銀聯卡: 0 (可用, default) | 1 (導至銀聯網) | 2 (不可用)
   };
 
   const payment = merchant.createPayment(
@@ -292,13 +292,13 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
 
   const extraParams: CreditDividePaymentParams = {
     // 必填
-    CreditInstallment: '3', // 分期數: '3' | '6' | '12' | '18' | '24' | '30N'(圓夢彈性分期)
+    CreditInstallment: '3',      // 分期數: '3' | '6' | '12' | '18' | '24' | '30N'(圓夢彈性分期)
     // 選填
     BindingCard: 0,
     MerchantMemberID: undefined, // 寫 undefined 只是表示有此參數可設定, 實際上不賦值就不用寫此屬性
-    Language: undefined, // 同上
-    Redeem: undefined, // 同上
-    UnionPay: undefined, // 同上
+    Language: undefined,         // 同上
+    Redeem: undefined,           // 同上
+    UnionPay: undefined,         // 同上
   };
 
   const payment = merchant.createPayment(
@@ -329,9 +329,9 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   const params: CreditPeriodPaymentParams = {
     // 必填
     PeriodAmount: 500, // 週期授權金額, 須與 baseParams.TotalAmount 相等, 否則拋錯
-    PeriodType: 'M', // 'D'(日) | 'M'(月) | 'Y'(年)
-    Frequency: 1, // 多久執行一次, min: 1, max: 365(天) | 12(月) | 1(年)
-    ExecTimes: 10, // 執行次數, min: 1, max: 999(天) | 99(月) | 9(年)
+    PeriodType: 'M',   // 'D'(日) | 'M'(月) | 'Y'(年)
+    Frequency: 1,      // 多久執行一次, min: 1, max: 365(天) | 12(月) | 1(年)
+    ExecTimes: 10,     // 執行次數, min: 1, max: 999(天) | 99(月) | 9(年)
     // 選填
     BindingCard: 0,
     MerchantMemberID: undefined,
@@ -394,7 +394,7 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   const params: ATMPaymentParams = {
     // 皆選填
     ExpireDate: 7,
-    PaymentInfoURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
+    PaymentInfoURL: 'https://...',    // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
     ClientRedirectURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
   };
 
@@ -431,7 +431,7 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
     Desc_2: 'POS 機顯示條目 2',
     Desc_3: 'POS 機顯示條目 3',
     Desc_4: 'POS 機顯示條目 4',
-    PaymentInfoURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
+    PaymentInfoURL: 'https://...',    // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
     ClientRedirectURL: 'https://...', // 若在 merchant 設定過, 此處不需再設定, 除非你針對此單要用個別的 hook
   };
 
@@ -464,7 +464,7 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   const extraParams: BARCODEPaymentParams = {
     // 皆為可選
     StoreExpireDate: 7,
-    PaymentInfoURL: 'https://...', // 不必特別設定, 因未設定會自動吃 merchant config 的值
+    PaymentInfoURL: 'https://...',    // 不必特別設定, 因未設定會自動吃 merchant config 的值
     ClientRedirectURL: 'https://...', // 不必特別設定, 因未設定會自動吃 merchant config 的值
     Desc_1: 'POS 機顯示條目 1',
     Desc_2: 'POS 機顯示條目 2',
@@ -662,7 +662,7 @@ merchant.createQuery(QueryClass, params);
   });
 
   const query = merchant.createQuery(TradeV2Query, {
-    CreditRefundId: 10123456, // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
+    CreditRefundId: 10123456,  // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
     CreditAmount: 500,
     CreditCheckCode: 59997889, // 商家檢查碼, 後台 > 信用卡收單 > 信用卡授權資訊可查到
   });
@@ -685,17 +685,17 @@ merchant.createQuery(QueryClass, params);
 
   const query = merchant.createQuery(TradeNoAioQuery, {
     // 必填
-    DateType: '2', // '2'(付款日) | '4'(撥款日) | '6'(訂單日)
+    DateType: '2',             // '2'(付款日) | '4'(撥款日) | '6'(訂單日)
     BeginDate: '2022-04-25',
     EndDate: '2022-04-26',
-    MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
+    MediaFormated: '1',        // '0'(舊格式) | '1'(新格式)
     // 選填
-    PaymentType: '01', // '01'(信用卡) | '02'(WebATM) | '03'(ATM) | '04'(CVS) |
-    // '05'(BARCODE) | '10'(全家立即儲) | '11'(圓夢彈性分期);
+    PaymentType: '01',         // '01'(信用卡) | '02'(WebATM) | '03'(ATM) | '04'(CVS) |
+                               // '05'(BARCODE) | '10'(全家立即儲) | '11'(圓夢彈性分期);
     PlatformStatus: undefined, // undefined(全部) | '1'(一般) | '2'(平台)
-    PaymentStatus: '0', // undefined(全部) | '0'(未付款) | '1'(已付款) | '2'(訂單失敗)
+    PaymentStatus: '0',        // undefined(全部) | '0'(未付款) | '1'(已付款) | '2'(訂單失敗)
     AllocateStatus: undefined, // undefined(全部) | '0'(未撥款) | '1'(已撥款)
-    CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
+    CharSet: '1',              // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
   });
 
   const data = await query.read(); // csv檔
@@ -721,9 +721,9 @@ merchant.createQuery(QueryClass, params);
     PayDateType: 'fund', // 'fund'(依結算日) | 'close'(依關帳日) | 'enter'(依撥款日)
     StartDate: '2022-04-25',
     EndDate: '2022-04-26',
-    MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
+    MediaFormated: '1',  // '0'(舊格式) | '1'(新格式)
     // 選填
-    CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
+    CharSet: '1',        // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
   });
 
   const data = await query.read(); // csv檔
@@ -1519,7 +1519,7 @@ const merchant = new Merchant('Test', {
 });
 
 const query = merchant.createQuery(TradeV2Query, {
-  CreditRefundId: 10123456, // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
+  CreditRefundId: 10123456,  // baseParams.NeedExtraPaidInfo = 'Y' 時取得詳情中的 gwsr 值即是此 Id
   CreditAmount: 500,
   CreditCheckCode: 59997889, // 商家檢查碼, 後台 > 信用卡收單 > 信用卡授權資訊可查到
 });
@@ -1568,16 +1568,17 @@ const merchant = new Merchant('Test', {
 
 const query = merchant.createQuery(TradeNoAioQuery, {
   // 必填
-  DateType: '2', // '2'(付款日) | '4'(撥款日) | '6'(訂單日)
+  DateType: '2',             // '2'(付款日) | '4'(撥款日) | '6'(訂單日)
   BeginDate: '2022-04-25',
   EndDate: '2022-04-26',
-  MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
+  MediaFormated: '1',        // '0'(舊格式) | '1'(新格式)
   // 選填
-  PaymentType: '01', // '01'(信用卡) | '02'(WebATM) | '03'(ATM) | '04'(CVS) | '05'(BARCODE) | '10'(全家立即儲) | '11'(圓夢彈性分期);
+  PaymentType: '01',         // '01'(信用卡) | '02'(WebATM) | '03'(ATM) | '04'(CVS) | 
+                             // '05'(BARCODE) | '10'(全家立即儲) | '11'(圓夢彈性分期);
   PlatformStatus: undefined, // undefined(全部) | '1'(一般) | '2'(平台)
-  PaymentStatus: '0', // undefined(全部) | '0'(未付款) | '1'(已付款) | '2'(訂單失敗)
+  PaymentStatus: '0',        // undefined(全部) | '0'(未付款) | '1'(已付款) | '2'(訂單失敗)
   AllocateStatus: undefined, //  undefined(全部) | '0'(未撥款) | '1'(已撥款)
-  CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
+  CharSet: '1',              // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
 });
 
 const data = await query.read(); // csv檔
@@ -1604,12 +1605,12 @@ const merchant = new Merchant('Test', {
 
 const query = merchant.createQuery(FundingReconDetail, {
   // 必填
-  PayDateType: 'fund', // 'fund'(依結算日) | 'close'(依關帳日) | 'enter'(依撥款日)
+  PayDateType: 'fund',     // 'fund'(依結算日) | 'close'(依關帳日) | 'enter'(依撥款日)
   StartDate: '2022-04-25',
   EndDate: '2022-04-26',
-  MediaFormated: '1', // '0'(舊格式) | '1'(新格式)
+  MediaFormated: '1',      // '0'(舊格式) | '1'(新格式)
   // 選填
-  CharSet: '1', // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
+  CharSet: '1',            // undefeind(Server預設) | '1'(Big5) | '2'(utf8);
 });
 
 const data = await query.read(); // csv檔
@@ -1629,8 +1630,8 @@ const data = await query.read(); // csv檔
 
 遠端操作作業的 Action Classes，包含有:
 
-* `DoAction`: 信用卡關帳、刷退、取消與放棄作業
-* `CreditCardPeriodAction`: 信用卡定期定額重新授權、取消授權
+- `DoAction`: 信用卡關帳、刷退、取消與放棄作業
+- `CreditCardPeriodAction`: 信用卡定期定額重新授權、取消授權
 
 每個 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起操作請求，響應格式如下所列。
 
@@ -1713,7 +1714,7 @@ const action = merchant.createAction(CreditCardPeriodAction, {
   Action: 'Cancel', // 'ReAuth'(重新授權) | 'Cancel'(取消授權)
 });
 
-  const reuslt = await action.execute();
+const reuslt = await action.execute();
 ```
 
 <br />
@@ -1780,7 +1781,7 @@ const action = merchant.createAction(CreditCardPeriodAction, {
   name: 'ECPayReturnedQueryError',
   code: 10200047,                           // 綠界傳回的錯誤碼, 即原始響應中的 RtnCode
   message: 'Cant not find the trade data.', // 綠界傳回的錯誤訊息, 即原始響應中的 RtnMsg
-  response: '{ ... }'                      // 原始響應的 json string
+  response: '{ ... }'                       // 原始響應的 json string
 }
 ```
 
@@ -1813,7 +1814,7 @@ const action = merchant.createAction(CreditCardPeriodAction, {
 {
   name: 'CheckMacValueError',
   message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
-  response: '{ ... }'      // 原始響應的 json string
+  response: '{ ... }' // 原始響應的 json string
 }
 ```
 
@@ -1824,7 +1825,7 @@ const action = merchant.createAction(CreditCardPeriodAction, {
 
 ## 8.1 isValidReceivedCheckMacValue()
 
-用於檢驗 `data` 物件中的 `CheckMacValue` 值是否正確。如果 `data` 中並未帶有 `CheckMacValue` 欄位，函數執行時將會拋出錯誤。NEA 提供的查詢 API 會自動檢驗響應的校驗碼是否正確，故此函數的主要用途給開發者在實作 `ReturnURL`, `PeriodReturnURL`, `PaymentInfoURL` 等 webhooks 時檢驗收到的資料時使用。
+用於檢驗響應資料物件中的 `CheckMacValue` 值是否正確。如果響應資料中並未帶有 `CheckMacValue` 欄位，函數執行時將會拋出錯誤。NEA 提供的查詢 API 會自動檢驗響應的校驗碼是否正確，故此函數的主要用途給開發者在實作 `ReturnURL`, `PeriodReturnURL`, `PaymentInfoURL` 等 webhooks 時檢驗收到的資料時使用。
 
 <br />
 
@@ -1853,13 +1854,13 @@ isValidReceivedCheckMacValue(data, hashKey, hashIV);
 ```ts
 import { isValidReceivedCheckMacValue } from 'node-ecpay-aio';
 
-const reponseDataToCheck = {
+const reponsedDataToCheck = {
   CheckMacValue: 'ABCD...',
   // ... 其它欄位
 };
 
 try {
-  const isValid = isValidReceivedCheckMacValue(reponseDataToCheck);
+  const isValid = isValidReceivedCheckMacValue(reponsedDataToCheck);
   console.log(isValid); // true
 } catch (err) {
   console.log(err);
@@ -1871,7 +1872,7 @@ try {
 
 ## 8.2 getCurrentTaipeiTimeString()
 
-由於生產環境可能部署在世界任意時區的伺服器，。
+由於部署環境可能位在世界任意時區，本函數會將部署時區的當地時間轉換為台灣當前時間。假如你的訂單編號欲使用台灣時間流水號，例如 `'20220517105526763'` (台灣時間 2022/05/17 10:55:26.763)，這正是此函數的用途。
 
 <br />
 
@@ -1887,40 +1888,38 @@ getCurrentTaipeiTimeString([config]);
 
 - `timestamp` (_Number_, optional): UNIX timestamp milliseconds
 - `format` (_String_, optional): `'Datetime'` | `'Date'` | `'Serial'`
-  - `'Datetime'`: 函數將傳出 `'2022/05/17 10:55:26'` 日期時分秒格式之字串
+  - `'Datetime'` (default): 函數將傳出 `'2022/05/17 10:55:26'` 日期時分秒格式之字串
   - `'Date'`: 函數將傳出 `'2022/05/17'` 日期格式之字串
   - `'Serial'`: 函數將傳出 `'20220517105526763'` 時間流水號(至毫秒)格式之字串
-
-```js
-{
-}
-```
 
 **Returns:**
 
 - (_Boolean_): `true` 檢驗符合, `false` 檢驗不符
-
-**Errors:**
-
-- ([_CheckMacValueError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#75-checkmacvalueerror)): `CheckMacValueError` 實例
 
 **Examples:**
 
 ```ts
 import { isValidReceivedCheckMacValue } from 'node-ecpay-aio';
 
-const reponseDataToCheck = {
-  CheckMacValue: 'ABCD...',
-  // ... 其它欄位
-};
+console.log(getCurrentTaipeiTimeString());                     // '2022/05/17 15:39:18'
+console.log(getCurrentTaipeiTimeString({ format: 'Date' }));   // '2022/05/17'
+console.log(getCurrentTaipeiTimeString({ format: 'Serial' })); // '20220517153918562'
 
-try {
-  const isValid = isValidReceivedCheckMacValue(reponseDataToCheck);
-  console.log(isValid); // true
-} catch (err) {
-  console.log(err);
-  // { name: 'CheckMacValueError', message: 'No CheckMacValue field within data.' }
-}
+console.log(getCurrentTaipeiTimeString({ timestamp: 1652693484763 })); // '2022/05/16 17:31:24'
+
+console.log(
+  getCurrentTaipeiTimeString({
+    timestamp: 1652693484763,
+    format: 'Date',
+  })
+); // '2022/05/16'
+
+console.log(
+  getCurrentTaipeiTimeString({
+    timestamp: 1652693484763,
+    format: 'Serial',
+  })
+); // '20220516173124763'
 ```
 
 <br />
@@ -1929,45 +1928,45 @@ try {
 # 9. 發票格式
 
 - 關於發票格式詳細說明與限制，請參閱綠界官方 AIO 技術文件說明，下方盡可能摘要重點。
-- NEA 會驗證發票參數格式與相依條件，若設定有誤則會立即拋錯。
+- NEA 會驗證發票參數格式與相依條件，若設定有誤則會拋出 `ValidationError` 錯誤。
 - 對大部分商家來講，開立發票多是**應稅** (`TaxType: '1'`)且**一般稅額** (`InvType: '07'`)。如果你的發票是混合型或有特殊行業別的稅額，請另外申請電子發票服務，AIO 提供的發票功能只能滿足一般商業交易場景。
 
   ```ts
   const invoice = {
     // 必填
-    TaxType: '1', // '1': 應稅, '2': 零税, '3': 免稅, '9': 混合
-    Print: '1', // '1': 列印, '0': 不印, 有統編時只能選列印, 捐贈時只能選不印,
+    TaxType: '1',  // '1': 應稅, '2': 零税, '3': 免稅, '9': 混合
+    Print: '1',    // '1': 列印, '0': 不印, 有統編時只能選列印, 捐贈時只能選不印,
     Donation: '0', // '0': 不捐贈, '1': 捐贈, 當有統編時不能填捐贈
     RelateNumber: 'suggest-unique-id', // 長度最大30字元
-    InvoiceItemName: '品名1|品名2', // 多商品以 | 隔開, 中間無空格
-    InvoiceItemCount: '2|5', // 商品數量, 多商品以 | 隔開
-    InvoiceItemWord: '台|張', // 單位
-    InvoiceItemPrice: '100|50', // 單價(預設含稅)
+    InvoiceItemName: '品名1|品名2',     // 多商品以 | 隔開, 中間無空格
+    InvoiceItemCount: '2|5',           // 商品數量, 多商品以 | 隔開
+    InvoiceItemWord: '台|張',          // 單位
+    InvoiceItemPrice: '100|50',       // 單價(預設含稅)
 
     // 必填, 二擇一, 發票開立與中獎通知用
-    CustomerPhone: '0912345678', // 聯絡電話, 必需要為手機號碼
+    CustomerPhone: '0912345678',      // 聯絡電話, 必需要為手機號碼
     CustomerEmail: 'nea@example.com', // 電子信箱
 
     // 選填
-    InvoiceItemTaxType: '1|1', // '1': 應稅, '2': 零税, '3': 免稅
+    InvoiceItemTaxType: '1|1',  // '1': 應稅, '2': 零税, '3': 免稅
     InvoiceRemark: '備註欄文字',
 
     // 選填: 載具與捐贈
     LoveCode: '123456', // 受贈單位碼, 當選擇捐贈時, 此欄必填
     ClearanceMark: '1', // '1': 非經海關, '2': 經海關, TaxType若為'2', 此欄必填
-    CarruerType: '', // '': 無載具, '1': 特店載具, '2': 自然人憑證, '3': 手機條碼;
+    CarruerType: '',    // '': 無載具, '1': 特店載具, '2': 自然人憑證, '3': 手機條碼;
     // 若有設統編或發票要列印時, CarruerType 只能設定為無載具
-    CarruerNum: '', // 無載具: '', 特店載具: '統編+RelateNumber(此欄由綠界設定)'
-    // 自然人憑證: 'AB12345...', 手機條碼: '/Yabc123'
+    CarruerNum: '',     // 無載具: '', 特店載具: '統編+RelateNumber(此欄由綠界設定)'
+                        // 自然人憑證: 'AB12345...', 手機條碼: '/Yabc123'
 
     // 選填: 統編與客戶資料
-    CustomerID: 'NEA_U_0000000001', // 自訂的客戶編號, 最長20字元
-    CustomerIdentifier: '12345678', // 統編
-    CustomerName: 'NEA神秘開發公司', // 客戶名稱, 若設定要印發票證明則必填
+    CustomerID: 'NEA_U_0000000001',     // 自訂的客戶編號, 最長20字元
+    CustomerIdentifier: '12345678',     // 統編
+    CustomerName: 'NEA神秘開發公司',      // 客戶名稱, 若設定要印發票證明則必填
     CustomerAddr: '宇宙市太陽區地球路1號', // 客戶地址, 若設定要印發票證明則必填
 
     // 選填: 其它
-    DelayDay: 0, // 預設0為立即開立, 最大可設到15天後自動開立
+    DelayDay: 0,   // 預設0為立即開立, 最大可設到15天後自動開立
     InvType: '07', // AIO 固定為 '07': 一般稅額, 若有其他稅額需求須申請電子發票服務
   };
   ```
@@ -1978,14 +1977,14 @@ try {
 
    ```ts
    const invoice = {
-     TaxType: '1', // '1': 應稅
-     Print: '0', // '0': 不印
+     TaxType: '1',  // '1': 應稅
+     Print: '0',    // '0': 不印
      Donation: '0', // '0': 不捐贈
      RelateNumber: '850b7a66-d575-11ec',
      InvoiceItemName: '超有感內衣|超無感內褲',
      InvoiceItemCount: '2|3',
      InvoiceItemWord: '件|件',
-     InvoiceItemPrice: '100|50', // 預設都是含稅價
+     InvoiceItemPrice: '100|50',  // 預設都是含稅價
      CustomerPhone: '0912345678', // 手機和 Eamil 須二擇一
      // CustomerEmail: 'customer@example.com'
    };
@@ -1995,64 +1994,95 @@ try {
 
    ```ts
    const invoice = {
-     TaxType: '1', // '1': 應稅
-     Print: '1', // '1': 只能選列印
+     TaxType: '1',  // '1': 應稅
+     Print: '1',    // '1': 只能選列印
      Donation: '0', // '0': 只能選不捐贈
      RelateNumber: '53ddd781-518e-456f',
      InvoiceItemName: '塑膠袋',
      InvoiceItemCount: '10',
      InvoiceItemWord: '包',
-     InvoiceItemPrice: '15', // 預設都是含稅價
+     InvoiceItemPrice: '15',                // 預設都是含稅價
      CustomerEmail: 'customer@example.com', // 手機和 Eamil 須二擇一
      // CustomerPhone: '0912345678',
-     CustomerIdentifier: '12345678', // 統編
+     CustomerIdentifier: '12345678',        // 統編
      CustomerName: 'NEA神秘開發公司',
      CustomerAddr: '宇宙市太陽區地球路1號',
-     DelayDay: 3, // 收到款項後 3 天自動開立
+     DelayDay: 3,                           // 收到款項後 3 天自動開立
    };
    ```
 
 # 9. 範例
 
 ```ts
-  import { Merchant } from 'node-ecpay-aio';
+import {
+  Merchant,
+  CreditOneTimePayment,
+  ATMPayment,
+  TradeInfoQuery,
+  CreditCardPeriodAction,
+} from 'node-ecpay-aio';
 
-  // Step 1: 建立特店
-  const merchant = new Merchant('Test', { // 生產環境請記得將 'Test' 改成 'Production'
-    MerchantID: 'your-merchant-id',
-    HashKey: 'your-merchant-hashkey',
-    HashIV: 'your-merchant-hashiv',
-    ReturnURL: 'https://api.test.com/your/hook',
-  });
+// Step 1: 建立特店
+const merchant = new Merchant('Test', {
+  // 生產環境請記得將 'Test' 改成 'Production'
+  MerchantID: 'your-merchant-id',
+  HashKey: 'your-merchant-hashkey',
+  HashIV: 'your-merchant-hashiv',
+  ReturnURL: 'https://api.test.com/your/hook',
+});
+```
 
-  // [使用情境一] Step 2: 特店建立 payment => Step 3: 結帳
+```ts
+// [使用情境一] Step 2: 特店建立 payment => Step 3: 前端重導至綠界結帳
 
-  const payment = merchant.createPayment(CreditOneTimePayment, {});
-  const htmlRedirectPostForm = await payment.checkout({
-    // 結帳時給予發票資訊即表示要開立發票
-    RelateNumber: 'order-123456',
-    TaxType: '1',
-    Donation: '0',
-    Print: '0',
-    InvoiceItemName: '鉛筆|橡皮擦',
-    InvoiceItemCount: '10|2',
-    InvoiceItemWord: '支|顆',
-    InvoiceItemPrice: '12|18',
-    DelayDay: 0,
-  });
+const payment = merchant.createPayment(CreditOneTimePayment, {});
+const htmlRedirectPostForm = await payment.checkout({
+  // 結帳時給予發票資訊即表示要開立發票
+  RelateNumber: 'rl-123456',
+  TaxType: '1',
+  Donation: '0',
+  Print: '0',
+  InvoiceItemName: '鉛筆|橡皮擦',
+  InvoiceItemCount: '10|2',
+  InvoiceItemWord: '支|顆',
+  InvoiceItemPrice: '12|18',
+  DelayDay: 0,
+});
+```
 
-  // [使用情境二] Step 2: 特店建立 query => Step 3: 執行查詢
+```ts
+// [使用情境二] Step 2: 特店建立 payment => Step 3: 後端直接建立訂單(僅適用延遲付款)
 
-  const tradeInfoQuery = merchant.createQuery(TradeInfoQuery, {
-    MerchantTradeNo: 'NEA12345678',
-  });
+const payment = merchant.createPayment(ATMPayment, {});
+const paymentInfo = await payment.placeOrder({
+  // 結帳時給予發票資訊即表示要開立發票
+  RelateNumber: 'rl-123456',
+  TaxType: '1',
+  Donation: '0',
+  Print: '0',
+  InvoiceItemName: '鉛筆|橡皮擦',
+  InvoiceItemCount: '10|2',
+  InvoiceItemWord: '支|顆',
+  InvoiceItemPrice: '12|18',
+  DelayDay: 0,
+});
+```
 
-  const tradeInfo = await tradeInfoQuery.read();
+```ts
+// [使用情境三] Step 2: 特店建立 query => Step 3: 執行查詢
 
-  // [使用情境三] Step 2: 特店建立 action => Step 3: 執行操作
+const tradeInfoQuery = merchant.createQuery(TradeInfoQuery, {
+  MerchantTradeNo: 'NEA12345678',
+});
+
+const tradeInfo = await tradeInfoQuery.read();
+```
+
+```ts
+  // [使用情境四] Step 2: 特店建立 action => Step 3: 執行操作
 
   const reAuthAction = merchant.createAction(CreditCardPeriodAction, {
-    MerchantTradeNo: 'some-trade-no';
+    MerchantTradeNo: 'foo-trade-no';
     Action: 'ReAuth'
   });
 
