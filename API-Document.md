@@ -145,7 +145,7 @@ new Merchant(mode, config[, ecpayServiceUrls])
 
 **Errors:**
 
-- (_ValidationError_): `ValidationError` 實例
+- ([_ValidationError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#71-validationerror)): `ValidationError` 實例
 
 **Examples:**
 
@@ -229,7 +229,7 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
 
 **Errors:**
 
-- (_ValidationError_): `ValidationError` 實例
+- ([_ValidationError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#71-validationerror)): `ValidationError` 實例
 
 **Examples:**
 
@@ -584,7 +584,7 @@ merchant.createQuery(QueryClass, params);
 
 **Errors:**
 
-- (_ValidationError_): `ValidationError` 實例
+- ([_ValidationError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#71-validationerror)): `ValidationError` 實例
 
 **Examples:**
 
@@ -771,7 +771,7 @@ merchant.createAction(ActionClass, params);
 
 **Errors:**
 
-- (_ValidationError_): `ValidationError` 實例
+- ([_ValidationError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#71-validationerror)): `ValidationError` 實例
 
 **Examples:**
 
@@ -836,7 +836,7 @@ Payment Classes 分類如下:
 ## 4.1 .checkout()
 
 所有的 Payment Classes 都有 `.checkout()` 的結帳方法。
-如果需要開立電子發票，請於結帳時帶入發票參數 `chekcout(invoice)`。如不開立發票，直接執行`checkout()`即可。關於帶入的發票請見 [8. 發票格式](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#8-%E7%99%BC%E7%A5%A8%E6%A0%BC%E5%BC%8F) 說明。
+如果需要開立電子發票，請於結帳時帶入發票參數 `chekcout(invoice)`。如不開立發票，直接執行`checkout()`即可。關於帶入的發票請見 [9. 發票格式](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#9-%E7%99%BC%E7%A5%A8%E6%A0%BC%E5%BC%8F) 說明。
 
 <br />
 
@@ -856,7 +856,7 @@ payment.checkout([invoice]);
 
 **Errors:**
 
-- (_ValidationError_): `ValidationError` 實例
+- ([_ValidationError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#71-validationerror)): `ValidationError` 實例
 
 **Examples:**
 
@@ -1031,8 +1031,8 @@ payment.placeOrder([invoice]);
 
 **Errors:**
 
-- (_PlaceOrderError_): `PlaceOrderError` 實例
-- (_CheckMacValueError_): `CheckMacValueError` 實例
+- ([_PlaceOrderError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#72-placeordererror)): `PlaceOrderError` 實例
+- ([_CheckMacValueError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#75-checkmacvalueerror)): `CheckMacValueError` 實例
 
 **Examples:**
 
@@ -1103,8 +1103,8 @@ query.read();
 
 **Errors:**
 
-- (_QueryError_): `QueryError` 實例
-- (_CheckMacValueError_): `CheckMacValueError` 實例
+- ([_QueryError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#73-queryerror)): `QueryError` 實例
+- ([_CheckMacValueError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#75-checkmacvalueerror)): `CheckMacValueError` 實例
 
 **Examples:**
 
@@ -1472,7 +1472,7 @@ const data = await query.read();
 
 #### 響應資料
 
-- ##### (1) 信用卡定期定額
+- ##### 信用卡定期定額
 
   ```js
   {
@@ -1531,7 +1531,9 @@ const data = await query.read();
 
 #### 響應資料
 
-```js
+- ##### 信用卡單筆明細紀錄
+
+  ```js
   {
     RtnMsg: "",
     RtnValue: {
@@ -1550,7 +1552,7 @@ const data = await query.read();
       ]
     },
   }
-```
+  ```
 
 <br />
 <br />
@@ -1625,6 +1627,15 @@ const data = await query.read(); // csv檔
 
 # 6. Action Class
 
+遠端操作作業的 Action Classes，包含有:
+
+* `DoAction`: 信用卡關帳、刷退、取消與放棄作業
+* `CreditCardPeriodAction`: 信用卡定期定額重新授權、取消授權
+
+每個 ActionClass 實例具有 `.execute()` 的非同步方法可以向綠界服務發起操作請求，響應格式如下所列。
+
+<br />
+
 ## 6.1 .execute()
 
 所有的 Action Classes 都有 `.execute()` 的執行操作方法。
@@ -1647,12 +1658,12 @@ action.execute();
 
 **Errors:**
 
-- (_ActionError_): `ActionError` 實例
-- (_CheckMacValueError_): `CheckMacValueError` 實例
+- ([_ActionError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#74-actionerror)): `ActionError` 實例
+- ([_CheckMacValueError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#75-checkmacvalueerror)): `CheckMacValueError` 實例
 
 **Examples:**
 
-### 1. 信用卡作業
+### 1. 信用卡關帳、刷退
 
 ```ts
   import { Merchant, DoAction } from 'node-ecpay-aio';
@@ -1668,11 +1679,7 @@ action.execute();
   });
 
 
-  try {
-    const reuslt = await action.execute(); // 響應格式列如下方
-  } catch (err) {
-    console.log(err);
-  }
+  const reuslt = await action.execute();
 ```
 
 <br />
@@ -1680,13 +1687,47 @@ action.execute();
 #### 響應資料
 
 ```js
-  {
-    MerchantID: '2000132',
-    MerchantTradeNo: '20211026001969730',
-    TradeNo: '20120315174058256423',
-    RtnCode: 1,
-    RtnMsg: '關帳成功',
-  }
+{
+  MerchantID: '2000132',
+  MerchantTradeNo: '20211026001969730',
+  TradeNo: '20120315174058256423',
+  RtnCode: 1,
+  RtnMsg: '關帳成功',
+}
+```
+
+<br />
+
+### 2. 信用卡重新授權、取消授權
+
+```ts
+import { Merchant, CreditCardPeriodAction } from 'node-ecpay-aio';
+
+const merchant = new Merchant('Test', {
+  /* 略 */
+});
+
+const action = merchant.createAction(CreditCardPeriodAction, {
+  // 皆為必填
+  MerchantTradeNo: 'NEA12345678',
+  Action: 'Cancel', // 'ReAuth'(重新授權) | 'Cancel'(取消授權)
+});
+
+  const reuslt = await action.execute();
+```
+
+<br />
+
+#### 響應資料
+
+```js
+{
+  CheckMacValue: 'ABC...',
+  MerchantID: '2000132',
+  MerchantTradeNo: '20211026001969730',
+  RtnCode: 1,
+  RtnMsg: '停用成功',
+}
 ```
 
 <br />
@@ -1737,9 +1778,9 @@ action.execute();
 ```ts
 {
   name: 'ECPayReturnedQueryError',
-  code: 10200047,
-  message: 'Cant not find the trade data.',
-  response: '/{ ... /}' // 原始響應的 json string
+  code: 10200047,                           // 綠界傳回的錯誤碼, 即原始響應中的 RtnCode
+  message: 'Cant not find the trade data.', // 綠界傳回的錯誤訊息, 即原始響應中的 RtnMsg
+  response: '{ ... }'                      // 原始響應的 json string
 }
 ```
 
@@ -1754,18 +1795,9 @@ action.execute();
 ```ts
 {
   name: 'ECPayReturnedActionError',
-  code: 10200047,
-  message: 'Cant not find the trade data.',
-  response: '/{ ... /}' // 原始響應的 json string
-}
-
-// TBD
-{
-  CheckMacValue: '205B4135AAB1F78AAD407838E344A291C0CCD67BB3188A58992B07F27BE61006',
-  MerchantID: '2000132',
-  MerchantTradeNo: '20211026001969730',
-  RtnCode: 1,
-  RtnMsg: '停用成功',
+  code: 100006,               // 綠界傳回的錯誤碼, 即原始響應中的 RtnCode
+  message: '該訂單狀態為停用中', // 綠界傳回的錯誤訊息, 即原始響應中的 RtnMsg
+  response: '{ ... }'         // 原始響應的 json string
 }
 ```
 
@@ -1781,7 +1813,7 @@ action.execute();
 {
   name: 'CheckMacValueError',
   message: 'Invalid CheckMacValue. MerchantTradeNo: NEA87654321.',
-  response: '/{ ... /}' // 原始響應的 json string
+  response: '{ ... }'      // 原始響應的 json string
 }
 ```
 
@@ -1814,7 +1846,7 @@ isValidReceivedCheckMacValue(data, hashKey, hashIV);
 
 **Errors:**
 
-- (_CheckMacValueError_): `CheckMacValueError` 實例
+- ([_CheckMacValueError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#75-checkmacvalueerror)): `CheckMacValueError` 實例
 
 **Examples:**
 
@@ -1870,7 +1902,7 @@ getCurrentTaipeiTimeString([config]);
 
 **Errors:**
 
-- (_CheckMacValueError_): `CheckMacValueError` 實例
+- ([_CheckMacValueError_](https://github.com/simenkid/node-ecpay-aio/wiki/API-Document#75-checkmacvalueerror)): `CheckMacValueError` 實例
 
 **Examples:**
 
