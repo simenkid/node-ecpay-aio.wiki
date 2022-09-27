@@ -26,12 +26,6 @@ npm install --save node-ecpay-aio
 
 <br />
 
-> 🇹🇼 本專案免費使用、無料授權 <br />
-> 👇 期待你請我喝杯飲料慰勞一下啊！😎<br />
-> [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/simenkid)
-> 
-
-<br />
 <br />
 
 # 2. 使用流程說說明
