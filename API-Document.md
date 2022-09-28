@@ -285,7 +285,7 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   const merchant = new Merchant('Test', { /* 略 */ });
   const baseParams: BasePaymentParams = { /* 略 */ };
 
-  const extraParams: CreditDividePaymentParams = {
+  const params: CreditDividePaymentParams = {
     // 必填
     CreditInstallment: '3',      // 分期數: '3' | '6' | '12' | '18' | '24' | '30N'(圓夢彈性分期)
     // 選填
@@ -436,7 +436,7 @@ merchant.createPayment(PaymentClass, baseParams[, params]);
   const merchant = new Merchant('Test', { /* 略 */ });
   const baseParams: BasePaymentParams = { /* 略 */ };
 
-  const extraParams: BARCODEPaymentParams = {
+  const params: BARCODEPaymentParams = {
     // 皆為可選
     StoreExpireDate: 7,
     PaymentInfoURL: 'https://...',    // 不必特別設定, 因未設定會自動吃 merchant config 的值
